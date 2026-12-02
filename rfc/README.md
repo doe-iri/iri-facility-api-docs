@@ -34,16 +34,16 @@ For more information on the broader DoE IRI project, official reference implemen
 
 | Title | Status | Date |
 | --- | --- | --- |
-| IRI URN Structure and Registry | Approved | June 15, 2026 |
-| Type-Specific Attributes for IRI Resource Objects | Approved | August 7, 2026 |
-| HAL \_links for the IRI Facility API | Approved | August 14, 2026 |
-| Container Execution Capability Discovery for IRI Compute Systems | Approved | September 10, 2026 |
-| Normalized Queueing Policy Discovery for IRI Resources | Draft / Proposed | September 4, 2026 |
-| Migrating Resource.supported_endpoints to HAL Operation Affordances | Approved | September 17, 2026 |
-| IRI Facility API Root Discovery and Implementation Conformance | Draft / Proposed | September 10, 2026 |
-| Facility-Scoped URN Instance Identifiers | Draft / Proposed | September 27, 2026 |
-| Monetary and Inference-Token Allocation Units | Draft / Proposed | October 13, 2026 |
-| Persistent Services | Draft / Proposed | November 10, 2026 |
+| [IRI URN Structure and Registry](./rfc-iri-urn-structure-and-registry.md) | Approved | June 15, 2026 |
+| [Type-Specific Attributes for IRI Resource Objects](./rfc-type-specific-attributes.md) | Approved | August 7, 2026 |
+| [HAL \_links for the IRI Facility API](./rfc-hal-links.md) | Approved | August 14, 2026 |
+| [Container Execution Capability Discovery for IRI Compute Systems](./rfc-container-capability-discovery.md) | Approved | September 10, 2026 |
+| [Normalized Queueing Policy Discovery for IRI Resources](./rfc-normalized-queue-atttributes.md) | Draft / Proposed | September 4, 2026 |
+| [Migrating Resource.supported_endpoints to HAL Operation Affordances](./rfc-resource-operation-affordances.md) | Approved | September 17, 2026 |
+| [IRI Facility API Root Discovery and Implementation Conformance](./rfc-iri-capability-discovery.md) | Draft / Proposed | September 10, 2026 |
+| [Facility-Scoped URN Instance Identifiers](./rfc-facility-scoped-identifiers.md) | Draft / Proposed | September 27, 2026 |
+| [Monetary and Inference-Token Allocation Units](./rfc-monetary-and-inference-allocation-units.md) | Draft / Proposed | October 13, 2026 |
+| [Persistent Services](./rfc-persistent-services.md) | Draft / Proposed | November 10, 2026 |
 
 ## Contents
 
