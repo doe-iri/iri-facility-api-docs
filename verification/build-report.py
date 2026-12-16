@@ -1,85 +1,219 @@
 #!/usr/bin/env python3
 """
-Build a report from validation outputs.
+Build the endpoint matrix report from per-site validation outputs.
+
+Writes two files into the output directory:
+  full-report.md  Markdown matrix for people reading the repository.
+  summary.json    The same results for programs (the console /sites pages).
+
+With --write-index, also (re)writes <results-root>/index.json, which lists the
+available API versions and their latest and historical summaries. Given only
+--write-index (no --official-schema), it writes the index and nothing else.
 """
 
 import argparse
 import json
+import re
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
-from datetime import datetime
 import yaml
 
-OUTPUT_DIR = Path(__file__).parent / "output"
-REPORT_FILE = OUTPUT_DIR / "full-report.md"
-GROUP_ORDER = ["facility", "status", "account", "compute", "filesystem", "task"]
+DEFAULT_OUTPUT_DIR = Path(__file__).parent / "output"
+GROUP_ORDER = ["facility", "status", "account", "compute", "filesystem", "storage", "task"]
+HTTP_METHODS = {"get", "put", "post", "delete", "patch", "head", "options", "trace"}
+SUMMARY_SCHEMA_VERSION = 1
+DETAIL_LIMIT = 2000
 
 GROUP_RANK = {name: i for i, name in enumerate(GROUP_ORDER)}
 UNKNOWN_RANK = len(GROUP_RANK)
+API_PATH_RE = re.compile(r"^/api/v\d+/([^/]+)")
+
+
+def api_group(path: str) -> str:
+    """Return the API group of a path (/api/v2/<group>/...), or '' if none."""
+    match = API_PATH_RE.match(path)
+    return match.group(1) if match else ""
+
 
 def api_sort_key(op: str):
-    """Sort operations by API group (/api/v1/<group>/...) first,
-    then by full path. Unknown groups go last."""
+    """Sort operations by API group first, then by full path. Unknown groups go last."""
     try:
         _, path = op.split(" ", 1)
-        parts = path.strip("/").split("/")
-
-        if len(parts) >= 3 and parts[0] == "api" and parts[1] == "v1":
-            group = parts[2]
-        else:
-            group = ""
-        rank = GROUP_RANK.get(group, UNKNOWN_RANK)
-        return (rank, path)
-
-    except Exception:
+    except ValueError:
         return (UNKNOWN_RANK, op)
+    return (GROUP_RANK.get(api_group(path), UNKNOWN_RANK), path)
 
-def load_official_operations(schema_path):
-    """Load official operations from the OpenAPI schema."""
+
+def load_schema(schema_path):
+    """Load an OpenAPI document from a JSON or YAML file."""
     with open(schema_path, encoding="utf-8") as fd:
         try:
-            schema = json.load(fd)
+            return json.load(fd)
         except json.JSONDecodeError:
             fd.seek(0)
-            schema = yaml.safe_load(fd)
+            return yaml.safe_load(fd)
 
-    ops = set()
+
+def load_official_operations(schema):
+    """Return {"METHOD /path": operationId} for every operation in the schema."""
+    ops = {}
     for path, methods in schema.get("paths", {}).items():
-        for method in methods:
-            ops.add(f"{method.upper()} {path}")
+        for method, op in methods.items():
+            if method.lower() in HTTP_METHODS:
+                ops[f"{method.upper()} {path}"] = (op or {}).get("operationId", "")
     return ops
 
 
+def detect_api_version(ops):
+    """Guess the API version (v1, v2) from the official operation paths."""
+    for op in ops:
+        match = re.search(r" /api/(v\d+)/", op)
+        if match:
+            return match.group(1)
+    return ""
+
+
+def failure_detail(text: str) -> str:
+    """
+    Keep the readable part of a schemathesis failure: the failure list,
+    response excerpt and curl reproduction, without the Python traceback.
+    """
+    if not text:
+        return ""
+    start = text.find("Schemathesis found")
+    body = text[start:] if start >= 0 else text
+    lines = []
+    for line in body.splitlines():
+        line = re.sub(r"^\s*\|\s?", "", line)
+        if line.lstrip().startswith(("(", "+-", "+--")) and "sub-exception" in line:
+            break
+        lines.append(line.rstrip())
+    detail = "\n".join(lines).strip()
+    if len(detail) > DETAIL_LIMIT:
+        detail = detail[:DETAIL_LIMIT] + "\n[truncated]"
+    return detail
+
+
 def parse_junit(xml_file):
-    """ Parse JUnit XML results and return a mapping of operationId to PASS/FAIL status. """
+    """
+    Parse JUnit XML results.
+
+    Returns {"METHOD /path": {"status": PASS|FAIL|SKIP, "detail": str}} and the
+    run timestamp of the test suite (or "").
+    """
     results = {}
     if not xml_file.exists():
-        return results
+        return results, ""
 
-    tree = ET.parse(xml_file)
-    root = tree.getroot()
+    root = ET.parse(xml_file).getroot()
+    suite = root if root.tag == "testsuite" else root.find("testsuite")
+    timestamp = suite.attrib.get("timestamp", "") if suite is not None else ""
 
     for testcase in root.iter("testcase"):
         name = testcase.attrib.get("name", "")
-        if "[" in name and "]" in name:
-            op = name.split("[", 1)[1].rsplit("]", 1)[0]
-        else:
+        if "[" not in name or "]" not in name:
             continue
+        op = name.split("[", 1)[1].rsplit("]", 1)[0]
 
-        if testcase.find("failure") is not None:
-            results[op] = "FAIL"
+        problem = testcase.find("failure")
+        if problem is None:
+            problem = testcase.find("error")
+        if problem is not None:
+            detail = failure_detail(problem.text or "") or problem.attrib.get("message", "")
+            results[op] = {"status": "FAIL", "detail": detail}
+        elif testcase.find("skipped") is not None:
+            results[op] = {"status": "SKIP", "detail": testcase.find("skipped").attrib.get("message", "")}
         else:
-            results[op] = "PASS"
+            results[op] = {"status": "PASS", "detail": ""}
 
-    return results
+    return results, timestamp
 
 
-def parse_spec_json(json_file):
-    """Parse spec compliance JSON results."""
+def parse_json(json_file, default):
+    """Load a JSON file, or return default when it does not exist."""
     if not json_file.exists():
-        return {"present": [], "missing": [], "extra": []}
+        return default
     with open(json_file, encoding="utf-8") as f:
         return json.load(f)
+
+
+def op_keys(items):
+    """Turn compliance entries into {"METHOD /path"} keys."""
+    return {f"{item['method']} {item['path']}" for item in items}
+
+
+def load_site(site_dir: Path):
+    """Collect everything known about one site directory."""
+    host = site_dir.name
+    meta = parse_json(site_dir / "site.json", {})
+    spec = parse_json(site_dir / "spec.compliance.json", {"present": [], "missing": [], "extra": []})
+    local, local_ts = parse_junit(site_dir / "local.xml")
+    official, official_ts = parse_junit(site_dir / "official.xml")
+    # Result directories from before site.json existed only hold test output,
+    # so a site with any test output counts as supported.
+    has_output = any((site_dir / f).exists() for f in ("spec.compliance.json", "local.xml", "official.xml"))
+    return {
+        "host": host,
+        "name": meta.get("name") or host,
+        "base_url": meta.get("base_url") or spec.get("base_url", ""),
+        "supported": meta.get("supported", has_output),
+        "reason": meta.get("reason", "" if has_output else "no results"),
+        "spec_url": meta.get("spec_url") or spec.get("facility_schema_url", ""),
+        "spec_version": meta.get("spec_version", ""),
+        "tested_at": meta.get("checked_at") or official_ts or local_ts,
+        "local": local,
+        "official": official,
+        "present": op_keys(spec.get("present", [])),
+        "missing": op_keys(spec.get("missing", [])),
+        "extra": op_keys(spec.get("extra", [])),
+        "files": sorted(p.name for p in site_dir.iterdir() if p.is_file()),
+    }
+
+
+def site_sort_key(site):
+    """Reference implementation (localhost) first, then sites by name."""
+    local = site["host"].startswith(("127.0.0.1", "localhost"))
+    return (0 if local else 1, site["name"].lower())
+
+
+def in_site_spec(site, op):
+    """
+    True if the compliance check found official operation op in the site's spec.
+    Operations the check did not list (official spec changed since the run)
+    count as missing. Without any compliance data, assume present.
+    """
+    if site["present"] or site["missing"]:
+        return op in site["present"]
+    return True
+
+
+def compliance_status(site, op):
+    """Spec compliance cell: is the official operation in the site's spec."""
+    if not site["supported"]:
+        return "UNSUPPORTED"
+    return "PASS" if in_site_spec(site, op) else "MISSING"
+
+
+def official_status(site, op):
+    """Official-spec schemathesis cell."""
+    if not site["supported"]:
+        return "UNSUPPORTED"
+    if not in_site_spec(site, op):
+        return "MISSING"
+    return site["official"].get(op, {}).get("status", "MISSING")
+
+
+def local_status(site, op):
+    """Site-spec schemathesis cell; extras are operations not in the official spec."""
+    if not site["supported"]:
+        return "UNSUPPORTED"
+    status = site["local"].get(op, {}).get("status")
+    if op in site["extra"]:
+        return {"PASS": "EXTRA-PASS", "FAIL": "EXTRA-FAIL"}.get(status, "EXTRA")
+    if op in site["missing"]:
+        return "MISSING"
+    return status or "-"
 
 
 def badge(status: str):
@@ -87,39 +221,148 @@ def badge(status: str):
     mapping = {
         "PASS": "badge-pass",
         "FAIL": "badge-fail",
+        "SKIP": "badge-skip",
         "MISSING": "badge-missing",
         "EXTRA": "badge-extra",
         "EXTRA-PASS": "badge-extra-pass",
         "EXTRA-FAIL": "badge-extra-fail",
+        "UNSUPPORTED": "badge-unsupported",
     }
-    return f"![][{mapping.get(status, '')}]" if status in mapping else status
+    return f"![][{mapping[status]}]" if status in mapping else status
+
+
+def count(statuses):
+    """Count statuses into a {status: n} dict."""
+    out = {}
+    for status in statuses:
+        out[status] = out.get(status, 0) + 1
+    return out
+
+
+def build_summary(api_version, official_schema, official_ops, sites, all_local_ops, now):
+    """Build the machine-readable summary.json payload."""
+    payload_sites = []
+    for site in sites:
+        operations = {}
+        for op in sorted(set(official_ops) | all_local_ops, key=api_sort_key):
+            entry = {}
+            if op in official_ops:
+                entry["compliance"] = compliance_status(site, op)
+                entry["official"] = official_status(site, op)
+            entry["local"] = local_status(site, op)
+            if entry["local"] == "-":
+                del entry["local"]
+            detail = site["official"].get(op, {}).get("detail")
+            if detail and entry.get("official") == "FAIL":
+                entry["official_detail"] = detail
+            detail = site["local"].get(op, {}).get("detail")
+            if detail and entry.get("local") in ("FAIL", "EXTRA-FAIL"):
+                entry["local_detail"] = detail
+            if entry:
+                operations[op] = entry
+
+        official_cells = [official_status(site, op) for op in official_ops]
+        payload_sites.append({
+            "name": site["name"],
+            "host": site["host"],
+            "base_url": site["base_url"],
+            "supported": site["supported"],
+            "reason": site["reason"],
+            "spec_url": site["spec_url"],
+            "spec_version": site["spec_version"],
+            "tested_at": site["tested_at"],
+            "totals": {
+                "compliance": count(compliance_status(site, op) for op in official_ops),
+                "official": count(official_cells),
+                "local": count(s for s in (local_status(site, op) for op in all_local_ops) if s != "-"),
+                "extra_operations": len(site["extra"]),
+            },
+            "reports": {
+                kind: f"{site['host']}/{kind}.html" for kind in ("spec", "official", "local")
+                if f"{kind}.html" in site["files"]
+            },
+            "operations": operations,
+        })
+
+    return {
+        "schema_version": SUMMARY_SCHEMA_VERSION,
+        "api_version": api_version,
+        "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "official_schema": official_schema,
+        "official_operations": [
+            {"operation": op, "operationId": official_ops[op], "group": api_group(op.split(" ", 1)[1])}
+            for op in sorted(official_ops, key=api_sort_key)
+        ],
+        "sites": payload_sites,
+    }
+
+
+def write_index(results_root: Path):
+    """
+    Write <results_root>/index.json listing every API version directory
+    (v1, v2, ...) with its latest summary and dated history entries.
+    Paths in the index are relative to results_root.
+    """
+    versions = {}
+    for vdir in sorted(p for p in results_root.iterdir() if p.is_dir() and re.fullmatch(r"v\d+", p.name)):
+        entry = {"latest": None, "history": []}
+        latest = vdir / "latest"
+        if (latest / "summary.json").exists():
+            summary = parse_json(latest / "summary.json", {})
+            entry["latest"] = {
+                "summary": f"{vdir.name}/latest/summary.json",
+                "report": f"{vdir.name}/latest/full-report.md",
+                "generated_at": summary.get("generated_at", ""),
+            }
+        history = vdir / "history"
+        if history.is_dir():
+            for day in sorted((p for p in history.iterdir() if p.is_dir()), reverse=True):
+                item = {"date": day.name}
+                for name, key in (("summary.json", "summary"), ("full-report.md", "report")):
+                    if (day / name).exists():
+                        item[key] = f"{vdir.name}/history/{day.name}/{name}"
+                entry["history"].append(item)
+        versions[vdir.name] = entry
+
+    index = {
+        "schema_version": SUMMARY_SCHEMA_VERSION,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "versions": versions,
+    }
+    out = results_root / "index.json"
+    out.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+    print(f"Index written to {out}")
 
 
 def main():
     """Main function to build the report."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--official-schema", required=True)
+    parser.add_argument("--official-schema", help="Official OpenAPI spec file (required unless only --write-index)")
+    parser.add_argument("--api-version", help="API version label (v1, v2). Default: taken from the official spec paths")
+    parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR),
+                        help="Directory holding per-site results; reports are written here too")
+    parser.add_argument("--write-index", metavar="RESULTS_ROOT",
+                        help="Also rewrite RESULTS_ROOT/index.json (e.g. verification/test_results)")
     args = parser.parse_args()
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    if not args.official_schema:
+        if not args.write_index:
+            parser.error("--official-schema is required unless only --write-index is given")
+        write_index(Path(args.write_index))
+        return
 
-    official_ops = load_official_operations(args.official_schema)
-    sites = [d for d in OUTPUT_DIR.iterdir() if d.is_dir()]
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    local_results = {}
-    official_results = {}
-    spec_results = {}
-    missing_ops = {}
-    extra_ops_all = {}
+    official_ops = load_official_operations(load_schema(args.official_schema))
+    api_version = args.api_version or detect_api_version(official_ops)
+    sites = sorted((load_site(d) for d in output_dir.iterdir() if d.is_dir()), key=site_sort_key)
+    supported = [s for s in sites if s["supported"]]
+    unsupported = [s for s in sites if not s["supported"]]
 
-    for site_dir in sites:
-        host = site_dir.name
-        local_results[host] = parse_junit(site_dir / "local.xml")
-        official_results[host] = parse_junit(site_dir / "official.xml")
-        spec_results[host] = parse_spec_json(site_dir / "spec.compliance.json")
-        missing_ops[site_dir.name] = {f"{item['method']} {item['path']}" for item in spec_results[host].get("missing", [])}
-        extra_ops_all[site_dir.name] = {f"{item['method']} {item['path']}" for item in spec_results[site_dir.name].get("extra", [])}
-
+    all_local_ops = set()
+    for site in sites:
+        all_local_ops |= set(site["local"])
 
     lines = []
 
@@ -128,106 +371,61 @@ def main():
         print(line)
         lines.append(line)
 
-    # Header
-    now = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
-    write("# API Endpoints Report\n")
-    write(f"**Generated at:** {now}\n")
-    write(f"**Sites tested:** {', '.join(s.name for s in sites)}\n")
+    now = datetime.now(timezone.utc)
+    headers = ["operationId"] + [s["name"] for s in sites]
+
+    def table(ops, cell):
+        write("| " + " | ".join(headers) + " |")
+        write("|" + "|".join(["---"] * len(headers)) + "|")
+        for op in sorted(ops, key=api_sort_key):
+            write("| " + " | ".join([op] + [badge(cell(s, op)) for s in sites]) + " |")
+
+    write(f"# API Endpoints Report ({api_version})\n")
+    write(f"**Generated at:** {now.strftime('%Y-%m-%d %H:%M UTC')}\n")
+    write(f"**Official spec:** `{args.official_schema}`\n")
+    write(f"**Sites tested:** {', '.join(s['name'] for s in supported) or 'none'}\n")
+    if unsupported:
+        write(f"**Sites without a {api_version} spec:** {', '.join(s['name'] for s in unsupported)}\n")
     write(f"**Official endpoints defined in spec:** {len(official_ops)}\n")
     write("")
 
-    headers = ["operationId"] + [s.name for s in sites]
-
-    # 1. Spec Compliance
     write("## Spec Compliance (OperationId and API available at site from official spec)\n")
-    write("| " + " | ".join(headers) + " |")
-    write("|" + "|".join(["---"] * len(headers)) + "|")
-
-    for op in sorted(official_ops, key=api_sort_key):
-        row = [op]
-        for site in sites:
-            host = site.name
-            extra_ops = {f"{item['method']} {item['path']}" for item in spec_results[host].get("extra", [])}
-
-            if op in missing_ops[host]:
-                status = "MISSING"
-            elif op in extra_ops:
-                status = "EXTRA"
-            else:
-                status = "PASS"
-
-            row.append(badge(status))
-        write("| " + " | ".join(row) + " |")
+    table(official_ops, compliance_status)
 
     write("\n## Official Spec Schemathesis Test\n")
-    write("| " + " | ".join(headers) + " |")
-    write("|" + "|".join(["---"] * len(headers)) + "|")
-
-    for op in sorted(official_ops, key=api_sort_key):
-        row = [op]
-        for site in sites:
-            host = site.name
-            if op in missing_ops[host]:
-                status = "MISSING"
-            else:
-                status = official_results[host].get(op, "MISSING")
-
-            row.append(badge(status))
-
-
-        write("| " + " | ".join(row) + " |")
-
-    # 3. Local Behavioral
-    all_local_ops = set()
-    for results in local_results.values():
-        all_local_ops |= set(results)
-
+    table(official_ops, official_status)
 
     write("\n## Local Site Schemathesis Test\n")
     write(f"\n**Total endpoints discovered across local schemas:** {len(all_local_ops)}\n")
+    table(all_local_ops, local_status)
 
-    write("| " + " | ".join(headers) + " |")
-    write("|" + "|".join(["---"] * len(headers)) + "|")
-
-    for op in sorted(all_local_ops, key=api_sort_key):
-        row = [op]
-
-        for site in sites:
-            host = site.name
-            local_status = local_results[host].get(op)
-
-            extras = extra_ops_all.get(host, set())
-            missing = missing_ops.get(host, set())
-
-            if op in extras:
-                if local_status == "PASS":
-                    status = "EXTRA-PASS"
-                elif local_status == "FAIL":
-                    status = "EXTRA-FAIL"
-                else:
-                    status = "EXTRA"
-
-            elif op in missing:
-                status = "MISSING"
-
-            else:
-                status = local_status if local_status else "—"
-
-            row.append(badge(status))
-
-        write("| " + " | ".join(row) + " |")
+    if unsupported:
+        write(f"\n## Sites without a {api_version} spec\n")
+        for site in unsupported:
+            write(f"- **{site['name']}** ({site['base_url'] or site['host']}): {site['reason']}")
 
     write("\n---\n")
     write("<!-- Badge references -->")
     write("[badge-pass]: https://img.shields.io/badge/PASS-brightgreen")
     write("[badge-fail]: https://img.shields.io/badge/FAIL-red")
+    write("[badge-skip]: https://img.shields.io/badge/SKIP-lightgrey")
     write("[badge-missing]: https://img.shields.io/badge/MISSING-red")
     write("[badge-extra]: https://img.shields.io/badge/EXTRA-orange")
     write("[badge-extra-pass]: https://img.shields.io/badge/EXTRA--PASS-blue")
     write("[badge-extra-fail]: https://img.shields.io/badge/EXTRA--FAIL-purple")
+    write("[badge-unsupported]: https://img.shields.io/badge/N%2FA-lightgrey")
 
-    REPORT_FILE.write_text("\n".join(lines), encoding="utf-8")
-    print(f"\nReport written to {REPORT_FILE}")
+    report_file = output_dir / "full-report.md"
+    report_file.write_text("\n".join(lines), encoding="utf-8")
+    print(f"\nReport written to {report_file}")
+
+    summary = build_summary(api_version, args.official_schema, official_ops, sites, all_local_ops, now)
+    summary_file = output_dir / "summary.json"
+    summary_file.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(f"Summary written to {summary_file}")
+
+    if args.write_index:
+        write_index(Path(args.write_index))
 
 
 if __name__ == "__main__":

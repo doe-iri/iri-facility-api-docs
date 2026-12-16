@@ -190,3 +190,44 @@ GitHub workflows validate one or more (as defined in the workflow list of sites)
 For comparison, it also build Py implementation container, and test full test suite against the Fake Py Driver.
 
 It produces per-site validation artifacts that are then used by build-report.py to produce a matrix chart.
+
+### API versions and spec discovery
+
+The workflow (`.github/workflows/matrix-generation.yaml`) runs every site against every API version (`v1`, `v2`). The `version` and `site` inputs narrow a manual run. The official spec for a version is `specification-<version>/openapi/all_spec_<version>.yaml`.
+
+Sites publish their spec at different paths, so `site-validation.py --api-version <version>` tries, in order:
+
+1. any `--spec-path` given on the command line;
+2. `<site>/api/<version>/openapi.json`;
+3. `<site>/openapi.json`.
+
+A document is used only if it defines operations under `/api/<version>/`, so a v1 spec at `/openapi.json` is never tested as v2. If no candidate qualifies, the site is recorded as not supporting that version and no tests run for it. The reason (HTTP status, wrong version) is kept in `site.json` and in the report.
+
+Run one site by hand:
+
+```bash
+python site-validation.py --api-version v2 --name NERSC \
+  --official-schema ../specification-v2/openapi/all_spec_v2.yaml \
+  --sites https://api.iri.nersc.gov/ --output-dir output/v2
+python build-report.py --official-schema ../specification-v2/openapi/all_spec_v2.yaml --output-dir output/v2
+```
+
+For the local reference implementation, the workflow builds `doe-iri/iri-facility-api-python` from branch `v1.2.0` for v1 and from `main` with the `examples/demo-adapter` submodule for v2.
+
+### Results layout
+
+```text
+test_results/
+  index.json                    versions, latest summary and history entries
+  <version>/latest/
+    full-report.md              Markdown matrix
+    summary.json                the same results as JSON
+    <host>/site.json            name, base URL, discovered spec URL or the reason it is unsupported
+    <host>/spec.compliance.json operations present, missing and extra
+    <host>/{spec,local,official}.{html,xml}
+  <version>/history/<YYYY-MM-DD>/  copy of latest for each run
+```
+
+`summary.json` (`schema_version: 1`) lists the official operations and, per site, `supported`, `reason`, `spec_url`, `tested_at`, status counts in `totals`, links to the HTML reports, and an `operations` map from `"METHOD /path"` to `compliance`, `official` and `local` statuses. Failed checks carry `official_detail` or `local_detail`: the schemathesis failure text with the response excerpt and the curl command to reproduce it (schemathesis filters the `Authorization` header). Status values are `PASS`, `FAIL`, `SKIP`, `MISSING`, `EXTRA`, `EXTRA-PASS`, `EXTRA-FAIL` and `UNSUPPORTED`.
+
+Paths in `index.json` and in a summary's `reports` are relative to `test_results/` and to the summary's directory, so a client can fetch `index.json` first and follow them.
