@@ -18,6 +18,7 @@ on:
           - OLCF_Open
           - OLCF_Moderate
           - SLAC
+          - NRP
       version:
         description: "Select API version to validate"
         type: choice
@@ -79,6 +80,9 @@ jobs:
             type: remote
           - name: SLAC
             url: https://iri.slac.stanford.edu/
+            type: remote
+          - name: NRP
+            url: https://iri-dev.nrp-nautilus.io/
             type: remote
 
     env:
