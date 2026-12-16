@@ -22,6 +22,10 @@ RELATION_DIR = REPOSITORY_ROOT / "registry" / "rels"
 RELATION_INDEX = RELATION_DIR / "README.md"
 
 CANONICAL_PREFIX = "https://iri.science/rels/"
+# Relation definitions revised after the initial 1.0.0 registration.
+RELATION_VERSIONS = {
+    "upload-file": "1.1.0",
+}
 HTTP_METHODS = {
     "get",
     "put",
@@ -282,10 +286,11 @@ def validate_relation_registry(errors: list[str]) -> None:
             continue
 
         text = definition.read_text(encoding="utf-8")
+        version = RELATION_VERSIONS.get(slug, "1.0.0")
         required_fragments = {
             "canonical URI": f"**Relation URI:** `{relation}`",
             "provisional status": "**Status:** Provisional<br>",
-            "version 1.0.0": "**Version:** 1.0.0<br>",
+            f"version {version}": f"**Version:** {version}<br>",
             "change controller": (
                 "**Change controller:** IRI technical subcommittee<br>"
             ),
@@ -300,7 +305,7 @@ def validate_relation_registry(errors: list[str]) -> None:
 
 
 def validate_hal_schemas(document: dict, label: str, errors: list[str]) -> None:
-    """Validate reusable HAL schemas and their four approved attachments."""
+    """Validate reusable HAL schemas and the representations they attach to."""
     schemas = document.get("components", {}).get("schemas", {})
     hal_link = schemas.get("HalLink")
     hal_value = schemas.get("HalLinkValue")
@@ -354,7 +359,14 @@ def validate_hal_schemas(document: dict, label: str, errors: list[str]) -> None:
         if "_links" in schema.get("required", []):
             errors.append(f"{label}: {schema_name}._links must remain optional")
 
-    expected_attachments = {"Resource", "Job", "Task", "TaskSubmitResponse"}
+    # Representations with a mapped relation in rfc-hal-links.md section 5, plus
+    # Project and Capability, whose profiles allow _links.self. The reference
+    # implementation emits _links on all of them.
+    expected_attachments = {
+        "Resource", "Job", "Task", "TaskSubmitResponse",
+        "Facility", "Site", "Event", "Incident",
+        "Project", "ProjectAllocation", "UserAllocation", "Capability",
+    }
     if attached != expected_attachments:
         errors.append(
             f"{label}: _links must be attached exactly to "
@@ -398,7 +410,7 @@ def main() -> int:
 
     print(
         "operation-relation validation passed: 25 canonical bindings, "
-        "25 indexed provisional relation definitions, 4 optional HAL attachments, "
+        "25 indexed provisional relation definitions, 12 optional HAL attachments, "
         "and matching modular/generated OpenAPI"
     )
     return 0

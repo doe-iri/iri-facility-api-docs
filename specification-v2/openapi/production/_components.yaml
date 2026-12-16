@@ -16,7 +16,8 @@ components:
           type: string
           title: Id
           description: Unique identifier for this access endpoint
-          example: 00000000-0000-0000-0000-000000000000
+          examples:
+          - 00000000-0000-0000-0000-000000000000
         resource_id:
           type: string
           title: Resource Id
@@ -30,12 +31,14 @@ components:
           - type: 'null'
           title: Display Name
           description: Human-readable name for this endpoint
-          example: Globus endpoint example
+          examples:
+          - Globus endpoint example
         auth_type:
           type: string
           title: Auth Type
           description: Authentication mechanism required to use this endpoint
-          example: globus
+          examples:
+          - globus
         capabilities:
           items:
             $ref: '#/components/schemas/AccessCapability'
@@ -48,49 +51,56 @@ components:
           - type: 'null'
           title: Endpoint Id
           description: Globus endpoint UUID (Globus only)
-          example: 00000000-0000-0000-0000-000000000000
+          examples:
+          - 00000000-0000-0000-0000-000000000000
         uri:
           anyOf:
           - type: string
           - type: 'null'
           title: Uri
           description: Full Globus URI (Globus only)
-          example: globus://00000000-0000-0000-0000-000000000000/
+          examples:
+          - globus://00000000-0000-0000-0000-000000000000/
         root_path:
           anyOf:
           - type: string
           - type: 'null'
           title: Root Path
           description: Root path within the endpoint (Globus only)
-          example: /
+          examples:
+          - /
         endpoint:
           anyOf:
           - type: string
           - type: 'null'
           title: Endpoint
           description: XRootD server address (XRootD only)
-          example: root://endpoint.example/
+          examples:
+          - root://endpoint.example/
         bucket:
           anyOf:
           - type: string
           - type: 'null'
           title: Bucket
           description: S3 bucket name (S3 only)
-          example: bucket-example
+          examples:
+          - bucket-example
         region:
           anyOf:
           - type: string
           - type: 'null'
           title: Region
           description: AWS region (S3 only)
-          example: us-east-1
+          examples:
+          - us-east-1
         endpoint_url:
           anyOf:
           - type: string
           - type: 'null'
           title: Endpoint Url
           description: S3-compatible endpoint URL for non-AWS providers (S3 only)
-          example: https://s3.endpoint.example
+          examples:
+          - https://s3.endpoint.example
         description:
           anyOf:
           - type: string
@@ -98,7 +108,8 @@ components:
           title: Description
           description: Additional information about this endpoint, such as access
             prerequisites
-          example: Join the facility Globus group before use
+          examples:
+          - Join the facility Globus group before use
       type: object
       required:
       - id
@@ -116,17 +127,20 @@ components:
           type: boolean
           title: Read
           description: Read permission
-          example: true
+          examples:
+          - true
         write:
           type: boolean
           title: Write
           description: Write permission
-          example: true
+          examples:
+          - true
         execute:
           type: boolean
           title: Execute
           description: Execute/traverse permission
-          example: true
+          examples:
+          - true
       type: object
       required:
       - read
@@ -158,12 +172,14 @@ components:
           type: number
           title: Allocation
           description: Total allocation amount granted.
-          example: 100000.0
+          examples:
+          - 100000.0
         usage:
           type: number
           title: Usage
           description: Amount of allocation consumed.
-          example: 52342.5
+          examples:
+          - 52342.5
         unit:
           type: string
           minLength: 24
@@ -173,7 +189,6 @@ components:
           examples:
           - urn:doe-iri:allocation:compute:node-hours
           - urn:doe-iri:allocation:storage:bytes
-          example: urn:doe-iri:allocation:compute:node-hours
       additionalProperties: true
       type: object
       required:
@@ -189,6 +204,7 @@ components:
           format: binary
           title: File
           description: File to be uploaded as `multipart/form-data`
+          contentMediaType: application/octet-stream
       type: object
       required:
       - file
@@ -209,32 +225,37 @@ components:
           type: string
           title: Id
           description: The unique identifier for the object. Typically a UUID or URN.
-          example: urn:iri:object:1234
+          examples:
+          - urn:iri:object:1234
         name:
           anyOf:
           - type: string
           - type: 'null'
           title: Name
           description: The long name of the object.
-          example: Facility Cluster
+          examples:
+          - Facility Cluster
         description:
           anyOf:
           - type: string
           - type: 'null'
           title: Description
           description: Human-readable description of the object.
-          example: High-performance compute resource
+          examples:
+          - High-performance compute resource
         last_modified:
           anyOf:
           - type: string
             format: date-time
             description: Strict ISO8601 datetime. Only valid ISO8601 datetime strings
               are accepted.
-            example: '2026-02-21T12:00:00Z'
+            examples:
+            - '2026-02-21T12:00:00Z'
           - type: 'null'
           title: Last Modified
           description: ISO 8601 timestamp when this object was last modified.
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         units:
           items:
             type: string
@@ -247,12 +268,15 @@ components:
           type: array
           title: Units
           description: Allocation units supported by this capability
-          example:
-          - urn:doe-iri:allocation:compute:node-hours
+          examples:
+          - - urn:doe-iri:allocation:compute:node-hours
         self_uri:
           type: string
           title: Self Uri
           description: The canonical URL of this object
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -288,7 +312,8 @@ components:
           minLength: 1
           title: Image
           description: The container image to use (e.g., 'docker.io/library/ubuntu:latest')
-          example: docker.io/library/ubuntu:latest
+          examples:
+          - docker.io/library/ubuntu:latest
         volume_mounts:
           items:
             $ref: '#/components/schemas/VolumeMount'
@@ -337,37 +362,43 @@ components:
           type: string
           title: Id
           description: The unique identifier for the object. Typically a UUID or URN.
-          example: urn:iri:object:1234
+          examples:
+          - urn:iri:object:1234
         name:
           anyOf:
           - type: string
           - type: 'null'
           title: Name
           description: The long name of the object.
-          example: Facility Cluster
+          examples:
+          - Facility Cluster
         description:
           anyOf:
           - type: string
           - type: 'null'
           title: Description
           description: Human-readable description of the object.
-          example: High-performance compute resource
+          examples:
+          - High-performance compute resource
         last_modified:
           type: string
           format: date-time
           title: Last Modified
           description: ISO 8601 timestamp when this object was last modified.
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         occurred_at:
           type: string
           format: date-time
           title: Occurred At
           description: Timestamp when the event occurred
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         status:
           $ref: '#/components/schemas/Status'
           description: Status of the resource at the time of the event
-          example: down
+          examples:
+          - down
         self_uri:
           type: string
           title: Self Uri
@@ -384,6 +415,9 @@ components:
           - type: 'null'
           title: Incident Uri
           description: The event's incident
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -414,41 +448,47 @@ components:
           type: string
           title: Id
           description: The unique identifier for the object. Typically a UUID or URN.
-          example: urn:iri:object:1234
+          examples:
+          - urn:iri:object:1234
         name:
           anyOf:
           - type: string
           - type: 'null'
           title: Name
           description: The long name of the object.
-          example: Facility Cluster
+          examples:
+          - Facility Cluster
         description:
           anyOf:
           - type: string
           - type: 'null'
           title: Description
           description: Human-readable description of the object.
-          example: High-performance compute resource
+          examples:
+          - High-performance compute resource
         last_modified:
           type: string
           format: date-time
           title: Last Modified
           description: ISO 8601 timestamp when this object was last modified.
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         short_name:
           anyOf:
           - type: string
           - type: 'null'
           title: Short Name
           description: Common or short name of the Facility.
-          example: DOE Facility
+          examples:
+          - DOE Facility
         organization_name:
           anyOf:
           - type: string
           - type: 'null'
           title: Organization Name
           description: Operating organization's name.
-          example: Department of Energy Facility
+          examples:
+          - Department of Energy Facility
         support_uri:
           anyOf:
           - type: string
@@ -458,7 +498,8 @@ components:
           - type: 'null'
           title: Support Uri
           description: Link to facility support portal.
-          example: https://support.example-facility.org
+          examples:
+          - https://support.example-facility.org
         self_uri:
           type: string
           title: Self Uri
@@ -470,6 +511,9 @@ components:
           type: array
           title: Site Uris
           description: URIs of associated Sites.
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -538,37 +582,43 @@ components:
           type: string
           title: Id
           description: The unique identifier for the object. Typically a UUID or URN.
-          example: urn:iri:object:1234
+          examples:
+          - urn:iri:object:1234
         name:
           anyOf:
           - type: string
           - type: 'null'
           title: Name
           description: The long name of the object.
-          example: Facility Cluster
+          examples:
+          - Facility Cluster
         description:
           anyOf:
           - type: string
           - type: 'null'
           title: Description
           description: Human-readable description of the object.
-          example: High-performance compute resource
+          examples:
+          - High-performance compute resource
         last_modified:
           type: string
           format: date-time
           title: Last Modified
           description: ISO 8601 timestamp when this object was last modified.
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         status:
           $ref: '#/components/schemas/Status'
           description: Current status of the incident
-          example: degraded
+          examples:
+          - degraded
         start:
           type: string
           format: date-time
           title: Start
           description: Incident start time
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         end:
           anyOf:
           - type: string
@@ -576,15 +626,18 @@ components:
           - type: 'null'
           title: End
           description: Incident end time
-          example: '2026-02-21T14:00:00Z'
+          examples:
+          - '2026-02-21T14:00:00Z'
         type:
           $ref: '#/components/schemas/IncidentType'
           description: Type of incident
-          example: planned
+          examples:
+          - planned
         resolution:
           $ref: '#/components/schemas/Resolution'
           description: Resolution status of the incident
-          example: pending
+          examples:
+          - pending
         self_uri:
           type: string
           title: Self Uri
@@ -603,6 +656,9 @@ components:
           type: array
           title: Resource Uris
           description: The list of resources that may be impacted by this incident
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -642,7 +698,8 @@ components:
           type: string
           title: Id
           description: Unique identifier of the job
-          example: job-12345
+          examples:
+          - job-12345
         status:
           anyOf:
           - $ref: '#/components/schemas/JobStatus'
@@ -692,7 +749,8 @@ components:
           - type: 'null'
           title: Queue Name
           description: Name of the queue or partition to submit the job to
-          example: debug
+          examples:
+          - debug
         account:
           anyOf:
           - type: string
@@ -703,7 +761,8 @@ components:
             submission/update requests, specify this here only when the caller is
             not relying on a trusted forwarded `X-IRI-Facility-Project` header. If
             that header is present and valid, this field must be omitted.
-          example: proj123
+          examples:
+          - proj123
         reservation_id:
           anyOf:
           - type: string
@@ -711,15 +770,16 @@ components:
           - type: 'null'
           title: Reservation Id
           description: ID of a reservation to use for the job
-          example: resv-42
+          examples:
+          - resv-42
         custom_attributes:
           additionalProperties:
             type: string
           type: object
           title: Custom Attributes
           description: Custom scheduler-specific attributes as key-value pairs
-          example:
-            constraint: gpu
+          examples:
+          - constraint: gpu
       additionalProperties: true
       type: object
       title: JobAttributes
@@ -742,7 +802,8 @@ components:
           title: Executable
           description: Path to the executable to run. If container is specified, this
             will be used as the entrypoint to the container.
-          example: /usr/bin/python
+          examples:
+          - /usr/bin/python
         container:
           anyOf:
           - $ref: '#/components/schemas/Container'
@@ -754,9 +815,9 @@ components:
           type: array
           title: Arguments
           description: Command-line arguments to pass to the executable or container
-          example:
-          - -n
-          - '100'
+          examples:
+          - - -n
+            - '100'
         directory:
           anyOf:
           - type: string
@@ -764,7 +825,8 @@ components:
           - type: 'null'
           title: Directory
           description: Working directory for the job
-          example: /home/user/work
+          examples:
+          - /home/user/work
         name:
           anyOf:
           - type: string
@@ -772,14 +834,16 @@ components:
           - type: 'null'
           title: Name
           description: Name of the job
-          example: my-job
+          examples:
+          - my-job
         inherit_environment:
           type: boolean
           title: Inherit Environment
           description: Whether to inherit the environment variables from the submission
             environment
           default: true
-          example: true
+          examples:
+          - true
         environment:
           additionalProperties:
             type: string
@@ -787,8 +851,8 @@ components:
           title: Environment
           description: Environment variables to set for the job. If container is specified,
             these will be set inside the container.
-          example:
-            OMP_NUM_THREADS: '4'
+          examples:
+          - OMP_NUM_THREADS: '4'
         stdin_path:
           anyOf:
           - type: string
@@ -796,7 +860,8 @@ components:
           - type: 'null'
           title: Stdin Path
           description: Path to file to use as standard input
-          example: /home/user/input.txt
+          examples:
+          - /home/user/input.txt
         stdout_path:
           anyOf:
           - type: string
@@ -804,7 +869,8 @@ components:
           - type: 'null'
           title: Stdout Path
           description: Path to file to write standard output
-          example: /home/user/output.txt
+          examples:
+          - /home/user/output.txt
         stderr_path:
           anyOf:
           - type: string
@@ -812,7 +878,8 @@ components:
           - type: 'null'
           title: Stderr Path
           description: Path to file to write standard error
-          example: /home/user/error.txt
+          examples:
+          - /home/user/error.txt
         resources:
           anyOf:
           - $ref: '#/components/schemas/ResourceSpec'
@@ -825,7 +892,8 @@ components:
           - type: 'null'
           title: Pre Launch
           description: Script or commands to run before launching the job
-          example: module load cuda
+          examples:
+          - module load cuda
         post_launch:
           anyOf:
           - type: string
@@ -833,7 +901,8 @@ components:
           - type: 'null'
           title: Post Launch
           description: Script or commands to run after the job completes
-          example: echo done
+          examples:
+          - echo done
         launcher:
           anyOf:
           - type: string
@@ -841,7 +910,8 @@ components:
           - type: 'null'
           title: Launcher
           description: Job launcher to use (e.g., 'mpirun', 'srun')
-          example: srun
+          examples:
+          - srun
       additionalProperties: false
       type: object
       title: JobSpec
@@ -880,28 +950,32 @@ components:
         state:
           $ref: '#/components/schemas/JobState'
           description: Current state of the job
-          example: queued
+          examples:
+          - queued
         time:
           anyOf:
           - type: number
           - type: 'null'
           title: Time
           description: Timestamp associated with the status (seconds since epoch)
-          example: 1708531200.0
+          examples:
+          - 1708531200.0
         message:
           anyOf:
           - type: string
           - type: 'null'
           title: Message
           description: Human-readable status message
-          example: Job is waiting in queue
+          examples:
+          - Job is waiting in queue
         exit_code:
           anyOf:
           - type: integer
           - type: 'null'
           title: Exit Code
           description: Process exit code if the job has finished
-          example: 0
+          examples:
+          - 0
         meta_data:
           anyOf:
           - additionalProperties: true
@@ -933,7 +1007,8 @@ components:
           type: string
           title: Path
           description: Path to the file to checksum
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
       type: object
       required:
       - path
@@ -949,26 +1024,30 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         target_path:
           type: string
           title: Target Path
           description: Path to the compressed file
-          example: /home/user/file.tar.gz
+          examples:
+          - /home/user/file.tar.gz
         match_pattern:
           anyOf:
           - type: string
           - type: 'null'
           title: Match Pattern
           description: Regex pattern to filter files to compress
-          example: .*\.txt$
+          examples:
+          - .*\.txt$
         dereference:
           type: boolean
           title: Dereference
-          description: If set to `true`, it follows symbolic links and archive the
+          description: If set to `true`, it follows symbolic links and archives the
             files they point to instead of the links themselves.
           default: false
-          example: true
+          examples:
+          - true
         compression:
           type: string
           minLength: 25
@@ -979,7 +1058,18 @@ components:
           examples:
           - urn:doe-iri:compression:gzip
           - urn:doe-iri:compression:none
-          example: urn:doe-iri:compression:gzip
+        mode:
+          anyOf:
+          - type: string
+            pattern: ^[0-7]{3,4}$
+          - type: 'null'
+          title: Mode
+          description: 'Octal permission bits applied at creation time, before any
+            content is written, so the new entry is never visible with looser permissions.
+            Optional: when not provided the site''s default (typically umask-derived)
+            applies. Applies to the archive file at `target_path`.'
+          examples:
+          - '600'
       type: object
       required:
       - target_path
@@ -991,6 +1081,7 @@ components:
         match_pattern: '*./[ab].*\.txt'
         source_path: /home/user/dir
         target_path: /home/user/file.tar.gz
+        mode: '600'
     PostCopyRequest:
       properties:
         path:
@@ -999,19 +1090,22 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         target_path:
           type: string
           title: Target Path
           description: Target path of the copy operation
-          example: /home/user/dir/file.new
+          examples:
+          - /home/user/dir/file.new
         dereference:
           type: boolean
           title: Dereference
           description: If set to `true`, it follows symbolic links and copies the
             files they point to instead of the links themselves.
           default: false
-          example: true
+          examples:
+          - true
       type: object
       required:
       - target_path
@@ -1027,7 +1121,8 @@ components:
           type: string
           title: Path
           description: A file to download
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
       type: object
       required:
       - path
@@ -1043,12 +1138,14 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         target_path:
           type: string
           title: Target Path
           description: Path to the directory where to extract the compressed file
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         compression:
           type: string
           minLength: 25
@@ -1059,7 +1156,6 @@ components:
           examples:
           - urn:doe-iri:compression:gzip
           - urn:doe-iri:compression:none
-          example: urn:doe-iri:compression:gzip
       type: object
       required:
       - target_path
@@ -1075,7 +1171,8 @@ components:
           type: string
           title: Path
           description: A file or folder path
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
       type: object
       required:
       - path
@@ -1091,12 +1188,14 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         link_path:
           type: string
           title: Link Path
           description: Path to the new symlink
-          example: /home/user/newlink
+          examples:
+          - /home/user/newlink
       type: object
       required:
       - link_path
@@ -1122,27 +1221,31 @@ components:
           type: string
           title: Path
           description: File path
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
         bytes:
           anyOf:
           - type: integer
           - type: 'null'
           title: Bytes
           description: Return the first NUM bytes of the file
-          example: 1024
+          examples:
+          - 1024
         lines:
           anyOf:
           - type: integer
           - type: 'null'
           title: Lines
           description: Return the first NUM lines of the file
-          example: 10
+          examples:
+          - 10
         skipTrailing:
           type: boolean
           title: Skiptrailing
           description: Return the whole file without the last NUM bytes/lines
           default: false
-          example: false
+          examples:
+          - false
       type: object
       required:
       - path
@@ -1157,31 +1260,36 @@ components:
           type: string
           title: Path
           description: The path to list
-          example: /home/user
+          examples:
+          - /home/user
         showHidden:
           type: boolean
           title: Showhidden
           description: Show hidden files
           default: false
-          example: false
+          examples:
+          - false
         numericUid:
           type: boolean
           title: Numericuid
           description: List numeric user and group IDs
           default: false
-          example: false
+          examples:
+          - false
         recursive:
           type: boolean
           title: Recursive
           description: Recursively list files and folders
           default: false
-          example: false
+          examples:
+          - false
         dereference:
           type: boolean
           title: Dereference
           description: Show information for the file the link references
           default: false
-          example: false
+          examples:
+          - false
       type: object
       required:
       - path
@@ -1201,14 +1309,29 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         parent:
           type: boolean
           title: Parent
           description: If set to `true` creates all its parent directories if they
             do not already exist
           default: false
-          example: true
+          examples:
+          - true
+        mode:
+          anyOf:
+          - type: string
+            pattern: ^[0-7]{3,4}$
+          - type: 'null'
+          title: Mode
+          description: 'Octal permission bits applied at creation time, before any
+            content is written, so the new entry is never visible with looser permissions.
+            Optional: when not provided the site''s default (typically umask-derived)
+            applies. With `parent=true` it applies to the final directory only, as
+            in `mkdir -p -m`.'
+          examples:
+          - '700'
       type: object
       title: PostMakeDirRequest
       description: Represents a request to create a directory.
@@ -1223,12 +1346,14 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         target_path:
           type: string
           title: Target Path
           description: Target path of the move operation
-          example: /home/user/dir/file.new
+          examples:
+          - /home/user/dir/file.new
       type: object
       required:
       - target_path
@@ -1243,7 +1368,8 @@ components:
           type: string
           title: Path
           description: The path to delete
-          example: /home/user/old-file.txt
+          examples:
+          - /home/user/old-file.txt
       type: object
       required:
       - path
@@ -1257,13 +1383,15 @@ components:
           type: string
           title: Path
           description: A file or folder path
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
         dereference:
           type: boolean
           title: Dereference
           description: Follow symbolic links
           default: false
-          example: false
+          examples:
+          - false
       type: object
       required:
       - path
@@ -1290,7 +1418,8 @@ components:
           minLength: 1
           title: Path
           description: File path
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
         bytes:
           anyOf:
           - type: integer
@@ -1298,7 +1427,8 @@ components:
           - type: 'null'
           title: Bytes
           description: Return the last NUM bytes of the file
-          example: 1024
+          examples:
+          - 1024
         lines:
           anyOf:
           - type: integer
@@ -1306,13 +1436,15 @@ components:
           - type: 'null'
           title: Lines
           description: Return the last NUM lines of the file
-          example: 10
+          examples:
+          - 10
         skipHeading:
           type: boolean
           title: Skipheading
           description: Return the whole file without the first NUM bytes/lines
           default: false
-          example: false
+          examples:
+          - false
       type: object
       required:
       - path
@@ -1327,7 +1459,8 @@ components:
           type: string
           title: Path
           description: File path
-          example: /home/user/file.txt
+          examples:
+          - /home/user/file.txt
         size:
           type: integer
           maximum: 5242880.0
@@ -1335,14 +1468,16 @@ components:
           title: Size
           description: Number of bytes to retrieve from the file
           default: 0
-          example: 4096
+          examples:
+          - 4096
         offset:
           type: integer
           minimum: 0.0
           title: Offset
           description: Byte offset to start reading from
           default: 0
-          example: 0
+          examples:
+          - 0
       type: object
       required:
       - path
@@ -1360,32 +1495,38 @@ components:
           title: Type
           description: A URI reference that identifies the problem type.
           default: about:blank
+          examples:
+          - https://example.com/notFound
         status:
           type: integer
           maximum: 599.0
           minimum: 100.0
           title: Status
           description: The HTTP status code for this occurrence.
-          example: 404
+          examples:
+          - 404
         title:
           anyOf:
           - type: string
           - type: 'null'
           title: Title
           description: Short human-readable summary.
-          example: Not Found
+          examples:
+          - Not Found
         detail:
           anyOf:
           - type: string
           - type: 'null'
           title: Detail
           description: Human-readable explanation.
-          example: Descriptive text.
+          examples:
+          - Descriptive text.
         instance:
           type: string
           title: Instance
           description: A URI reference identifying this occurrence.
-          example: http://localhost/api/v2/resource/123
+          examples:
+          - http://localhost/api/v2/resource/123
       additionalProperties: true
       type: object
       required:
@@ -1411,36 +1552,43 @@ components:
           type: string
           title: Id
           description: Unique identifier of the project.
-          example: proj-abc123
+          examples:
+          - proj-abc123
         name:
           type: string
           title: Name
           description: Human-readable name of the project.
-          example: Climate Simulation
+          examples:
+          - Climate Simulation
         description:
           type: string
           title: Description
           description: Detailed description of the project.
-          example: Research project studying atmospheric dynamics.
+          examples:
+          - Research project studying atmospheric dynamics.
         user_ids:
           items:
             type: string
           type: array
           title: User Ids
           description: List of user identifiers participating in the project.
-          example:
-          - user-123
-          - user-456
+          examples:
+          - - user-123
+            - user-456
         last_modified:
           type: string
           format: date-time
           title: Last Modified
           description: Timestamp of the last modification of the project.
-          example: '2026-02-21T14:30:00Z'
+          examples:
+          - '2026-02-21T14:30:00Z'
         self_uri:
           type: string
           title: Self Uri
           description: URI to this project resource
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -1473,7 +1621,8 @@ components:
           title: Start
           description: Time at which the allocation becomes valid. Omitted when the
             facility does not report a start time.
-          example: '2026-01-01T00:00:00Z'
+          examples:
+          - '2026-01-01T00:00:00Z'
         end:
           anyOf:
           - type: string
@@ -1483,12 +1632,14 @@ components:
           description: Time at which the allocation stops being valid. Omitted when
             the facility does not report an end time. When both start and end are
             present, end is not earlier than start.
-          example: '2026-12-31T23:59:59Z'
+          examples:
+          - '2026-12-31T23:59:59Z'
         id:
           type: string
           title: Id
           description: Unique identifier of the project allocation.
-          example: alloc-001
+          examples:
+          - alloc-001
         entries:
           items:
             $ref: '#/components/schemas/AllocationEntry'
@@ -1504,6 +1655,9 @@ components:
           type: string
           title: Capability Uri
           description: URI of the associated capability resource
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -1528,12 +1682,14 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         mode:
           type: string
           title: Mode
           description: Mode in octal permission format
-          example: '777'
+          examples:
+          - '777'
       type: object
       required:
       - mode
@@ -1550,19 +1706,22 @@ components:
           - type: 'null'
           title: Path
           description: Source file or directory path
-          example: /home/user/dir
+          examples:
+          - /home/user/dir
         owner:
           type: string
           title: Owner
           description: User name of the new user owner of the file
           default: ''
-          example: user
+          examples:
+          - user
         group:
           type: string
           title: Group
           description: Group name of the new group owner of the file
           default: ''
-          example: my-group
+          examples:
+          - my-group
       type: object
       title: PutFileChownRequest
       description: Represents a request to change file ownership.
@@ -1596,41 +1755,47 @@ components:
           type: string
           title: Id
           description: The unique identifier for the object. Typically a UUID or URN.
-          example: urn:iri:object:1234
+          examples:
+          - urn:iri:object:1234
         name:
           anyOf:
           - type: string
           - type: 'null'
           title: Name
           description: The long name of the object.
-          example: Facility Cluster
+          examples:
+          - Facility Cluster
         description:
           anyOf:
           - type: string
           - type: 'null'
           title: Description
           description: Human-readable description of the object.
-          example: High-performance compute resource
+          examples:
+          - High-performance compute resource
         last_modified:
           type: string
           format: date-time
           title: Last Modified
           description: ISO 8601 timestamp when this object was last modified.
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         group:
           anyOf:
           - type: string
           - type: 'null'
           title: Group
           description: Logical grouping of the resource
-          example: frontend
+          examples:
+          - frontend
         current_status:
           anyOf:
           - $ref: '#/components/schemas/Status'
           - type: 'null'
           description: The current status comes from the status of the last event
             for this resource
-          example: up
+          examples:
+          - up
         resource_type:
           type: string
           title: Resource Type
@@ -1639,7 +1804,6 @@ components:
           - urn:doe-iri:resource:compute
           - urn:doe-iri:resource:storage
           - urn:doe-iri:service:generic
-          example: urn:doe-iri:service:generic
         supported_endpoints:
           items:
             $ref: '#/components/schemas/Endpoint'
@@ -1698,7 +1862,8 @@ components:
           - type: 'null'
           title: Node Count
           description: Number of compute nodes to allocate
-          example: 2
+          examples:
+          - 2
         process_count:
           anyOf:
           - type: integer
@@ -1706,7 +1871,8 @@ components:
           - type: 'null'
           title: Process Count
           description: Total number of processes to launch
-          example: 64
+          examples:
+          - 64
         processes_per_node:
           anyOf:
           - type: integer
@@ -1714,7 +1880,8 @@ components:
           - type: 'null'
           title: Processes Per Node
           description: Number of processes to launch per node
-          example: 32
+          examples:
+          - 32
         cpu_cores_per_process:
           anyOf:
           - type: integer
@@ -1722,7 +1889,8 @@ components:
           - type: 'null'
           title: Cpu Cores Per Process
           description: Number of CPU cores to allocate per process
-          example: 2
+          examples:
+          - 2
         gpu_cores_per_process:
           anyOf:
           - type: integer
@@ -1730,13 +1898,15 @@ components:
           - type: 'null'
           title: Gpu Cores Per Process
           description: Number of GPU cores to allocate per process
-          example: 1
+          examples:
+          - 1
         exclusive_node_use:
           type: boolean
           title: Exclusive Node Use
           description: Whether to request exclusive use of allocated nodes
           default: true
-          example: true
+          examples:
+          - true
         memory:
           anyOf:
           - type: integer
@@ -1744,7 +1914,8 @@ components:
           - type: 'null'
           title: Memory
           description: Amount of memory to allocate in bytes
-          example: 17179869184
+          examples:
+          - 17179869184
       additionalProperties: true
       type: object
       title: ResourceSpec
@@ -1765,97 +1936,111 @@ components:
           type: string
           title: Id
           description: The unique identifier for the object. Typically a UUID or URN.
-          example: urn:iri:object:1234
+          examples:
+          - urn:iri:object:1234
         name:
           anyOf:
           - type: string
           - type: 'null'
           title: Name
           description: The long name of the object.
-          example: Facility Cluster
+          examples:
+          - Facility Cluster
         description:
           anyOf:
           - type: string
           - type: 'null'
           title: Description
           description: Human-readable description of the object.
-          example: High-performance compute resource
+          examples:
+          - High-performance compute resource
         last_modified:
           type: string
           format: date-time
           title: Last Modified
           description: ISO 8601 timestamp when this object was last modified.
-          example: '2026-02-21T12:00:00Z'
+          examples:
+          - '2026-02-21T12:00:00Z'
         short_name:
           anyOf:
           - type: string
           - type: 'null'
           title: Short Name
           description: Common or short name of the Site.
-          example: DOE Site
+          examples:
+          - DOE Site
         operating_organization:
           anyOf:
           - type: string
           - type: 'null'
           title: Operating Organization
           description: Organization operating the Site.
-          example: Department of Energy Facility
+          examples:
+          - Department of Energy Facility
         country_name:
           anyOf:
           - type: string
           - type: 'null'
           title: Country Name
           description: Country name of the Location.
-          example: United States
+          examples:
+          - United States
         locality_name:
           anyOf:
           - type: string
           - type: 'null'
           title: Locality Name
           description: City or locality name of the Location.
-          example: Science City
+          examples:
+          - Science City
         state_or_province_name:
           anyOf:
           - type: string
           - type: 'null'
           title: State Or Province Name
           description: State or province name of the Location.
-          example: US State
+          examples:
+          - US State
         street_address:
           anyOf:
           - type: string
           - type: 'null'
           title: Street Address
           description: Street address of the Location.
-          example: 1 Science Pkwy
+          examples:
+          - 1 Science Pkwy
         unlocode:
           anyOf:
           - type: string
           - type: 'null'
           title: Unlocode
           description: United Nations trade and transport location code.
-          example: US000
+          examples:
+          - US000
         altitude:
           anyOf:
           - type: number
           - type: 'null'
           title: Altitude
           description: Altitude of the Location.
-          example: 1.0
+          examples:
+          - 1.0
         latitude:
           anyOf:
           - type: number
           - type: 'null'
           title: Latitude
           description: Latitude of the Location.
-          example: 10.0
+          examples:
+          - 10.0
         longitude:
           anyOf:
           - type: number
           - type: 'null'
           title: Longitude
           description: Longitude of the Location.
-          example: -100.0
+          examples:
+          - -100.0
         self_uri:
           type: string
           title: Self Uri
@@ -1867,6 +2052,9 @@ components:
           type: array
           title: Resource Uris
           description: URIs of Resources hosted at this Site.
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -1892,26 +2080,30 @@ components:
         logical_name:
           $ref: '#/components/schemas/LogicalName'
           description: Logical filesystem tier name
-          example: scratch
+          examples:
+          - scratch
         path:
           type: string
           title: Path
           description: Absolute resolved path for this user at the resource
-          example: /scratch/project/username
+          examples:
+          - /scratch/project/username
         filesystem:
           anyOf:
           - type: string
           - type: 'null'
           title: Filesystem
           description: Underlying filesystem type or label
-          example: lustre-scratch
+          examples:
+          - lustre-scratch
         performance_tier:
           anyOf:
           - type: string
           - type: 'null'
           title: Performance Tier
           description: Performance tier classification (high / medium / low / tape)
-          example: high
+          examples:
+          - high
         purge_policy_days:
           anyOf:
           - type: integer
@@ -1919,13 +2111,15 @@ components:
           title: Purge Policy Days
           description: Days of inactivity before automatic purge; None means no purge
             policy
-          example: 30
+          examples:
+          - 30
         shared:
           type: boolean
           title: Shared
           description: True if the path is shared across multiple users or projects
           default: false
-          example: false
+          examples:
+          - false
         access:
           $ref: '#/components/schemas/AccessPermissions'
           description: Access permissions through the queried resource context
@@ -1952,12 +2146,14 @@ components:
           type: string
           title: Id
           description: Unique identifier of the task
-          example: task-123
+          examples:
+          - task-123
         status:
           $ref: '#/components/schemas/TaskStatus'
           description: Current status of the task
           default: pending
-          example: pending
+          examples:
+          - pending
         result:
           anyOf:
           - additionalProperties: true
@@ -1984,19 +2180,21 @@ components:
           type: string
           title: Router
           description: Router name the task comes from
-          example: filesystem
+          examples:
+          - filesystem
         command:
           type: string
           title: Command
           description: Command to execute
-          example: chmod
+          examples:
+          - chmod
         args:
           additionalProperties: true
           type: object
           title: Args
           description: Command arguments as key-value pairs
-          example:
-            mode: '755'
+          examples:
+          - mode: '755'
             path: /home/user/file
       type: object
       required:
@@ -2021,11 +2219,12 @@ components:
           type: string
           title: Task Id
           description: Identifier of the submitted task
-          example: task-123
+          examples:
+          - task-123
         task_uri:
           type: string
           title: Task Uri
-          description: The list of past events in this incident
+          description: URI of the Task used to monitor the submitted operation
           readOnly: true
         _links:
           $ref: '#/components/schemas/HalLinks'
@@ -2056,7 +2255,8 @@ components:
           title: Start
           description: Time at which the allocation becomes valid. Omitted when the
             facility does not report a start time.
-          example: '2026-01-01T00:00:00Z'
+          examples:
+          - '2026-01-01T00:00:00Z'
         end:
           anyOf:
           - type: string
@@ -2066,17 +2266,20 @@ components:
           description: Time at which the allocation stops being valid. Omitted when
             the facility does not report an end time. When both start and end are
             present, end is not earlier than start.
-          example: '2026-12-31T23:59:59Z'
+          examples:
+          - '2026-12-31T23:59:59Z'
         id:
           type: string
           title: Id
           description: Unique identifier of the user allocation.
-          example: user-alloc-42
+          examples:
+          - user-alloc-42
         user_id:
           type: string
           title: User Id
           description: Identifier of the user receiving this allocation.
-          example: user-123
+          examples:
+          - user-123
         entries:
           items:
             $ref: '#/components/schemas/AllocationEntry'
@@ -2087,6 +2290,9 @@ components:
           type: string
           title: Project Allocation Uri
           description: URI of the associated project allocation
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/HalLinks'
           readOnly: true
       additionalProperties: true
       type: object
@@ -2116,20 +2322,23 @@ components:
           minLength: 1
           title: Source
           description: The source path on the host system to mount
-          example: /data/project
+          examples:
+          - /data/project
         target:
           type: string
           minLength: 1
           title: Target
           description: The target path inside the container where the volume will
             be mounted
-          example: /mnt/data
+          examples:
+          - /mnt/data
         read_only:
           type: boolean
           title: Read Only
           description: Whether the mount should be read-only
           default: true
-          example: true
+          examples:
+          - true
       additionalProperties: true
       type: object
       required:
@@ -2150,7 +2359,8 @@ components:
           type: string
           title: Username
           description: Unique identifier of the authenticated user.
-          example: user-123
+          examples:
+          - user-123
       additionalProperties: true
       type: object
       required:

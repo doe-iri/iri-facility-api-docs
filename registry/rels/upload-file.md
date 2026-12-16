@@ -3,7 +3,7 @@
 **Relation URI:** `https://iri.science/rels/upload-file`<br>
 **CURIE:** `iri:upload-file`<br>
 **Status:** Provisional<br>
-**Version:** 1.0.0<br>
+**Version:** 1.1.0<br>
 **Change controller:** IRI technical subcommittee<br>
 **Source representation type:** Eligible DOE-IRI `Resource` representation with an explicit filesystem operation context<br>
 **Source resource type:** One of the exact Resource Types enumerated in Section 3<br>
@@ -24,7 +24,7 @@ and is distinct from any target representation profile.
 |---|---|
 | Relationship | `iri:upload-file` |
 | Relation URI | `https://iri.science/rels/upload-file` |
-| Status and version | `provisional`, version `1.0.0` |
+| Status and version | `provisional`, version `1.1.0` |
 | Change controller | IRI technical subcommittee |
 | Semantic meaning | Identifies the applicable operation entry point for requesting a file upload into the source Resource's filesystem context. |
 | Source representation type | DOE-IRI `Resource` representation with one of the exact Resource Types in Section 3 and an explicit, unambiguous filesystem adapter and path context. |
@@ -82,8 +82,13 @@ host or add an undocumented context selector.
 The producer MUST bind `resource_id` to the represented Resource's adapter
 context. It MAY also bind the required `path` query parameter and advertise a
 concrete URI. Alternatively, it MAY advertise the query expansion
-`{?path}` and MUST set `templated` to `true`. No variable other than `path` may
-remain in the advertised template. URI-template expansion and OpenAPI query
+`{?path}`, or `{?path,mode}` when the deployed OpenAPI declares the optional
+`mode` query parameter, and MUST set `templated` to `true`. No variable other
+than `path` and `mode` may remain in the advertised template. A client that
+leaves `mode` undefined gets the facility's default permissions, because RFC
+6570 omits undefined variables from the expansion. A concrete URI with a bound
+`path` offers no `mode` choice; a producer that wants clients to choose `mode`
+advertises the template. URI-template expansion and OpenAPI query
 serialization MUST preserve the advertised binding and encoding.
 
 If the operation belongs to a different Resource, the producer MUST expose the
@@ -157,6 +162,7 @@ The current operation mapping is:
 POST /api/v2/filesystem/upload/{resource_id}
 operationId: upload
 required query parameter: path
+optional query parameter: mode (octal permission bits, pattern ^[0-7]{3,4}$)
 request media type: multipart/form-data
 request schema: Body_upload
 success status: 200
@@ -165,7 +171,7 @@ x-iri-relation: ["https://iri.science/rels/upload-file"]
 ```
 
 OpenAPI remains authoritative for the bound path parameter, required `path`
-query parameter, multipart request body, responses, errors, Task submission,
+query parameter, optional `mode` query parameter, multipart request body, responses, errors, Task submission,
 and security behavior. Clients MUST follow the advertised target and the
 applicable deployed OpenAPI description; they MUST NOT construct a URL, omit
 the required query parameter, or infer request-body behavior from the relation
@@ -174,7 +180,8 @@ machine-readable binding key.
 
 ## 9. HAL Representation
 
-This example leaves only the required `path` query parameter templated:
+This example leaves the required `path` and the optional `mode` query
+parameters templated:
 
 ```json
 {
@@ -190,7 +197,7 @@ This example leaves only the required `path` query parameter templated:
       }
     ],
     "iri:upload-file": {
-      "href": "https://api.example.org/api/v2/filesystem/upload/scratch{?path}",
+      "href": "https://api.example.org/api/v2/filesystem/upload/scratch{?path,mode}",
       "templated": true
     },
     "service-desc": {
@@ -201,7 +208,8 @@ This example leaves only the required `path` query parameter templated:
 }
 ```
 
-After expanding `path`, the client MUST still send the required multipart body
+After expanding `path`, and `mode` if it wants specific permissions, the
+client MUST still send the required multipart body
 according to OpenAPI. Template expansion alone does not perform the upload.
 
 ## 10. Governing Sources

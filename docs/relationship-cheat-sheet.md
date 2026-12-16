@@ -191,7 +191,7 @@ link, except for the permitted upload query template below.
 | [iri:view-file][view-file] | `0..1` | Request file content asynchronously. Not a direct-content link or a `GET` file operation. |
 | [iri:copy-path][copy-path] | `0..1` | Copy a file or directory path. |
 | [iri:download-file][download-file] | `0..1` | Request asynchronous download work. Do not treat the link as a direct download, binary stream, redirect, or inferred `GET`. |
-| [iri:upload-file][upload-file] | `0..1` | Submit a multipart file upload. Required query parameter `path` may be bound or exposed as `{?path}` with `templated: true`; no other variable may remain unresolved. Preserve binding and encoding during expansion. |
+| [iri:upload-file][upload-file] | `0..1` | Submit a multipart file upload. Required query parameter `path` may be bound or exposed as `{?path}` or `{?path,mode}` with `templated: true`; `mode` is optional and may be left undefined. No other variable may remain unresolved. Preserve binding and encoding during expansion. |
 | [iri:remove-path][remove-path] | `0..1` | Request destructive removal. Requires an explicit invocation under caller policy; discovery or traversal must not execute it. |
 | [iri:compress-paths][compress-paths] | `0..1` | Compress paths into an archive. |
 | [iri:extract-archive][extract-archive] | `0..1` | Extract an archive. |
