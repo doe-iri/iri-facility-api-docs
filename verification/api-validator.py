@@ -17,7 +17,7 @@ API_TOKEN = os.environ.get("IRI_API_TOKEN")
 # Argument parsing (script-owned, not pytest)
 parser = argparse.ArgumentParser(add_help=True)
 parser.add_argument("--baseurl", help="Base URL of the API under test. Default: http://localhost:8000/")
-parser.add_argument("--schema-url", help="URL to the OpenAPI schema. Cannot be used with --schema-path. Default: <baseurl>/openapi.json")
+parser.add_argument("--schema-url", help="URL to the OpenAPI schema (also the facility spec in --checkspeccompliance mode). Cannot be used with --schema-path. Default: <baseurl>/openapi.json")
 parser.add_argument("--schema-path", help="Path to the OpenAPI schema file. Cannot be used with --schema-url. Default: None")
 parser.add_argument("--report-name", help="Name of the HTML/XML report file. Default: schemathesis-report", default="schemathesis-report")
 parser.add_argument("--checkspeccompliance", action="store_true", help="Check facility spec compliance against official spec (operationIds)")
@@ -48,6 +48,9 @@ if args.schema_path:
     SCHEMA_PATH = args.schema_path
 if not args.schema_url and not args.schema_path and not args.checkspeccompliance:
     SCHEMA_URL = f"{BASE_URL}/openapi.json"
+# Sites publish their spec at different paths (/openapi.json, /api/v2/openapi.json),
+# so compliance mode compares against --schema-url when one is given.
+FACILITY_SCHEMA_URL = args.schema_url or f"{BASE_URL.rstrip('/')}/openapi.json"
 
 # Load schema BEFORE test definition
 schema = None
@@ -145,7 +148,7 @@ def test_spec_compliance():
         pytest.fail("--official-schema must be provided with --checkspeccompliance")
 
     official_schema = _load_schema(args.official_schema)
-    facility_schema = schemathesis.openapi.from_url(f"{BASE_URL}/openapi.json").raw_schema
+    facility_schema = schemathesis.openapi.from_url(FACILITY_SCHEMA_URL).raw_schema
 
     official_ops = _extract_operation_ids(official_schema)
     facility_ops = _extract_operation_ids(facility_schema)
@@ -192,7 +195,7 @@ def test_spec_compliance():
         payload = {
             "base_url": BASE_URL,
             "official_schema": args.official_schema,
-            "facility_schema_url": f"{BASE_URL}/openapi.json",
+            "facility_schema_url": FACILITY_SCHEMA_URL,
             "present": [
                 {"operationId": op, "method": official_ops[op][1].upper(), "path": official_ops[op][0]}
                 for op in present

@@ -18,69 +18,96 @@ on:
           - OLCF_Open
           - OLCF_Moderate
           - SLAC
+      version:
+        description: "Select API version to validate"
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - v1
+          - v2
 
 permissions:
   contents: write
 
+# Both jobs push to main; never let two runs race on test_results/.
+concurrency:
+  group: matrix-generation
+  cancel-in-progress: false
+
 env:
-  OFFICIAL_SCHEMA: specification-v1/openapi/all_spec_v1.yaml
   IRI_API_TOKEN: "12345"
 
 jobs:
 
   validate:
+    name: validate (${{ matrix.version }}, ${{ matrix.site.name }})
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        include:
+        version: [v1, v2]
+        # Each site is tried for every version. site-validation.py looks for the
+        # version's OpenAPI spec; a site without one is recorded as unsupported.
+        site:
           - name: localhost
-            site: http://127.0.0.1:8000
+            url: http://127.0.0.1:8000
             type: local
           - name: ESnet_East
-            site: https://iri-dev.ppg.es.net/
+            url: https://iri-dev.ppg.es.net/
             type: remote
           - name: ESnet_West
-            site: https://esnet-west.sdn-sense.net/
+            url: https://esnet-west.sdn-sense.net/
             type: remote
           - name: NERSC
-            site: https://api.iri.nersc.gov/
+            url: https://api.iri.nersc.gov/
             type: remote
           - name: ALCF
-            site: https://api.alcf.anl.gov/
+            url: https://api.alcf.anl.gov/
             type: remote
           - name: OLCF_Open
-            site: https://amsc-open.s3m.olcf.ornl.gov/
+            url: https://amsc-open.s3m.olcf.ornl.gov/
             type: remote
           - name: OLCF_Moderate
-            site: https://amsc-moderate.s3m.olcf.ornl.gov/
+            url: https://amsc-moderate.s3m.olcf.ornl.gov/
             type: remote
           - name: SLAC
-            site: https://iri.slac.stanford.edu/
+            url: https://iri.slac.stanford.edu/
             type: remote
 
+    env:
+      OFFICIAL_SCHEMA: specification-${{ matrix.version }}/openapi/all_spec_${{ matrix.version }}.yaml
+
     steps:
-      - name: Set flag for selected site run
+      - name: Set flag for selected site and version
         id: siterun
         run: |
-          if [[ "${{ github.event.inputs.site }}" == "all" || \
-                "${{ matrix.name }}" == "${{ github.event.inputs.site }}" ]]; then
+          if [[ ( "${{ github.event.inputs.site }}" == "all" || \
+                  "${{ matrix.site.name }}" == "${{ github.event.inputs.site }}" ) && \
+                ( "${{ github.event.inputs.version }}" == "all" || \
+                  "${{ matrix.version }}" == "${{ github.event.inputs.version }}" ) ]]; then
             echo "run=true" >> $GITHUB_OUTPUT
           else
             echo "run=false" >> $GITHUB_OUTPUT
-            echo "Skipping ${{ matrix.name }}"
+            echo "Skipping ${{ matrix.site.name }} ${{ matrix.version }}"
           fi
 
       - name: Checkout docs repository
         if: steps.siterun.outputs.run == 'true'
         uses: actions/checkout@v4
 
+      # The reference implementation keeps v1 on the v1.2.0 branch (spec at
+      # /openapi.json, built-in app.demo_adapter) and v2 on main (spec at
+      # /api/v2/openapi.json, demo adapter in the examples/demo-adapter submodule).
       - name: Checkout Python API repository
-        if: steps.siterun.outputs.run == 'true'
+        if: matrix.site.type == 'local' && steps.siterun.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           repository: doe-iri/iri-facility-api-python
+          ref: ${{ matrix.version == 'v1' && 'v1.2.0' || 'main' }}
+          submodules: ${{ matrix.version == 'v1' && 'false' || 'recursive' }}
           path: api
 
       - uses: actions/setup-python@v5
@@ -94,11 +121,11 @@ jobs:
 
       # ---------- LOCAL API ----------
       - name: Build Python API Docker image
-        if: matrix.type == 'local' && steps.siterun.outputs.run == 'true'
+        if: matrix.site.type == 'local' && steps.siterun.outputs.run == 'true'
         run: docker build -t iri-facility-api-base ./api
 
-      - name: Run Python API container
-        if: matrix.type == 'local' && steps.siterun.outputs.run == 'true'
+      - name: Run Python API container (v1)
+        if: matrix.site.type == 'local' && matrix.version == 'v1' && steps.siterun.outputs.run == 'true'
         run: |
           docker run -d -p 8000:8000 --name iri-facility-api-base \
             -e IRI_API_ADAPTER_facility=app.demo_adapter.DemoAdapter \
@@ -111,11 +138,36 @@ jobs:
             -e IRI_API_TOKEN=${IRI_API_TOKEN} \
             iri-facility-api-base
 
+      # Same wiring as the python repository's api-validation.yml: the image
+      # holds the framework and the demo adapter is mounted from the submodule.
+      - name: Run Python API container (v2)
+        if: matrix.site.type == 'local' && matrix.version == 'v2' && steps.siterun.outputs.run == 'true'
+        run: |
+          docker run -d -p 8000:8000 --name iri-facility-api-base \
+            -v "$GITHUB_WORKSPACE/api/examples/demo-adapter:/demo-adapter" \
+            -e PYTHONPATH=/demo-adapter \
+            -e IRI_API_ADAPTER_facility=demo_adapter.combined.DemoAdapter \
+            -e IRI_API_ADAPTER_status=demo_adapter.combined.DemoAdapter \
+            -e IRI_API_ADAPTER_account=demo_adapter.combined.DemoAdapter \
+            -e IRI_API_ADAPTER_compute=demo_adapter.combined.DemoAdapter \
+            -e IRI_API_ADAPTER_filesystem=demo_adapter.combined.DemoAdapter \
+            -e IRI_API_ADAPTER_storage=demo_adapter.combined.DemoAdapter \
+            -e IRI_API_ADAPTER_task=demo_adapter.combined.DemoAdapter \
+            -e IRI_IDEMPOTENCY_STORE=demo_adapter.compute.idempotency.InMemoryIdempotencyStore \
+            -e API_URL_ROOT=http://127.0.0.1:8000 \
+            -e IRI_API_TOKEN=${IRI_API_TOKEN} \
+            iri-facility-api-base \
+            sh -c "uv pip install --system 'redis>=7.2.0,<8.0.0' && fastapi run app/main.py --port 8000"
+
       - name: Wait for API readiness
-        if: matrix.type == 'local' && steps.siterun.outputs.run == 'true'
+        if: matrix.site.type == 'local' && steps.siterun.outputs.run == 'true'
         run: |
           for i in {1..60}; do
-            if curl -fs http://127.0.0.1:8000/openapi.json; then exit 0; fi
+            if curl -fs -o /dev/null "http://127.0.0.1:8000/api/${{ matrix.version }}/openapi.json" || \
+               curl -fs -o /dev/null http://127.0.0.1:8000/openapi.json; then
+              echo "API ready"
+              exit 0
+            fi
             sleep 2
           done
           docker logs iri-facility-api-base
@@ -127,22 +179,25 @@ jobs:
         run: |
           mkdir -p verification/output
           python verification/site-validation.py \
+            --api-version "${{ matrix.version }}" \
+            --name "${{ matrix.site.name }}" \
             --official-schema "$OFFICIAL_SCHEMA" \
-            --sites "${{ matrix.site }}"
+            --sites "${{ matrix.site.url }}" \
+            --output-dir verification/output
 
       - name: Upload validation artifacts
         if: steps.siterun.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: validation-${{ matrix.name }}
+          name: validation-${{ matrix.version }}-${{ matrix.site.name }}
           path: verification/output/
 
       # Stop local container
       - name: Stop and remove local container
-        if: always() && matrix.type == 'local' && steps.siterun.outputs.run == 'true'
+        if: always() && matrix.site.type == 'local' && steps.siterun.outputs.run == 'true'
         run: docker stop iri-facility-api-base || true && docker rm iri-facility-api-base || true
 
-# Build matrix report after all validations are complete
+# Build matrix reports after all validations are complete
   build-global-report:
     needs: validate
     runs-on: ubuntu-latest
@@ -170,58 +225,60 @@ jobs:
         with:
           path: collected-output
 
-      - name: Merge outputs into single directory
+      # Results live under verification/test_results/<version>/{latest,history}.
+      # Only versions that produced artifacts in this run are rebuilt; a site
+      # that ran replaces its previous latest results, others are kept.
+      - name: Merge outputs, build reports and store history
         run: |
-          mkdir -p verification/test_results/latest
+          DATE=${{ steps.reportdate.outputs.DATE }}
           shopt -s nullglob
 
-          for artifact in collected-output/*; do
-            for site in "$artifact"/*; do
+          for version in v1 v2; do
+            artifacts=(collected-output/validation-$version-*)
+            if [ ${#artifacts[@]} -eq 0 ]; then
+              echo "No $version artifacts in this run"
+              continue
+            fi
+
+            results=verification/test_results/$version
+            mkdir -p "$results/latest"
+
+            for artifact in "${artifacts[@]}"; do
+              for site in "$artifact"/*/; do
+                host=$(basename "$site")
+                echo "Updating latest $version results for $host"
+                rm -rf "$results/latest/$host"
+                mkdir -p "$results/latest/$host"
+                cp -r "$site". "$results/latest/$host/"
+              done
+            done
+
+            output=verification/output/$version
+            rm -rf "$output"
+            mkdir -p "$output"
+            for site in "$results"/latest/*/; do
+              cp -r "${site%/}" "$output/"
+            done
+
+            python verification/build-report.py \
+              --api-version "$version" \
+              --official-schema "specification-$version/openapi/all_spec_$version.yaml" \
+              --output-dir "$output"
+
+            mkdir -p "$results/history/$DATE"
+            for report in full-report.md summary.json; do
+              cp "$output/$report" "$results/latest/$report"
+              cp "$output/$report" "$results/history/$DATE/$report"
+            done
+            for site in "$output"/*/; do
               host=$(basename "$site")
-
-              echo "Updating latest results for $host"
-
-              rm -rf verification/test_results/latest/$host
-              mkdir -p verification/test_results/latest/$host
-
-              cp -r "$site"/* verification/test_results/latest/$host/
+              rm -rf "$results/history/$DATE/$host"
+              mkdir -p "$results/history/$DATE/$host"
+              cp -r "$site". "$results/history/$DATE/$host/"
             done
           done
 
-      - name: Prepare output from latest data
-        run: |
-          rm -rf verification/output
-          mkdir -p verification/output
-
-          shopt -s nullglob
-          for site in verification/test_results/latest/*; do
-            cp -r "$site" verification/output/
-          done
-
-      - name: Build matrix report
-        run: |
-          python verification/build-report.py \
-            --official-schema "$OFFICIAL_SCHEMA"
-
-      - name: Store versioned + latest matrix report + per-site results
-        run: |
-          DATE=${{ steps.reportdate.outputs.DATE }}
-          mkdir -p verification/test_results/history/$DATE
-
-          if [ -f verification/output/full-report.md ]; then
-            cp verification/output/full-report.md \
-              verification/test_results/history/$DATE/
-            cp verification/output/full-report.md \
-              verification/test_results/latest/full-report.md
-          fi
-
-          for site in verification/output/*; do
-            [ -d "$site" ] || continue
-
-            host=$(basename "$site")
-            mkdir -p verification/test_results/history/$DATE/$host
-            cp -r "$site"/* verification/test_results/history/$DATE/$host/
-          done
+          python verification/build-report.py --write-index verification/test_results
 
       - name: Commit matrix report
         run: |
@@ -229,7 +286,7 @@ jobs:
           git config user.email "actions@github.com"
 
           git add verification/test_results/
-          git commit -m "Matrix report generated at ${{ steps.reportdate.outputs.DATE }}" || echo "No changes"
+          git commit -m "Matrix report generated at ${{ steps.reportdate.outputs.DATE }}" || { echo "No changes"; exit 0; }
 
-          git push
-
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
