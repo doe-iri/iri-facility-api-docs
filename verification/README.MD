@@ -212,6 +212,10 @@ python site-validation.py --api-version v2 --name NERSC \
 python build-report.py --official-schema ../specification-v2/openapi/all_spec_v2.yaml --output-dir output/v2
 ```
 
+In the official-spec run, `site-validation.py` passes the discovered spec as `--facility-schema-url`, and operations the site does not define (matched by operationId or by method and path) are skipped with `not in facility spec: <METHOD path>`. Without this, they would be called, get the 404 that the official spec documents, and show as PASSED. The report lists them as MISSING.
+
+`--rate-limit <count>/<s|m|h|d>` (on both scripts) caps the schemathesis request rate; schemathesis waits for a free slot instead of failing. The workflow sets `rate_limit: 5/s` on ALCF, which answers 429 above 10 requests/s per user. Its v1 and v2 jobs run in parallel, so the per-job value is half of that.
+
 For the local reference implementation, the workflow builds `doe-iri/iri-facility-api-python` from branch `v1.2.0` for v1 and from `main` with the `examples/demo-adapter` submodule for v2.
 
 ### Results layout

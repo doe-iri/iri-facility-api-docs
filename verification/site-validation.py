@@ -97,7 +97,7 @@ def discover_spec(site: str, api_version: str, extra_paths=None):
     }
 
 
-def run_for_site(site, name, api_version, official_schema, validator_script, output_dir, extra_paths):
+def run_for_site(site, name, api_version, official_schema, validator_script, output_dir, extra_paths, rate_limit):
     """ Run all validation steps for a single site. """
     host = hostname_from_url(site)
     site_dir = output_dir / host
@@ -120,6 +120,7 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         return
     spec_url = discovery["spec_url"]
     print(f"Using {api_version} spec {spec_url}")
+    limit = ["--rate-limit", rate_limit] if rate_limit else []
 
     # 1. Spec compliance
     run_cmd([
@@ -127,7 +128,7 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         "--baseurl", site,
         "--checkspeccompliance",
         "--official-schema", official_schema,
-        "--schema-url", spec_url,
+        "--facility-schema-url", spec_url,
         "--report-name", str(site_dir / "spec"),
         "--compliance-json", str(site_dir / "spec.compliance.json")
     ])
@@ -137,15 +138,18 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         sys.executable, str(validator_script),
         "--baseurl", site,
         "--schema-url", spec_url,
-        "--report-name", str(site_dir / "local")
+        "--report-name", str(site_dir / "local"),
+        *limit,
     ])
 
-    # 3. Official schema validation
+    # 3. Official schema validation; operations missing from the site's spec are skipped
     run_cmd([
         sys.executable, str(validator_script),
         "--baseurl", site,
         "--schema-path", official_schema,
-        "--report-name", str(site_dir / "official")
+        "--facility-schema-url", spec_url,
+        "--report-name", str(site_dir / "official"),
+        *limit,
     ])
 
 
@@ -160,6 +164,8 @@ def main():
     parser.add_argument("--spec-path", action="append",
                         help="Extra spec path to try before the defaults /api/<version>/openapi.json "
                              "and /openapi.json. May be repeated.")
+    parser.add_argument("--rate-limit",
+                        help="Maximum request rate for the schemathesis runs, e.g. 10/s. Default: no limit")
     parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR),
                         help="Directory for per-site results. Default: verification/output")
 
@@ -188,7 +194,7 @@ def main():
     for site in args.sites:
         print(f"\n=== Running {args.api_version} validation for {site} ===")
         run_for_site(site, args.name, args.api_version, args.official_schema,
-                     validator_script, output_dir, args.spec_path)
+                     validator_script, output_dir, args.spec_path, args.rate_limit)
 
 
 if __name__ == "__main__":
