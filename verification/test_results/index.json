@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-16T23:56:15Z",
+  "versions": {
+    "v1": {
+      "latest": {
+        "summary": "v1/latest/summary.json",
+        "report": "v1/latest/full-report.md",
+        "generated_at": "2026-12-16T23:56:14Z"
+      },
+      "history": [
+        {
+          "date": "2026-12-16",
+          "summary": "v1/history/2026-12-16/summary.json",
+          "report": "v1/history/2026-12-16/full-report.md"
+        },
+        {
+          "date": "2026-05-06",
+          "report": "v1/history/2026-05-06/full-report.md"
+        },
+        {
+          "date": "2026-04-25",
+          "report": "v1/history/2026-04-25/full-report.md"
+        },
+        {
+          "date": "2026-04-03",
+          "report": "v1/history/2026-04-03/full-report.md"
+        },
+        {
+          "date": "2026-03-19",
+          "report": "v1/history/2026-03-19/full-report.md"
+        },
+        {
+          "date": "2026-03-05",
+          "report": "v1/history/2026-03-05/full-report.md"
+        },
+        {
+          "date": "2026-02-20",
+          "report": "v1/history/2026-02-20/full-report.md"
+        },
+        {
+          "date": "2026-02-17",
+          "report": "v1/history/2026-02-17/full-report.md"
+        }
+      ]
+    },
+    "v2": {
+      "latest": {
+        "summary": "v2/latest/summary.json",
+        "report": "v2/latest/full-report.md",
+        "generated_at": "2026-12-16T23:56:14Z"
+      },
+      "history": [
+        {
+          "date": "2026-12-16",
+          "summary": "v2/history/2026-12-16/summary.json",
+          "report": "v2/history/2026-12-16/full-report.md"
+        }
+      ]
+    }
+  }
+}

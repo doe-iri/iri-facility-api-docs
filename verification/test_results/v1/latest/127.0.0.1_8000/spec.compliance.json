@@ -3,12 +3,12 @@
   "counts": {
     "extra": 0,
     "missing": 0,
-    "present": 43
+    "present": 45
   },
   "extra": [],
   "facility_schema_url": "http://127.0.0.1:8000/openapi.json",
   "missing": [],
-  "official_schema": "specification/openapi/all_spec.yaml",
+  "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
   "present": [
     {
       "method": "DELETE",
@@ -72,6 +72,11 @@
     },
     {
       "method": "GET",
+      "operationId": "getComputeResources",
+      "path": "/api/v1/compute/resources"
+    },
+    {
+      "method": "GET",
       "operationId": "getEventByIncident",
       "path": "/api/v1/status/events/{event_id}"
     },
@@ -84,6 +89,11 @@
       "method": "GET",
       "operationId": "getFacility",
       "path": "/api/v1/facility"
+    },
+    {
+      "method": "GET",
+      "operationId": "getFilesystemResources",
+      "path": "/api/v1/filesystem/resources"
     },
     {
       "method": "GET",

@@ -1,0 +1,19 @@
+{
+  "api_version": "v2",
+  "attempts": [
+    {
+      "result": "ok",
+      "status": 200,
+      "url": "https://amsc-moderate.s3m.olcf.ornl.gov/api/v2/openapi.json"
+    }
+  ],
+  "base_url": "https://amsc-moderate.s3m.olcf.ornl.gov/",
+  "checked_at": "2026-12-16T23:19:22Z",
+  "host": "amsc-moderate.s3m.olcf.ornl.gov",
+  "name": "OLCF_Moderate",
+  "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
+  "reason": "",
+  "spec_url": "https://amsc-moderate.s3m.olcf.ornl.gov/api/v2/openapi.json",
+  "spec_version": "2.0.0",
+  "supported": true
+}
