@@ -27,7 +27,16 @@ parser.add_argument("--max-examples", type=int, help="Maximum number of examples
 parser.add_argument("--deadline", type=int, help="Deadline for each test in milliseconds. Default: 30000 (30s)")
 parser.add_argument("--facility-schema-url", help="URL of the facility's own OpenAPI spec. In --checkspeccompliance mode it is the spec compared against the official one; with --schema-path, operations the facility does not define are skipped instead of called. Default: --schema-url, else <baseurl>/openapi.json")
 parser.add_argument("--rate-limit", help="Maximum request rate, as <count>/<s|m|h|d>, e.g. 10/s. Default: no limit")
+parser.add_argument("--phases", default="examples,coverage,fuzzing",
+                    help="Comma-separated schemathesis phases to run: examples (from the spec), coverage "
+                         "(boundary and invalid values for every parameter), fuzzing (--max-examples random cases). "
+                         "Default: all three")
+parser.add_argument("--generation-mode", choices=["all", "positive", "negative"], default="all",
+                    help="Generate valid inputs (positive), invalid ones (negative) or both. Default: all")
 args, _ = parser.parse_known_args()
+PHASES = {p.strip() for p in args.phases.split(",") if p.strip()}
+if not PHASES or PHASES - {"examples", "coverage", "fuzzing"}:
+    parser.error(f"--phases must list examples, coverage and/or fuzzing, got {args.phases!r}")
 
 
 # Schemathesis settings for CI mode
@@ -74,6 +83,12 @@ if not args.checkspeccompliance:
         # case.call() reads this config and blocks until the limiter has a free slot.
         schema.config.update(rate_limit=args.rate_limit)
         print(f"Rate limit: {args.rate_limit}")
+    # The pytest plugin reads these when it collects test_api below.
+    for _phase in ("examples", "coverage", "fuzzing"):
+        getattr(schema.config.phases, _phase).enabled = _phase in PHASES
+    if args.generation_mode != "all":
+        schema.config.generation.update(modes=[schemathesis.GenerationMode(args.generation_mode)])
+    print(f"Phases: {','.join(sorted(PHASES))}; generation mode: {args.generation_mode}")
 
 # Header sanitization
 TOKEN = re.compile(r"^[A-Za-z0-9!#$%&'*+\-.^_`|~]+$").fullmatch

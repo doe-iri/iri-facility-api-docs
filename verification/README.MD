@@ -214,7 +214,17 @@ python build-report.py --official-schema ../specification-v2/openapi/all_spec_v2
 
 In the official-spec run, `site-validation.py` passes the discovered spec as `--facility-schema-url`, and operations the site does not define (matched by operationId or by method and path) are skipped with `not in facility spec: <METHOD path>`. Without this, they would be called, get the 404 that the official spec documents, and show as PASSED. The report lists them as MISSING.
 
-`--rate-limit <count>/<s|m|h|d>` (on both scripts) caps the schemathesis request rate; schemathesis waits for a free slot instead of failing. The workflow sets `rate_limit: 5/s` on ALCF, which answers 429 above 10 requests/s per user. Its v1 and v2 jobs run in parallel, so the per-job value is half of that.
+`--rate-limit <count>/<s|m|h|d>` (on both scripts) caps the schemathesis request rate; schemathesis waits for a free slot instead of failing. The workflow's `rate_limit` input (default `10/s`) applies to every remote site per job, and a site's own `rate_limit` in the matrix wins: ALCF keeps `5/s` because it answers 429 above 10 requests/s per user and its v1 and v2 jobs run in parallel. The local reference implementation is not limited.
+
+`site-validation.py --test-level` (workflow input `test_level`) sets how many cases schemathesis sends. Request counts are for one run of the 48-operation v2 spec against the reference implementation:
+
+| Level | `api-validator.py` options | Requests |
+|---|---|---|
+| `quick` (default) | `--phases examples,fuzzing --max-examples 5` | about 290 |
+| `standard` | `--phases examples,coverage,fuzzing --generation-mode positive --max-examples 5` | about 890 |
+| `full` | `--phases examples,coverage,fuzzing --max-examples 20` | about 3100 |
+
+The coverage phase sends boundary and invalid values for every parameter and is most of the difference. `quick` checks that each operation answers its examples and a few random valid and invalid requests as the spec says. Each site's `site.json` and `summary.json` entry records `test_level` and `rate_limit`, and the Markdown report names the level.
 
 For the local reference implementation, the workflow builds `doe-iri/iri-facility-api-python` from branch `v1.2.0` for v1 and from `main` with the `examples/demo-adapter` submodule for v2.
 

@@ -20,6 +20,15 @@ from urllib.parse import urlparse
 
 DEFAULT_OUTPUT_DIR = Path(__file__).parent / "output"
 FETCH_TIMEOUT = 30
+# api-validator.py options per test level. Requests for one run of the 48
+# operation v2 spec against the reference implementation, 2026-12-17:
+# quick 288, standard 892, full 3114. The coverage phase (boundary and
+# invalid values for every parameter) is most of the difference.
+TEST_LEVELS = {
+    "quick": ["--phases", "examples,fuzzing", "--max-examples", "5"],
+    "standard": ["--phases", "examples,coverage,fuzzing", "--generation-mode", "positive", "--max-examples", "5"],
+    "full": ["--phases", "examples,coverage,fuzzing", "--max-examples", "20"],
+}
 
 
 def hostname_from_url(url: str) -> str:
@@ -97,7 +106,8 @@ def discover_spec(site: str, api_version: str, extra_paths=None):
     }
 
 
-def run_for_site(site, name, api_version, official_schema, validator_script, output_dir, extra_paths, rate_limit):
+def run_for_site(site, name, api_version, official_schema, validator_script, output_dir, extra_paths,
+                 rate_limit, test_level):
     """ Run all validation steps for a single site. """
     host = hostname_from_url(site)
     site_dir = output_dir / host
@@ -111,6 +121,8 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         "api_version": api_version,
         "official_schema": official_schema,
         "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "test_level": test_level,
+        "rate_limit": rate_limit or "",
         **discovery,
     }
     (site_dir / "site.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -120,7 +132,7 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         return
     spec_url = discovery["spec_url"]
     print(f"Using {api_version} spec {spec_url}")
-    limit = ["--rate-limit", rate_limit] if rate_limit else []
+    limit = (["--rate-limit", rate_limit] if rate_limit else []) + TEST_LEVELS[test_level]
 
     # 1. Spec compliance
     run_cmd([
@@ -166,6 +178,10 @@ def main():
                              "and /openapi.json. May be repeated.")
     parser.add_argument("--rate-limit",
                         help="Maximum request rate for the schemathesis runs, e.g. 10/s. Default: no limit")
+    parser.add_argument("--test-level", choices=sorted(TEST_LEVELS), default="quick",
+                        help="How many schemathesis cases to send: quick (examples and 5 random cases per "
+                             "operation), standard (adds valid boundary values), full (adds invalid values, "
+                             "20 random cases). Default: quick")
     parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR),
                         help="Directory for per-site results. Default: verification/output")
 
@@ -179,6 +195,8 @@ def main():
 
     if not re.fullmatch(r"v\d+", args.api_version):
         parser.error(f"--api-version must look like v1 or v2, got {args.api_version!r}")
+    if args.rate_limit and not re.fullmatch(r"[1-9][0-9]{0,5}/[smhd]", args.rate_limit):
+        parser.error(f"--rate-limit must look like 10/s or 300/m, got {args.rate_limit!r}")
     if args.name and len(args.sites) != 1:
         parser.error("--name can only be used with a single --sites URL")
 
@@ -192,9 +210,10 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for site in args.sites:
-        print(f"\n=== Running {args.api_version} validation for {site} ===")
+        print(f"\n=== Running {args.api_version} validation for {site} "
+              f"(test level {args.test_level}, rate limit {args.rate_limit or 'none'}) ===")
         run_for_site(site, args.name, args.api_version, args.official_schema,
-                     validator_script, output_dir, args.spec_path, args.rate_limit)
+                     validator_script, output_dir, args.spec_path, args.rate_limit, args.test_level)
 
 
 if __name__ == "__main__":
