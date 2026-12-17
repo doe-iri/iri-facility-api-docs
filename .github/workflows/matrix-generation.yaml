@@ -38,7 +38,7 @@ on:
           - standard
           - full
       rate_limit:
-        description: "Max requests per job to each remote site, e.g. 10/s or 300/m (ALCF always uses its own 5/s)"
+        description: "Max requests per job to each remote site, e.g. 10/s or 300/m (ALCF always uses its own 4/s)"
         type: string
         required: true
         default: "10/s"
@@ -68,7 +68,7 @@ jobs:
         # version's OpenAPI spec; a site without one is recorded as unsupported.
         # Remote sites get the rate_limit input (default 10/s) per job; a
         # site's own rate_limit here wins. The v1 and v2 jobs for a site run
-        # at the same time with separate limiters, so 5/s per job keeps ALCF
+        # at the same time with separate limiters, so 4/s per job keeps ALCF
         # under its 10 requests/s per-user limit. localhost is not limited.
         site:
           - name: localhost
@@ -86,7 +86,7 @@ jobs:
           - name: ALCF
             url: https://api.alcf.anl.gov/
             type: remote
-            rate_limit: 5/s
+            rate_limit: 4/s
           - name: OLCF_Open
             url: https://amsc-open.s3m.olcf.ornl.gov/
             type: remote
