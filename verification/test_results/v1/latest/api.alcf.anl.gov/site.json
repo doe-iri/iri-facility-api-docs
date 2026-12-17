@@ -8,12 +8,14 @@
     }
   ],
   "base_url": "https://api.alcf.anl.gov/",
-  "checked_at": "2026-12-16T23:19:27Z",
+  "checked_at": "2026-12-17T13:08:36Z",
   "host": "api.alcf.anl.gov",
   "name": "ALCF",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "rate_limit": "5/s",
   "reason": "",
   "spec_url": "https://api.alcf.anl.gov/api/v1/openapi.json",
   "spec_version": "1.0.0",
-  "supported": true
+  "supported": true,
+  "test_level": "standard"
 }

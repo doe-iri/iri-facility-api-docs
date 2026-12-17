@@ -8,12 +8,14 @@
     }
   ],
   "base_url": "https://esnet-west.sdn-sense.net/",
-  "checked_at": "2026-12-16T23:19:27Z",
+  "checked_at": "2026-12-17T13:08:43Z",
   "host": "esnet-west.sdn-sense.net",
   "name": "ESnet_West",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "rate_limit": "10/s",
   "reason": "",
   "spec_url": "https://esnet-west.sdn-sense.net/api/v1/openapi.json",
   "spec_version": "1.0.0",
-  "supported": true
+  "supported": true,
+  "test_level": "standard"
 }

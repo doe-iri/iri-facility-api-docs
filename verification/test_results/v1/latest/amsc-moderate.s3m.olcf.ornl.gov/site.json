@@ -13,12 +13,14 @@
     }
   ],
   "base_url": "https://amsc-moderate.s3m.olcf.ornl.gov/",
-  "checked_at": "2026-12-16T23:19:17Z",
+  "checked_at": "2026-12-17T13:08:36Z",
   "host": "amsc-moderate.s3m.olcf.ornl.gov",
   "name": "OLCF_Moderate",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "rate_limit": "10/s",
   "reason": "no v1 OpenAPI spec found (https://amsc-moderate.s3m.olcf.ornl.gov/api/v1/openapi.json: HTTP 401; https://amsc-moderate.s3m.olcf.ornl.gov/openapi.json: HTTP 401)",
   "spec_url": "",
   "spec_version": "",
-  "supported": false
+  "supported": false,
+  "test_level": "standard"
 }
