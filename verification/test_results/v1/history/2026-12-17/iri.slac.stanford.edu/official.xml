@@ -1,0 +1,3537 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="34" skipped="3" tests="46" time="304.792" timestamp="2026-12-16T23:24:50.265378+00:00" hostname="runnervmee2he"><properties><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/account/capabilities]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2FjY291bnQvY2FwYWJpbGl0aWVzXToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/account/capabilities/{capability_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2FjY291bnQvY2FwYWJpbGl0aWVzL3tjYXBhYmlsaXR5X2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/account/projects]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2FjY291bnQvcHJvamVjdHNdOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/account/projects/{project_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2FjY291bnQvcHJvamVjdHMve3Byb2plY3RfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2FjY291bnQvcHJvamVjdHMve3Byb2plY3RfaWR9L3Byb2plY3RfYWxsb2NhdGlvbnMve3Byb2plY3RfYWxsb2NhdGlvbl9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2FjY291bnQvcHJvamVjdHMve3Byb2plY3RfaWR9L3Byb2plY3RfYWxsb2NhdGlvbnMve3Byb2plY3RfYWxsb2NhdGlvbl9pZH0vdXNlcl9hbGxvY2F0aW9ucy97dXNlcl9hbGxvY2F0aW9uX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/compute/job/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9jb21wdXRlL2pvYi97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMW1zLCBvZiB3aGljaCB+IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[PUT /api/v1/compute/job/{resource_id}/{job_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BVVCAvYXBpL3YxL2NvbXB1dGUvam9iL3tyZXNvdXJjZV9pZH0ve2pvYl9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/compute/status/{resource_id}/{job_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2NvbXB1dGUvc3RhdHVzL3tyZXNvdXJjZV9pZH0ve2pvYl9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/compute/status/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9jb21wdXRlL3N0YXR1cy97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/facility]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZhY2lsaXR5XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDEuOTYgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gODktMTI2IG1zLCBvZiB3aGljaCB+IDAtMTAgbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDIwIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCiAgICAtIEV2ZW50czoKICAgICAgKiAxMC4wMCUsIFJldHJpZWQgZHJhdyBmcm9tIHRleHQoY2hhcmFjdGVycyhjb2RlYz0ndXRmLTgnKSkuZmlsdGVyKGxhbWJkYSBrZXk6IGtleSBub3QgaW4ga25vd24pLmZpbHRlcihub3RfeWV0X2luX3VuaXF1ZV9saXN0KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MjA=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/facility/sites]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZhY2lsaXR5L3NpdGVzXToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDEuOTcgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMjgtMTEwIG1zLCBvZiB3aGljaCB+IDAtMjEgbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDIwIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDIgaW52YWxpZCB0ZXN0IGNhc2VzCiAgICAtIEV2ZW50czoKICAgICAgKiA5LjA5JSwgUmV0cmllZCBkcmF3IGZyb20gc2NoZW1hKG9iamVjdCkuZmlsdGVyKGxhbWJkYSB2YWx1ZTogZmlsdGVyX3ZhbHVlcyh2YWx1ZSwgY2hvc2VuKSBhbmQgKG5vdCBtdXRhdGVkX3BhcmFtZXRlcl9yZWFkc19hc192YWxpZChjYXN0KCdkaWN0W3N0ciwgQW55XScsIHZhbHVlKSwgbWV0YWRhdGEsIHBhcmFtZXRlcl92YWxpZGF0b3IpKSkgdG8gc2F0aXNmeSBmaWx0ZXIKICAgICAgKiA5LjA5JSwgZ2F2ZSB1cCBiZWNhdXNlOiBBYm9ydGVkIHRlc3QgYmVjYXVzZSB1bmFibGUgdG8gc2F0aXNmeSBzY2hlbWEob2JqZWN0KS5maWx0ZXIobGFtYmRhIHZhbHVlOiBmaWx0ZXJfdmFsdWVzKHZhbHVlLCBjaG9zZW4pIGFuZCAobm90IG11dGF0ZWRfcGFyYW1ldGVyX3JlYWRzX2FzX3ZhbGlkKGNhc3QoJ2RpY3Rbc3RyLCBBbnldJywgdmFsdWUpLCBtZXRhZGF0YSwgcGFyYW1ldGVyX3ZhbGlkYXRvcikpKQogICAgICAqIDQuNTUlLCBSZXRyaWVkIGRyYXcgZnJvbSBGbG9hdFN0cmF0ZWd5KG1pbl92YWx1ZT0tMS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIG1heF92YWx1ZT0xLjc5NzY5MzEzNDg2MjMxNTdlKzMwOCwgYWxsb3dfbmFuPUZhbHNlLCBzbWFsbGVzdF9ub256ZXJvX21hZ25pdHVkZT01ZS0zMjQpLm1hcChsYW1iZGEgdmFsdWU6IHZhbHVlIG9yIDAuMCkuZmlsdGVyKGlzX2FsbG93ZWQpIHRvIHNhdGlzZnkgZmlsdGVyCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0yMA==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/facility/sites/{site_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZhY2lsaXR5L3NpdGVzL3tzaXRlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgxLjk4IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDg5LTEzMCBtcywgb2Ygd2hpY2ggfiAwLTQgbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDIwIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0yMA==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[PUT /api/v1/filesystem/chmod/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BVVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vY2htb2Qve3Jlc291cmNlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[PUT /api/v1/filesystem/chown/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BVVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vY2hvd24ve3Jlc291cmNlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/filesystem/stat/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vc3RhdC97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/mkdir/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL21rZGlyL3tyZXNvdXJjZV9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/symlink/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL3N5bWxpbmsve3Jlc291cmNlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDJtcywgb2Ygd2hpY2ggfiAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/filesystem/ls/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vbHMve3Jlc291cmNlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/filesystem/head/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vaGVhZC97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/filesystem/view/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vdmlldy97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/filesystem/tail/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL2ZpbGVzeXN0ZW0vdGFpbC97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/compress/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL2NvbXByZXNzL3tyZXNvdXJjZV9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4xOCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAwIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDQ1OSBpbnZhbGlkIHRlc3QgY2FzZXMKICAgIC0gRXZlbnRzOgogICAgICAqIDM2LjgyJSwgUmV0cmllZCBkcmF3IGZyb20gdGV4dChjaGFyYWN0ZXJzKG1pbl9jb2RlcG9pbnQ9NjUsIG1heF9jb2RlcG9pbnQ9MTIyLCBjYXRlZ29yaWVzPSgnTHQnLCAnTG0nLCAnTG8nLCAnTHUnLCAnTGwnKSksIG1pbl9zaXplPTMpLmZpbHRlcihyZWplY3QpIHRvIHNhdGlzZnkgZmlsdGVyCiAgICAgICogMzYuODIlLCBnYXZlIHVwIGJlY2F1c2U6IEFib3J0ZWQgdGVzdCBiZWNhdXNlIHVuYWJsZSB0byBzYXRpc2Z5IHRleHQoY2hhcmFjdGVycyhtaW5fY29kZXBvaW50PTY1LCBtYXhfY29kZXBvaW50PTEyMiwgY2F0ZWdvcmllcz0oJ0x0JywgJ0xtJywgJ0xvJywgJ0x1JywgJ0xsJykpLCBtaW5fc2l6ZT0zKS5maWx0ZXIocmVqZWN0KQogICAgICAqIDMyLjAzJSwgUmV0cmllZCBkcmF3IGZyb20gaW50ZWdlcnMoKS5maWx0ZXIocmVqZWN0KSB0byBzYXRpc2Z5IGZpbHRlcgogICAgICAqIDMyLjAzJSwgZ2F2ZSB1cCBiZWNhdXNlOiBBYm9ydGVkIHRlc3QgYmVjYXVzZSB1bmFibGUgdG8gc2F0aXNmeSBpbnRlZ2VycygpLmZpbHRlcihyZWplY3QpCiAgICAgICogMzAuNTAlLCBSZXRyaWVkIGRyYXcgZnJvbSBGbG9hdFN0cmF0ZWd5KG1pbl92YWx1ZT0tMS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIG1heF92YWx1ZT0xLjc5NzY5MzEzNDg2MjMxNTdlKzMwOCwgYWxsb3dfbmFuPUZhbHNlLCBzbWFsbGVzdF9ub256ZXJvX21hZ25pdHVkZT01ZS0zMjQpLm1hcChfcmVwbGFjZV96ZXJvX3dpdGhfbm9uemVybykuZmlsdGVyKHJlamVjdCkgdG8gc2F0aXNmeSBmaWx0ZXIKICAgICAgKiAzMC41MCUsIGdhdmUgdXAgYmVjYXVzZTogQWJvcnRlZCB0ZXN0IGJlY2F1c2UgdW5hYmxlIHRvIHNhdGlzZnkgRmxvYXRTdHJhdGVneShtaW5fdmFsdWU9LTEuNzk3NjkzMTM0ODYyMzE1N2UrMzA4LCBtYXhfdmFsdWU9MS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIGFsbG93X25hbj1GYWxzZSwgc21hbGxlc3Rfbm9uemVyb19tYWduaXR1ZGU9NWUtMzI0KS5tYXAoX3JlcGxhY2VfemVyb193aXRoX25vbnplcm8pLmZpbHRlcihyZWplY3QpCiAgICAgICogMC40NCUsIFJldHJpZWQgZHJhdyBmcm9tIGJvb2xlYW5zKCkuZmlsdGVyKHJlamVjdCkgdG8gc2F0aXNmeSBmaWx0ZXIKICAgICAgKiAwLjQ0JSwgZ2F2ZSB1cCBiZWNhdXNlOiBBYm9ydGVkIHRlc3QgYmVjYXVzZSB1bmFibGUgdG8gc2F0aXNmeSBib29sZWFucygpLmZpbHRlcihyZWplY3QpCiAgICAgICogMC4yMiUsIGdhdmUgdXAgYmVjYXVzZTogQWJvcnRlZCB0ZXN0IGJlY2F1c2UgdW5hYmxlIHRvIHNhdGlzZnkgbm9uZSgpLmZpbHRlcihyZWplY3QpCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0xLCBidXQgPCAxJSBvZiB0ZXN0IGNhc2VzIHNhdGlzZmllZCBhc3N1bXB0aW9ucw==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/extract/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL2V4dHJhY3Qve3Jlc291cmNlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDFtcywgb2Ygd2hpY2ggfiAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTE=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/mv/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL212L3tyZXNvdXJjZV9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMSBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogfiA5bXMsIG9mIHdoaWNoIH4gMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/cp/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL2NwL3tyZXNvdXJjZV9pZH1dOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDAgaW52YWxpZCB0ZXN0IGNhc2VzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0x" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[POST /api/v1/filesystem/upload/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW1BPU1QgL2FwaS92MS9maWxlc3lzdGVtL3VwbG9hZC97cmVzb3VyY2VfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/status/resources]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3N0YXR1cy9yZXNvdXJjZXNdOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMi4wMyBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogfiA5MC0xNDcgbXMsIG9mIHdoaWNoIH4gMC0xNiBtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMjAgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMCBpbnZhbGlkIHRlc3QgY2FzZXMKICAgIC0gRXZlbnRzOgogICAgICAqIDUuMDAlLCBSZXRyaWVkIGRyYXcgZnJvbSB0ZXh0KGNoYXJhY3RlcnMoY29kZWM9J3V0Zi04JykpLmZpbHRlcihub3RfeWV0X2luX3VuaXF1ZV9saXN0KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MjA=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/status/resources/{resource_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3N0YXR1cy9yZXNvdXJjZXMve3Jlc291cmNlX2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgxLjg1IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDg4LTk1IG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMjAgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMSBpbnZhbGlkIHRlc3QgY2FzZXMKICAgIC0gRXZlbnRzOgogICAgICAqIDQuNzYlLCBSZXRyaWVkIGRyYXcgZnJvbSBzY2hlbWEob2JqZWN0KS5tYXAod3JhcHBlcikubWFwKHdyYXBwZXIpLmZpbHRlcih3cmFwcGVyKSB0byBzYXRpc2Z5IGZpbHRlcgogICAgICAqIDQuNzYlLCBnYXZlIHVwIGJlY2F1c2U6IHJlamVjdCgpIGluIF9yZWplY3Rfd2l0aG91dF9uZWdhdGVkX3ZhbHVlcyAobGluZSAyOTIpCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0yMA==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/status/incidents]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3N0YXR1cy9pbmNpZGVudHNdOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMS45NyBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogfiA4LTEwMyBtcywgb2Ygd2hpY2ggfiAwLTggbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDIwIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDQgaW52YWxpZCB0ZXN0IGNhc2VzCiAgICAtIEV2ZW50czoKICAgICAgKiAyMC44MyUsIFJldHJpZWQgZHJhdyBmcm9tIHNjaGVtYShvYmplY3QpLmZpbHRlcihsYW1iZGEgdmFsdWU6IGZpbHRlcl92YWx1ZXModmFsdWUsIGNob3NlbikgYW5kIChub3QgbXV0YXRlZF9wYXJhbWV0ZXJfcmVhZHNfYXNfdmFsaWQoY2FzdCgnZGljdFtzdHIsIEFueV0nLCB2YWx1ZSksIG1ldGFkYXRhLCBwYXJhbWV0ZXJfdmFsaWRhdG9yKSkpIHRvIHNhdGlzZnkgZmlsdGVyCiAgICAgICogMTYuNjclLCBnYXZlIHVwIGJlY2F1c2U6IEFib3J0ZWQgdGVzdCBiZWNhdXNlIHVuYWJsZSB0byBzYXRpc2Z5IHNjaGVtYShvYmplY3QpLmZpbHRlcihsYW1iZGEgdmFsdWU6IGZpbHRlcl92YWx1ZXModmFsdWUsIGNob3NlbikgYW5kIChub3QgbXV0YXRlZF9wYXJhbWV0ZXJfcmVhZHNfYXNfdmFsaWQoY2FzdCgnZGljdFtzdHIsIEFueV0nLCB2YWx1ZSksIG1ldGFkYXRhLCBwYXJhbWV0ZXJfdmFsaWRhdG9yKSkpCiAgICAgICogNC4xNyUsIFJldHJpZWQgZHJhdyBmcm9tIEZsb2F0U3RyYXRlZ3kobWluX3ZhbHVlPS0xLjc5NzY5MzEzNDg2MjMxNTdlKzMwOCwgbWF4X3ZhbHVlPTEuNzk3NjkzMTM0ODYyMzE1N2UrMzA4LCBhbGxvd19uYW49RmFsc2UsIHNtYWxsZXN0X25vbnplcm9fbWFnbml0dWRlPTVlLTMyNCkubWFwKGxhbWJkYSB2YWx1ZTogdmFsdWUgb3IgMC4wKS5maWx0ZXIoaXNfYWxsb3dlZCkgdG8gc2F0aXNmeSBmaWx0ZXIKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTIw" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/status/incidents/{incident_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3N0YXR1cy9pbmNpZGVudHMve2luY2lkZW50X2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgxLjg2IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDg5LTk1IG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMjAgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMSBpbnZhbGlkIHRlc3QgY2FzZXMKICAgIC0gRXZlbnRzOgogICAgICAqIDQuNzYlLCBSZXRyaWVkIGRyYXcgZnJvbSBzY2hlbWEob2JqZWN0KS5tYXAod3JhcHBlcikubWFwKHdyYXBwZXIpLmZpbHRlcih3cmFwcGVyKSB0byBzYXRpc2Z5IGZpbHRlcgogICAgICAqIDQuNzYlLCBnYXZlIHVwIGJlY2F1c2U6IHJlamVjdCgpIGluIF9yZWplY3Rfd2l0aG91dF9uZWdhdGVkX3ZhbHVlcyAobGluZSAyOTIpCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0yMA==" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/status/events]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3N0YXR1cy9ldmVudHNdOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMS45OSBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogfiAxNC0xMTEgbXMsIG9mIHdoaWNoIH4gMC0xMyBtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMjAgcGFzc2luZywgMCBmYWlsaW5nLCBhbmQgMiBpbnZhbGlkIHRlc3QgY2FzZXMKICAgIC0gRXZlbnRzOgogICAgICAqIDEzLjY0JSwgUmV0cmllZCBkcmF3IGZyb20gc2NoZW1hKG9iamVjdCkuZmlsdGVyKGxhbWJkYSB2YWx1ZTogZmlsdGVyX3ZhbHVlcyh2YWx1ZSwgY2hvc2VuKSBhbmQgKG5vdCBtdXRhdGVkX3BhcmFtZXRlcl9yZWFkc19hc192YWxpZChjYXN0KCdkaWN0W3N0ciwgQW55XScsIHZhbHVlKSwgbWV0YWRhdGEsIHBhcmFtZXRlcl92YWxpZGF0b3IpKSkgdG8gc2F0aXNmeSBmaWx0ZXIKICAgICAgKiA5LjA5JSwgZ2F2ZSB1cCBiZWNhdXNlOiBBYm9ydGVkIHRlc3QgYmVjYXVzZSB1bmFibGUgdG8gc2F0aXNmeSBzY2hlbWEob2JqZWN0KS5maWx0ZXIobGFtYmRhIHZhbHVlOiBmaWx0ZXJfdmFsdWVzKHZhbHVlLCBjaG9zZW4pIGFuZCAobm90IG11dGF0ZWRfcGFyYW1ldGVyX3JlYWRzX2FzX3ZhbGlkKGNhc3QoJ2RpY3Rbc3RyLCBBbnldJywgdmFsdWUpLCBtZXRhZGF0YSwgcGFyYW1ldGVyX3ZhbGlkYXRvcikpKQoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MjA=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/status/events/{event_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3N0YXR1cy9ldmVudHMve2V2ZW50X2lkfV06CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgxLjkwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDkwLTEwMCBtcywgb2Ygd2hpY2ggfiAwLTEgbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDIwIHBhc3NpbmcsIDAgZmFpbGluZywgYW5kIDEgaW52YWxpZCB0ZXN0IGNhc2VzCiAgICAtIEV2ZW50czoKICAgICAgKiA0Ljc2JSwgUmV0cmllZCBkcmF3IGZyb20gc2NoZW1hKG9iamVjdCkubWFwKHdyYXBwZXIpLm1hcCh3cmFwcGVyKS5maWx0ZXIod3JhcHBlcikgdG8gc2F0aXNmeSBmaWx0ZXIKICAgICAgKiA0Ljc2JSwgZ2F2ZSB1cCBiZWNhdXNlOiByZWplY3QoKSBpbiBfcmVqZWN0X3dpdGhvdXRfbmVnYXRlZF92YWx1ZXMgKGxpbmUgMjkyKQoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MjA=" /><property name="hypothesis-statistics-verification/api-validator.py::test_api[GET /api/v1/task/{task_id}]" value="dmVyaWZpY2F0aW9uL2FwaS12YWxpZGF0b3IucHk6OnRlc3RfYXBpW0dFVCAvYXBpL3YxL3Rhc2sve3Rhc2tfaWR9XToKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDAgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMSBwYXNzaW5nLCAwIGZhaWxpbmcsIGFuZCAwIGludmFsaWQgdGVzdCBjYXNlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MQ==" /></properties><testcase classname="verification.api-validator" name="test_spec_compliance" time="0.000"><skipped type="pytest.skip" message="Compliance mode not enabled">/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py:151: Compliance mode not enabled</skipped></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/capabilities]" time="9.675"><failure message="JsonSchemaError(operation='GET /api/v1/account/capabilities', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;description...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "b3f190f127ea4294b57c72f9bc82cfe6"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"b3f190f127ea4294b57c72f9bc82cfe6"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/account/capabilities?name=0&amp;modified_since=2026-02-21T12%3A00%3A00Z&amp;offset=0&amp;limit=100'
+  | 
+  |  (1 sub-exception)
+  | (note: 64 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "b3f190f127ea4294b57c72f9bc82cfe6"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/capabilities/{capability_id}]" time="2.595"><failure message="JsonSchemaError(operation='GET /api/v1/account/capabilities/{capability_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n            ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "a0eef67581bb4169bfbbe60709285d6c"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"a0eef67581bb4169bfbbe60709285d6c"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/account/capabilities/0?modified_since=2026-02-21T12%3A00%3A00Z'
+  | 
+  |  (1 sub-exception)
+  | (note: 7 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "a0eef67581bb4169bfbbe60709285d6c"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/projects]" time="1.778"><failure message="JsonSchemaError(operation='GET /api/v1/account/projects', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;description&quot;: &quot;...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "d32e0ee7a177443eba4aa7124b767102"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"d32e0ee7a177443eba4aa7124b767102"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "d32e0ee7a177443eba4aa7124b767102"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/projects/{project_id}]" time="1.672"><failure message="JsonSchemaError(operation='GET /api/v1/account/projects/{project_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "07dce1dcc57942708fc9b1a3d874ad7c"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"07dce1dcc57942708fc9b1a3d874ad7c"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "07dce1dcc57942708fc9b1a3d874ad7c"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/projects/{project_id}/project_allocations]" time="1.646"><failure message="JsonSchemaError(operation='GET /api/v1/account/projects/{project_id}/project_allocations', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "800ac4f374504b489355cb44e4299fe4"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"800ac4f374504b489355cb44e4299fe4"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "800ac4f374504b489355cb44e4299fe4"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}]" time="1.648"><failure message="JsonSchemaError(operation='GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n         ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "5d83070216434db8a1a9d477986cde93"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"5d83070216434db8a1a9d477986cde93"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "5d83070216434db8a1a9d477986cde93"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations]" time="1.678"><failure message="JsonSchemaError(operation='GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "7390db42808d478a8e780890a6b51dab"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"7390db42808d478a8e780890a6b51dab"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0/user_allocations
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "7390db42808d478a8e780890a6b51dab"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}]" time="1.582"><failure message="JsonSchemaError(operation='GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n     ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "d4dd47213aef4d1dba4686502dd04e14"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"d4dd47213aef4d1dba4686502dd04e14"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0/user_allocations/0
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "d4dd47213aef4d1dba4686502dd04e14"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/compute/resources]" time="0.007"><skipped type="pytest.skip" message="not in facility spec: GET /api/v1/compute/resources">/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py:260: not in facility spec: GET /api/v1/compute/resources</skipped></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/compute/job/{resource_id}]" time="48.851"><failure message="JsonSchemaError(operation='POST /api/v1/compute/job/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;descr...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "5f6e86c3b04d4e808c8b7136aec4aa03"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"5f6e86c3b04d4e808c8b7136aec4aa03"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"arguments": ["-n", "100"], "attributes": null, "container": null, "directory": "/home/user/work", "environment": {"OMP_NUM_THREADS": "4"}, "executable": "/usr/bin/python", "inherit_environment": true, "launcher": "srun", "name": "my-job", "post_launch": "echo done", "pre_launch": "module load cuda", "resources": null, "stderr_path": "/home/user/error.txt", "stdin_path": "/home/user/input.txt", "stdout_path": "/home/user/output.txt"}' https://iri.slac.stanford.edu/api/v1/compute/job/0
+  | 
+  |  (1 sub-exception)
+  | (note: 352 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "5f6e86c3b04d4e808c8b7136aec4aa03"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[PUT /api/v1/compute/job/{resource_id}/{job_id}]" time="48.199"><failure message="JsonSchemaError(operation='PUT /api/v1/compute/job/{resource_id}/{job_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n              ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "c75e86f4ec774b0287bffcd594abf1f3"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"c75e86f4ec774b0287bffcd594abf1f3"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"arguments": ["-n", "100"], "attributes": null, "container": null, "directory": "/home/user/work", "environment": {"OMP_NUM_THREADS": "4"}, "executable": "/usr/bin/python", "inherit_environment": true, "launcher": "srun", "name": "my-job", "post_launch": "echo done", "pre_launch": "module load cuda", "resources": null, "stderr_path": "/home/user/error.txt", "stdin_path": "/home/user/input.txt", "stdout_path": "/home/user/output.txt"}' https://iri.slac.stanford.edu/api/v1/compute/job/0/0
+  | 
+  |  (1 sub-exception)
+  | (note: 352 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "c75e86f4ec774b0287bffcd594abf1f3"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/compute/status/{resource_id}/{job_id}]" time="4.024"><failure message="JsonSchemaError(operation='GET /api/v1/compute/status/{resource_id}/{job_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n           ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "ced1a3d197234b35902def988ed080f5"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"ced1a3d197234b35902def988ed080f5"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/compute/status/0/0?historical=true&amp;include_spec=true'
+  | 
+  |  (1 sub-exception)
+  | (note: 20 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "ced1a3d197234b35902def988ed080f5"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/compute/status/{resource_id}]" time="10.454"><failure message="JsonSchemaError(operation='POST /api/v1/compute/status/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "dbd043faf1c24d2a811f34269347c9be"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"dbd043faf1c24d2a811f34269347c9be"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' 'https://iri.slac.stanford.edu/api/v1/compute/status/0?offset=0&amp;limit=100&amp;historical=true&amp;include_spec=true'
+  | 
+  |  (1 sub-exception)
+  | (note: 69 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "dbd043faf1c24d2a811f34269347c9be"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[DELETE /api/v1/compute/cancel/{resource_id}/{job_id}]" time="1.647"><failure message="JsonSchemaError(operation='DELETE /api/v1/compute/cancel/{resource_id}/{job_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n        ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "85364cb63f18493b85979bcee2c83b82"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"85364cb63f18493b85979bcee2c83b82"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/compute/cancel/0/0
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "85364cb63f18493b85979bcee2c83b82"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/facility]" time="3.718" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/facility/sites]" time="9.413" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/facility/sites/{site_id}]" time="3.869" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/resources]" time="0.003"><skipped type="pytest.skip" message="not in facility spec: GET /api/v1/filesystem/resources">/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py:260: not in facility spec: GET /api/v1/filesystem/resources</skipped></testcase><testcase classname="verification.api-validator" name="test_api[PUT /api/v1/filesystem/chmod/{resource_id}]" time="4.452"><failure message="JsonSchemaError(operation='PUT /api/v1/filesystem/chmod/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;d...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "4366263a134d4ef989aa87bb4605cff6"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"4366263a134d4ef989aa87bb4605cff6"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"mode": "777", "path": "/home/user/dir/file.out"}' https://iri.slac.stanford.edu/api/v1/filesystem/chmod/0
+  | 
+  |  (1 sub-exception)
+  | (note: 23 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "4366263a134d4ef989aa87bb4605cff6"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[PUT /api/v1/filesystem/chown/{resource_id}]" time="6.107"><failure message="JsonSchemaError(operation='PUT /api/v1/filesystem/chown/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;d...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "1cb4d83da17942cf95a71c43a05d1398"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"1cb4d83da17942cf95a71c43a05d1398"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"group": "my-group", "owner": "user", "path": "/home/user/dir/file.out"}' https://iri.slac.stanford.edu/api/v1/filesystem/chown/0
+  | 
+  |  (1 sub-exception)
+  | (note: 34 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "1cb4d83da17942cf95a71c43a05d1398"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/file/{resource_id}]" time="1.870"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/file/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "4a8cce14f6d04c598b91e7fec533a469"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"4a8cce14f6d04c598b91e7fec533a469"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/file/0?path='
+  | 
+  |  (1 sub-exception)
+  | (note: 2 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "4a8cce14f6d04c598b91e7fec533a469"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/stat/{resource_id}]" time="2.689"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/stat/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "eaff97dfcaef42488f8c6e25bcb84452"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"eaff97dfcaef42488f8c6e25bcb84452"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/stat/0?path=&amp;dereference=true'
+  | 
+  |  (1 sub-exception)
+  | (note: 10 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "eaff97dfcaef42488f8c6e25bcb84452"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/mkdir/{resource_id}]" time="4.710"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/mkdir/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "cdcd5e07823b45179d4145cc818981f3"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"cdcd5e07823b45179d4145cc818981f3"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"path": "/home/user/dir", "parent": true}' https://iri.slac.stanford.edu/api/v1/filesystem/mkdir/0
+  | 
+  |  (1 sub-exception)
+  | (note: 24 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "cdcd5e07823b45179d4145cc818981f3"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/symlink/{resource_id}]" time="4.294"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/symlink/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n               ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "b99f669b33a84ef5bc9e6820e154bc06"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"b99f669b33a84ef5bc9e6820e154bc06"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"link_path": "/home/user/newlink", "path": "/home/user/dir"}' https://iri.slac.stanford.edu/api/v1/filesystem/symlink/0
+  | 
+  |  (1 sub-exception)
+  | (note: 23 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "b99f669b33a84ef5bc9e6820e154bc06"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/ls/{resource_id}]" time="9.231"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/ls/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;desc...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "4a840ff1a2ec40bc9261594fe4e9568f"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"4a840ff1a2ec40bc9261594fe4e9568f"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/ls/0?path=&amp;showHidden=true&amp;numericUid=true&amp;recursive=true&amp;dereference=true'
+  | 
+  |  (1 sub-exception)
+  | (note: 58 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "4a840ff1a2ec40bc9261594fe4e9568f"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/head/{resource_id}]" time="7.572"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/head/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "1d4e10a469a64aefaa5de37e5f23cdd7"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"1d4e10a469a64aefaa5de37e5f23cdd7"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/head/0?path=&amp;bytes=0&amp;lines=0&amp;skipTrailing=true'
+  | 
+  |  (1 sub-exception)
+  | (note: 48 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "1d4e10a469a64aefaa5de37e5f23cdd7"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/view/{resource_id}]" time="7.189"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/view/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "2e7ffea116d84c80bda2e8377bc3b3de"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"2e7ffea116d84c80bda2e8377bc3b3de"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/view/0?path=&amp;size=5242880&amp;offset=0'
+  | 
+  |  (1 sub-exception)
+  | (note: 43 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "2e7ffea116d84c80bda2e8377bc3b3de"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/tail/{resource_id}]" time="8.957"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/tail/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;de...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "e473f241c53449f0899fe3df7eea4780"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"e473f241c53449f0899fe3df7eea4780"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/tail/0?path=0&amp;bytes=1&amp;lines=1&amp;skipHeading=true'
+  | 
+  |  (1 sub-exception)
+  | (note: 60 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "e473f241c53449f0899fe3df7eea4780"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/checksum/{resource_id}]" time="1.699"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/checksum/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n               ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "8193d289f23c4f1ea006990380477ed8"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"8193d289f23c4f1ea006990380477ed8"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/checksum/0?path='
+  | 
+  |  (1 sub-exception)
+  | (note: 2 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "8193d289f23c4f1ea006990380477ed8"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[DELETE /api/v1/filesystem/rm/{resource_id}]" time="1.812"><failure message="JsonSchemaError(operation='DELETE /api/v1/filesystem/rm/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;d...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "0cfb48431e914b01b6a1742a370e5acc"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"0cfb48431e914b01b6a1742a370e5acc"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/rm/0?path='
+  | 
+  |  (1 sub-exception)
+  | (note: 2 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "0cfb48431e914b01b6a1742a370e5acc"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/compress/{resource_id}]" time="8.117"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/compress/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n              ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "a9dd33f298f749978d8e19085fa10943"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"a9dd33f298f749978d8e19085fa10943"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"path": "/home/user/dir", "target_path": "/home/user/file.tar.gz", "match_pattern": ".*\\.txt$", "dereference": true, "compression": "gzip"}' https://iri.slac.stanford.edu/api/v1/filesystem/compress/0
+  | 
+  |  (1 sub-exception)
+  | (note: 50 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "a9dd33f298f749978d8e19085fa10943"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/extract/{resource_id}]" time="5.781"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/extract/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n               ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "1809e7c89e2f4670a8adef5aacf5ac8f"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"1809e7c89e2f4670a8adef5aacf5ac8f"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"compression": "none", "source_path": "/home/user/dir/file.tar.gz", "target_path": "/home/user/dir"}' https://iri.slac.stanford.edu/api/v1/filesystem/extract/0
+  | 
+  |  (1 sub-exception)
+  | (note: 34 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "1809e7c89e2f4670a8adef5aacf5ac8f"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/mv/{resource_id}]" time="4.676"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/mv/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;des...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "b70a7da6c4e2421fb06708d9fa4bdf42"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"b70a7da6c4e2421fb06708d9fa4bdf42"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"source_path": "/home/user/dir/file.orig", "target_path": "/home/user/dir/file.new"}' https://iri.slac.stanford.edu/api/v1/filesystem/mv/0
+  | 
+  |  (1 sub-exception)
+  | (note: 24 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "b70a7da6c4e2421fb06708d9fa4bdf42"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/cp/{resource_id}]" time="5.385"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/cp/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;des...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "5ba8cdad701d4641832ebf67709e6c28"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"5ba8cdad701d4641832ebf67709e6c28"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"path": "/home/user/dir", "target_path": "/home/user/dir/file.new", "dereference": true}' https://iri.slac.stanford.edu/api/v1/filesystem/cp/0
+  | 
+  |  (1 sub-exception)
+  | (note: 30 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "5ba8cdad701d4641832ebf67709e6c28"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/filesystem/download/{resource_id}]" time="1.720"><failure message="JsonSchemaError(operation='GET /api/v1/filesystem/download/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n               ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "ae2b2af0a57744518043e42ec2fb501d"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"ae2b2af0a57744518043e42ec2fb501d"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/download/0?path='
+  | 
+  |  (1 sub-exception)
+  | (note: 2 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "ae2b2af0a57744518043e42ec2fb501d"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[POST /api/v1/filesystem/upload/{resource_id}]" time="2.207"><failure message="JsonSchemaError(operation='POST /api/v1/filesystem/upload/{resource_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "b3907c9dcd74461297cfc22851e8249b"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"b3907c9dcd74461297cfc22851e8249b"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=4b766ee71e54af5c1213b798114d415a' -d $'--4b766ee71e54af5c1213b798114d415a\r\nContent-Disposition: form-data; name="file"; filename="file.png"\r\nContent-Type: application/octet-stream\r\n\r\n�PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x00\x00\x00\x00:~�U\x00\x00\x00\nIDATx�c`\x00\x00\x00\x02\x00\x01H��q\x00\x00\x00\x00IEND�B`�\r\n--4b766ee71e54af5c1213b798114d415a--\r\n' 'https://iri.slac.stanford.edu/api/v1/filesystem/upload/0?path='
+  | 
+  |  (1 sub-exception)
+  | (note: 4 other explicit examples also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "b3907c9dcd74461297cfc22851e8249b"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/status/resources]" time="15.469" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/status/resources/{resource_id}]" time="2.949" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/status/incidents]" time="18.723" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/status/incidents/{incident_id}]" time="2.962" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/status/events]" time="16.009" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/status/events/{event_id}]" time="3.011" /><testcase classname="verification.api-validator" name="test_api[GET /api/v1/task/{task_id}]" time="1.404"><failure message="JsonSchemaError(operation='GET /api/v1/task/{task_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;description&quot;: &quot;A ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "932d4dc7a53b46eab13cc65ee2b4b3a1"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"932d4dc7a53b46eab13cc65ee2b4b3a1"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task/0
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "932d4dc7a53b46eab13cc65ee2b4b3a1"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[DELETE /api/v1/task/{task_id}]" time="0.727"><failure message="JsonSchemaError(operation='DELETE /api/v1/task/{task_id}', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;description&quot;: ...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "e4889f2f2d694e1e9ac11a21654044da"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"e4889f2f2d694e1e9ac11a21654044da"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task/0
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "e4889f2f2d694e1e9ac11a21654044da"
+    |     }
+    +------------------------------------</failure></testcase><testcase classname="verification.api-validator" name="test_api[GET /api/v1/task]" time="1.731"><failure message="JsonSchemaError(operation='GET /api/v1/task', title='Response violates schema', message='&quot;type&quot; is a required property\n\nValidated against the response schema for status code 401.\n\nSchema:\n\n    {\n        &quot;required&quot;: [\n            &quot;type&quot;,\n            &quot;status&quot;,\n            &quot;instance&quot;\n        ],\n        &quot;properties&quot;: {\n            &quot;type&quot;: {\n                &quot;type&quot;: &quot;string&quot;,\n                &quot;format&quot;: &quot;uri&quot;,\n                &quot;title&quot;: &quot;Type&quot;,\n                &quot;description&quot;: &quot;A URI refere...&#10;[truncated; full report in element text]">+ Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/generation/hypothesis/builder.py", line 263, in test_api
+  |     def test_wrapper(*args: Any, **kwargs: Any) -&gt; Any:
+  |                ^^^
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/hypothesis/core.py", line 1809, in _raise_to_user
+  |     raise the_error_hypothesis_found
+  |   File "/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/schemathesis/schemas.py", line 116, in test_wrapper
+  |     return func(*args, **kwargs)
+  |   File "/home/runner/work/iri-facility-api-docs/iri-facility-api-docs/verification/api-validator.py", line 265, in test_api
+  |     case.validate_response(
+  |     ~~~~~~~~~~~~~~~~~~~~~~^
+  |         response,
+  |         ^^^^^^^^^
+  |     ...&lt;4 lines&gt;...
+  |         ],
+  |         ^^
+  |     )
+  |     ^
+  | schemathesis.errors.FailureGroup: Schemathesis found 1 distinct failure
+  | 
+  | - ST108 Response violates schema
+  | 
+  |     "type" is a required property
+  | 
+  |     Validated against the response schema for status code 401.
+  | 
+  |     Schema:
+  | 
+  |         {
+  |             "required": [
+  |                 "type",
+  |                 "status",
+  |                 "instance"
+  |             ],
+  |             "properties": {
+  |                 "type": {
+  |                     "type": "string",
+  |                     "format": "uri",
+  |                     "title": "Type",
+  |                     "description": "A URI reference that identifies the problem type.",
+  |                     "default": "about:blank"
+  |                 },
+  |                 "status": {
+  |                     "type": "integer",
+  |                     "maximum": 599.0,
+  |                     "minimum": 100.0,
+  |                     "title": "Status",
+  |             // Output truncated...
+  |         }
+  | 
+  |     Value:
+  | 
+  |         {
+  |             "error": "invalid_token",
+  |             "request_id": "01678ba3c17e414c9c048a7220ddba7a"
+  |         }
+  | 
+  | [401] Unauthorized:
+  | 
+  |     `{"error":"invalid_token","request_id":"01678ba3c17e414c9c048a7220ddba7a"}`
+  | 
+  | Reproduce with:
+  | 
+  |     curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task
+  | 
+  |  (1 sub-exception)
+  | (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)
+  +-+---------------- 1 ----------------
+    | schemathesis.openapi.checks.JsonSchemaError: Response violates schema
+    | 
+    | "type" is a required property
+    | 
+    | Validated against the response schema for status code 401.
+    | 
+    | Schema:
+    | 
+    |     {
+    |         "required": [
+    |             "type",
+    |             "status",
+    |             "instance"
+    |         ],
+    |         "properties": {
+    |             "type": {
+    |                 "type": "string",
+    |                 "format": "uri",
+    |                 "title": "Type",
+    |                 "description": "A URI reference that identifies the problem type.",
+    |                 "default": "about:blank"
+    |             },
+    |             "status": {
+    |                 "type": "integer",
+    |                 "maximum": 599.0,
+    |                 "minimum": 100.0,
+    |                 "title": "Status",
+    |         // Output truncated...
+    |     }
+    | 
+    | Value:
+    | 
+    |     {
+    |         "error": "invalid_token",
+    |         "request_id": "01678ba3c17e414c9c048a7220ddba7a"
+    |     }
+    +------------------------------------</failure></testcase></testsuite></testsuites>

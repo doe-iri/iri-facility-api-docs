@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "api_version": "v1",
-  "generated_at": "2026-12-16T23:56:14Z",
+  "generated_at": "2026-12-17T00:42:57Z",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
   "official_operations": [
     {
@@ -533,8 +533,8 @@
           "PASS": 37
         },
         "local": {
-          "FAIL": 9,
-          "PASS": 36
+          "PASS": 36,
+          "FAIL": 9
         },
         "extra_operations": 0
       },
@@ -1642,6 +1642,290 @@
       }
     },
     {
+      "name": "NRP",
+      "host": "iri-dev.nrp-nautilus.io",
+      "base_url": "https://iri-dev.nrp-nautilus.io/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://iri-dev.nrp-nautilus.io/api/v1/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-17T00:23:04Z",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 31,
+          "FAIL": 14
+        },
+        "local": {
+          "PASS": 31,
+          "FAIL": 14
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "iri-dev.nrp-nautilus.io/spec.html",
+        "official": "iri-dev.nrp-nautilus.io/official.html",
+        "local": "iri-dev.nrp-nautilus.io/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/cancel/0/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri-dev.nrp-nautilus.io/api/v1/compute/cancel/0/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/cancel/0/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri-dev.nrp-nautilus.io/api/v1/compute/cancel/0/0"
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/job/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"arguments\": [\"-n\", \"100\"], \"attributes\": null, \"container\": null, \"directory\": \"/home/user/work\", \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"executable\": \"/usr/bin/python\", \"inherit_environment\": true, \"launcher\": \"srun\", \"name\": \"my-job\", \"post_launch\": \"echo done\", \"pre_launch\": \"module load cuda\", \"resources\": null, \"stderr_path\": \"/home/user/error.txt\", \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\"}' https://iri-dev.nrp-nautilus.io/api/v1/compute/job/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/job/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"arguments\": [\"-n\", \"100\"], \"attributes\": null, \"container\": null, \"directory\": \"/home/user/work\", \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"executable\": \"/usr/bin/python\", \"inherit_environment\": true, \"launcher\": \"srun\", \"name\": \"my-job\", \"post_launch\": \"echo done\", \"pre_launch\": \"module load cuda\", \"resources\": null, \"stderr_path\": \"/home/user/error.txt\", \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\"}' https://iri-dev.nrp-nautilus.io/api/v1/compute/job/0"
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/job/0/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"arguments\": [\"-n\", \"100\"], \"attributes\": null, \"container\": null, \"directory\": \"/home/user/work\", \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"executable\": \"/usr/bin/python\", \"inherit_environment\": true, \"launcher\": \"srun\", \"name\": \"my-job\", \"post_launch\": \"echo done\", \"pre_launch\": \"module load cuda\", \"resources\": null, \"stderr_path\": \"/home/user/error.txt\", \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\"}' https://iri-dev.nrp-nautilus.io/api/v1/compute/job/0/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/job/0/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"arguments\": [\"-n\", \"100\"], \"attributes\": null, \"container\": null, \"directory\": \"/home/user/work\", \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"executable\": \"/usr/bin/python\", \"inherit_environment\": true, \"launcher\": \"srun\", \"name\": \"my-job\", \"post_launch\": \"echo done\", \"pre_launch\": \"module load cuda\", \"resources\": null, \"stderr_path\": \"/home/user/error.txt\", \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\"}' https://iri-dev.nrp-nautilus.io/api/v1/compute/job/0/0"
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/status/0?offset=0&limit=100&historical=true&include_spec=true\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' 'https://iri-dev.nrp-nautilus.io/api/v1/compute/status/0?offset=0&limit=100&historical=true&include_spec=true'",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/compute/status/0?offset=0&limit=100&historical=true&include_spec=true\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' 'https://iri-dev.nrp-nautilus.io/api/v1/compute/status/0?offset=0&limit=100&historical=true&include_spec=true'"
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/chmod/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"mode\": \"777\", \"path\": \"/home/user/dir/file.out\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/chmod/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/chmod/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"mode\": \"777\", \"path\": \"/home/user/dir/file.out\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/chmod/0"
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/chown/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"group\": \"my-group\", \"owner\": \"user\", \"path\": \"/home/user/dir/file.out\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/chown/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/chown/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"group\": \"my-group\", \"owner\": \"user\", \"path\": \"/home/user/dir/file.out\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/chown/0"
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/compress/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/file.tar.gz\", \"match_pattern\": \".*\\\\.txt$\", \"dereference\": true, \"compression\": \"gzip\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/compress/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/compress/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/file.tar.gz\", \"match_pattern\": \".*\\\\.txt$\", \"dereference\": true, \"compression\": \"gzip\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/compress/0"
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/cp/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir/file.new\", \"dereference\": true}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/cp/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/cp/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir/file.new\", \"dereference\": true}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/cp/0"
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/extract/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"compression\": \"none\", \"source_path\": \"/home/user/dir/file.tar.gz\", \"target_path\": \"/home/user/dir\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/extract/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/extract/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"compression\": \"none\", \"source_path\": \"/home/user/dir/file.tar.gz\", \"target_path\": \"/home/user/dir\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/extract/0"
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/mkdir/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"parent\": true}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/mkdir/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/mkdir/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"parent\": true}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/mkdir/0"
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/mv/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"source_path\": \"/home/user/dir/file.orig\", \"target_path\": \"/home/user/dir/file.new\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/mv/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/mv/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"source_path\": \"/home/user/dir/file.orig\", \"target_path\": \"/home/user/dir/file.new\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/mv/0"
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/rm/0?path=\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri-dev.nrp-nautilus.io/api/v1/filesystem/rm/0?path='",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/rm/0?path=\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri-dev.nrp-nautilus.io/api/v1/filesystem/rm/0?path='"
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/symlink/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"link_path\": \"/home/user/newlink\", \"path\": \"/home/user/dir\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/symlink/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/symlink/0\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"link_path\": \"/home/user/newlink\", \"path\": \"/home/user/dir\"}' https://iri-dev.nrp-nautilus.io/api/v1/filesystem/symlink/0"
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/upload/0?path=\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=4b766ee71e54af5c1213b798114d415a' -d $'--4b766ee71e54af5c1213b798114d415a\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file.png\"\\r\\nContent-Type: application/octet-stream\\r\\n\\r\\n\ufffdPNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x01\\x08\\x00\\x00\\x00\\x00:~\ufffdU\\x00\\x00\\x00\\nIDATx\ufffdc`\\x00\\x00\\x00\\x02\\x00\\x01H\ufffd\ufffdq\\x00\\x00\\x00\\x00IEND\ufffdB`\ufffd\\r\\n--4b766ee71e54af5c1213b798114d415a--\\r\\n' 'https://iri-dev.nrp-nautilus.io/api/v1/filesystem/upload/0?path='",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST205 Allow header mismatch\n\n    `Allow: GET, HEAD` does not match the schema. Undocumented methods advertised: GET\n\n    List exactly the methods this resource supports in `Allow`\n\n[405] Method Not Allowed:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/method-not-allowed\",\"status\":405,\"title\":\"Method Not Allowed\",\"detail\":\"Method Not Allowed\",\"instance\":\"http://iri-dev.nrp-nautilus.io/api/v1/filesystem/upload/0?path=\"}`\n\nReproduce with:\n\n    curl -X OPTIONS -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=4b766ee71e54af5c1213b798114d415a' -d $'--4b766ee71e54af5c1213b798114d415a\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file.png\"\\r\\nContent-Type: application/octet-stream\\r\\n\\r\\n\ufffdPNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x01\\x08\\x00\\x00\\x00\\x00:~\ufffdU\\x00\\x00\\x00\\nIDATx\ufffdc`\\x00\\x00\\x00\\x02\\x00\\x01H\ufffd\ufffdq\\x00\\x00\\x00\\x00IEND\ufffdB`\ufffd\\r\\n--4b766ee71e54af5c1213b798114d415a--\\r\\n' 'https://iri-dev.nrp-nautilus.io/api/v1/filesystem/upload/0?path='"
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        }
+      }
+    },
+    {
       "name": "OLCF_Moderate",
       "host": "amsc-moderate.s3m.olcf.ornl.gov",
       "base_url": "https://amsc-moderate.s3m.olcf.ornl.gov/",
@@ -2161,9 +2445,9 @@
           "PASS": 9
         },
         "local": {
-          "MISSING": 2,
           "PASS": 9,
-          "FAIL": 34
+          "FAIL": 34,
+          "MISSING": 2
         },
         "extra_operations": 0
       },

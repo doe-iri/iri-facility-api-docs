@@ -1,0 +1,19 @@
+{
+  "api_version": "v2",
+  "attempts": [
+    {
+      "result": "ok",
+      "status": 200,
+      "url": "http://127.0.0.1:8000/api/v2/openapi.json"
+    }
+  ],
+  "base_url": "http://127.0.0.1:8000",
+  "checked_at": "2026-12-16T23:20:05Z",
+  "host": "127.0.0.1_8000",
+  "name": "localhost",
+  "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
+  "reason": "",
+  "spec_url": "http://127.0.0.1:8000/api/v2/openapi.json",
+  "spec_version": "2.0.0",
+  "supported": true
+}

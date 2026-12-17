@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "api_version": "v2",
-  "generated_at": "2026-12-16T23:56:14Z",
+  "generated_at": "2026-12-17T00:42:57Z",
   "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
   "official_operations": [
     {
@@ -503,12 +503,12 @@
           "official": "PASS",
           "local": "PASS"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
@@ -535,8 +535,8 @@
           "MISSING": 2
         },
         "local": {
-          "FAIL": 25,
           "PASS": 21,
+          "FAIL": 25,
           "MISSING": 2
         },
         "extra_operations": 0
@@ -827,12 +827,12 @@
           "official": "PASS",
           "local": "PASS"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
@@ -1096,12 +1096,12 @@
           "official": "PASS",
           "local": "PASS"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
@@ -1365,12 +1365,12 @@
           "official": "PASS",
           "local": "PASS"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
@@ -1634,12 +1634,285 @@
           "official": "PASS",
           "local": "PASS"
         },
+        "GET /api/v2/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
         "DELETE /api/v2/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        }
+      }
+    },
+    {
+      "name": "NRP",
+      "host": "iri-dev.nrp-nautilus.io",
+      "base_url": "https://iri-dev.nrp-nautilus.io/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://iri-dev.nrp-nautilus.io/api/v2/openapi.json",
+      "spec_version": "2.0.0",
+      "tested_at": "2026-12-17T00:23:08Z",
+      "totals": {
+        "compliance": {
+          "PASS": 48
+        },
+        "official": {
+          "PASS": 47,
+          "FAIL": 1
+        },
+        "local": {
+          "PASS": 47,
+          "FAIL": 1
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "iri-dev.nrp-nautilus.io/spec.html",
+        "official": "iri-dev.nrp-nautilus.io/official.html",
+        "local": "iri-dev.nrp-nautilus.io/local.html"
+      },
+      "operations": {
+        "GET /api/v2/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "FAIL",
+          "local": "FAIL",
+          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST101 Server error\n\n[500] Internal Server Error:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/internal-error\",\"status\":500,\"title\":\"Internal Server Error\",\"detail\":\"An unexpected error occurred.\",\"instance\":\"https://iri-dev.nrp-nautilus.io/api/v2/status/resources/0\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri-dev.nrp-nautilus.io/api/v2/status/resources/0",
+          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST101 Server error\n\n[500] Internal Server Error:\n\n    `{\"type\":\"https://iri-dev.nrp-nautilus.io/problems/internal-error\",\"status\":500,\"title\":\"Internal Server Error\",\"detail\":\"An unexpected error occurred.\",\"instance\":\"https://iri-dev.nrp-nautilus.io/api/v2/status/resources/0\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri-dev.nrp-nautilus.io/api/v2/status/resources/0"
+        },
+        "GET /api/v2/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/account/whoami": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "DELETE /api/v2/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "PUT /api/v2/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "POST /api/v2/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/storage/access-endpoints/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/storage/locations/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "GET /api/v2/task": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
         },
         "GET /api/v2/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS"
+        },
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "PASS",
           "official": "PASS",
           "local": "PASS"
@@ -1665,8 +1938,8 @@
           "PASS": 16
         },
         "local": {
-          "MISSING": 32,
-          "PASS": 16
+          "PASS": 16,
+          "MISSING": 32
         },
         "extra_operations": 0
       },
@@ -1906,12 +2179,12 @@
           "official": "MISSING",
           "local": "MISSING"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "MISSING",
           "official": "MISSING",
           "local": "MISSING"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "MISSING",
           "official": "MISSING",
           "local": "MISSING"
@@ -1937,8 +2210,8 @@
           "PASS": 16
         },
         "local": {
-          "MISSING": 32,
-          "PASS": 16
+          "PASS": 16,
+          "MISSING": 32
         },
         "extra_operations": 0
       },
@@ -2178,12 +2451,12 @@
           "official": "MISSING",
           "local": "MISSING"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "MISSING",
           "official": "MISSING",
           "local": "MISSING"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "MISSING",
           "official": "MISSING",
           "local": "MISSING"
@@ -2443,12 +2716,12 @@
           "official": "UNSUPPORTED",
           "local": "UNSUPPORTED"
         },
-        "DELETE /api/v2/task/{task_id}": {
+        "GET /api/v2/task/{task_id}": {
           "compliance": "UNSUPPORTED",
           "official": "UNSUPPORTED",
           "local": "UNSUPPORTED"
         },
-        "GET /api/v2/task/{task_id}": {
+        "DELETE /api/v2/task/{task_id}": {
           "compliance": "UNSUPPORTED",
           "official": "UNSUPPORTED",
           "local": "UNSUPPORTED"
