@@ -69,7 +69,7 @@ enumeration, not a template permitting unlisted values.
 |---|---|---|
 | `dtn-technology` (DTN implementation) | `globus`, `xrootd` | [DTN Service](../profiles/resource-definition/service/dtn.md) |
 | `transfer-protocol` (DTN transfer interface) | `https`, `gridftp`, `xrootd`, `sftp` | [DTN Service](../profiles/resource-definition/service/dtn.md) |
-| `inference-api` (inference invocation interface) | `openai`, `kserve-v2` | [Inference Service](../profiles/resource-definition/service/inference.md) |
+| `inference-api` (inference invocation interface) | `openai`, `kserve-v2`, `anthropic` | [Inference Service](../profiles/resource-definition/service/inference.md) |
 | `inference-technology` (inference implementation) | `vllm`, `hugging-face-tgi`, `nvidia-triton`, `kserve` | [Inference Service](../profiles/resource-definition/service/inference.md) |
 
 Each row is a compact canonical-URN enumeration: concatenate its vocabulary and
