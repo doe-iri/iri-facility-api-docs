@@ -28,6 +28,20 @@ on:
           - all
           - v1
           - v2
+      test_level:
+        description: "Schemathesis depth: quick (~300 requests per run), standard (~900), full (~3100)"
+        type: choice
+        required: true
+        default: quick
+        options:
+          - quick
+          - standard
+          - full
+      rate_limit:
+        description: "Max requests per job to each remote site, e.g. 10/s or 300/m (ALCF always uses its own 5/s)"
+        type: string
+        required: true
+        default: "10/s"
 
 permissions:
   contents: write
@@ -52,9 +66,10 @@ jobs:
         version: [v1, v2]
         # Each site is tried for every version. site-validation.py looks for the
         # version's OpenAPI spec; a site without one is recorded as unsupported.
-        # rate_limit caps schemathesis requests per job. The v1 and v2 jobs for
-        # a site run at the same time with separate limiters, so 5/s per job
-        # keeps ALCF under its 10 requests/s per-user limit.
+        # Remote sites get the rate_limit input (default 10/s) per job; a
+        # site's own rate_limit here wins. The v1 and v2 jobs for a site run
+        # at the same time with separate limiters, so 5/s per job keeps ALCF
+        # under its 10 requests/s per-user limit. localhost is not limited.
         site:
           - name: localhost
             url: http://127.0.0.1:8000
@@ -185,11 +200,14 @@ jobs:
       - name: Run site validation
         if: steps.siterun.outputs.run == 'true'
         env:
-          RATE_LIMIT: ${{ matrix.site.rate_limit || '' }}
+          # The inputs reach the shell as variables, never as script text.
+          RATE_LIMIT: ${{ matrix.site.rate_limit || (matrix.site.type == 'remote' && github.event.inputs.rate_limit) || '' }}
+          TEST_LEVEL: ${{ github.event.inputs.test_level || 'quick' }}
         run: |
           mkdir -p verification/output
           python verification/site-validation.py \
             ${RATE_LIMIT:+--rate-limit "$RATE_LIMIT"} \
+            --test-level "$TEST_LEVEL" \
             --api-version "${{ matrix.version }}" \
             --name "${{ matrix.site.name }}" \
             --official-schema "$OFFICIAL_SCHEMA" \

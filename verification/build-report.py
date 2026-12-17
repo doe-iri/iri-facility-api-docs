@@ -162,6 +162,8 @@ def load_site(site_dir: Path):
         "spec_url": meta.get("spec_url") or spec.get("facility_schema_url", ""),
         "spec_version": meta.get("spec_version", ""),
         "tested_at": meta.get("checked_at") or official_ts or local_ts,
+        "test_level": meta.get("test_level", ""),
+        "rate_limit": meta.get("rate_limit", ""),
         "local": local,
         "official": official,
         "present": op_keys(spec.get("present", [])),
@@ -271,6 +273,8 @@ def build_summary(api_version, official_schema, official_ops, sites, all_local_o
             "spec_url": site["spec_url"],
             "spec_version": site["spec_version"],
             "tested_at": site["tested_at"],
+            "test_level": site["test_level"],
+            "rate_limit": site["rate_limit"],
             "totals": {
                 "compliance": count(compliance_status(site, op) for op in official_ops),
                 "official": count(official_cells),
@@ -387,6 +391,9 @@ def main():
     if unsupported:
         write(f"**Sites without a {api_version} spec:** {', '.join(s['name'] for s in unsupported)}\n")
     write(f"**Official endpoints defined in spec:** {len(official_ops)}\n")
+    levels = sorted({s["test_level"] for s in supported if s["test_level"]})
+    if levels:
+        write(f"**Schemathesis test level:** {', '.join(levels)}\n")
     write("")
 
     write("## Spec Compliance (OperationId and API available at site from official spec)\n")
