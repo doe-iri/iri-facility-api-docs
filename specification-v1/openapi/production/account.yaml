@@ -106,6 +106,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '500':
           description: Internal Server Error
           content:
@@ -219,6 +230,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '500':
           description: Internal Server Error
           content:
@@ -315,6 +337,17 @@ paths:
                 $ref: '#/components/schemas/Problem'
         '422':
           description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -422,6 +455,17 @@ paths:
                 $ref: '#/components/schemas/Problem'
         '422':
           description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -535,6 +579,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '500':
           description: Internal Server Error
           content:
@@ -642,6 +697,17 @@ paths:
                 $ref: '#/components/schemas/Problem'
         '422':
           description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -761,6 +827,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '500':
           description: Internal Server Error
           content:
@@ -875,6 +952,17 @@ paths:
                 $ref: '#/components/schemas/Problem'
         '422':
           description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
           content:
             application/json:
               schema:

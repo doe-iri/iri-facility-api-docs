@@ -122,6 +122,23 @@ paths:
                 invalid_params:
                 - name: job_spec.executable
                   reason: Executable must be provided
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: https://iri.example.com/problems/too-many-requests
+                title: Too Many Requests
+                status: 429
+                detail: Per-user rate limit exceeded.
+                instance: /api/v2/status/resources
         '500':
           description: Internal Server Error
           content:
@@ -299,6 +316,23 @@ paths:
                 invalid_params:
                 - name: job_spec.executable
                   reason: Executable must be provided
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: https://iri.example.com/problems/too-many-requests
+                title: Too Many Requests
+                status: 429
+                detail: Per-user rate limit exceeded.
+                instance: /api/v2/status/resources
         '500':
           description: Internal Server Error
           content:
@@ -470,6 +504,23 @@ paths:
                 invalid_params:
                 - name: job_spec.executable
                   reason: Executable must be provided
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Delay in seconds or HTTP-date after which the client may retry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: https://iri.example.com/problems/too-many-requests
+                title: Too Many Requests
+                status: 429
+                detail: Per-user rate limit exceeded.
+                instance: /api/v2/status/resources
         '500':
           description: Internal Server Error
           content:
