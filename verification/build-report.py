@@ -24,6 +24,8 @@ GROUP_ORDER = ["facility", "status", "account", "compute", "filesystem", "storag
 HTTP_METHODS = {"get", "put", "post", "delete", "patch", "head", "options", "trace"}
 SUMMARY_SCHEMA_VERSION = 1
 DETAIL_LIMIT = 2000
+# Statuses whose cells carry a detail text explaining the result.
+PROBLEM_STATUSES = {"FAIL", "PARTIAL", "NOT_IMPLEMENTED", "EXTRA-FAIL"}
 
 GROUP_RANK = {name: i for i, name in enumerate(GROUP_ORDER)}
 UNKNOWN_RANK = len(GROUP_RANK)
@@ -143,6 +145,49 @@ def op_keys(items):
     return {f"{item['method']} {item['path']}" for item in items}
 
 
+def responses_of(json_file):
+    """Load the {"METHOD /path": {"<code>|error": n}} map api-validator.py writes."""
+    return parse_json(json_file, {}).get("operations", {})
+
+
+def classify(result, responses):
+    """
+    Turn one schemathesis result into a matrix status, using the HTTP status
+    codes the operation answered with:
+
+      PASS             checks passed and no request was answered 501
+      NOT_IMPLEMENTED  every answer was 501 Not Implemented
+      PARTIAL          checks passed but some requests were answered 501, or
+                       checks failed but the operation answered below 500 at
+                       least once (for example an undocumented 429, a schema
+                       mismatch, an unsupported parameter)
+      FAIL             checks failed and the operation never answered below 500
+                       (only server errors, timeouts or no response)
+
+    Results without response data (runs before api-validator.py recorded it)
+    keep the plain schemathesis status.
+    """
+    status = result.get("status")
+    if status not in ("PASS", "FAIL") or not responses:
+        return status
+    answered = {int(code): n for code, n in responses.items() if code.isdigit()}
+    not_implemented = answered.get(501, 0)
+    if answered and not_implemented == sum(answered.values()):
+        return "NOT_IMPLEMENTED"
+    if status == "PASS":
+        return "PARTIAL" if not_implemented else "PASS"
+    return "PARTIAL" if any(code < 500 for code in answered) else "FAIL"
+
+
+def responses_note(responses):
+    """Explain a PARTIAL or NOT_IMPLEMENTED result that schemathesis passed."""
+    answered = sum(n for code, n in responses.items() if code.isdigit())
+    not_implemented = responses.get("501", 0)
+    if not_implemented == answered:
+        return f"Answered 501 Not Implemented to every request ({answered} sent)."
+    return f"Answered 501 Not Implemented to {not_implemented} of {answered} requests."
+
+
 def load_site(site_dir: Path):
     """Collect everything known about one site directory."""
     host = site_dir.name
@@ -166,6 +211,8 @@ def load_site(site_dir: Path):
         "rate_limit": meta.get("rate_limit", ""),
         "local": local,
         "official": official,
+        "local_responses": responses_of(site_dir / "local.responses.json"),
+        "official_responses": responses_of(site_dir / "official.responses.json"),
         "present": op_keys(spec.get("present", [])),
         "missing": op_keys(spec.get("missing", [])),
         "extra": op_keys(spec.get("extra", [])),
@@ -194,28 +241,36 @@ def compliance_status(site, op):
     """Spec compliance cell: is the official operation in the site's spec."""
     if not site["supported"]:
         return "UNSUPPORTED"
-    return "PASS" if in_site_spec(site, op) else "MISSING"
+    return "PASS" if in_site_spec(site, op) else "NOT_IMPLEMENTED"
+
+
+def test_status(site, kind, op):
+    """Classified schemathesis status of op in the official or local run, or None."""
+    result = site[kind].get(op)
+    if result is None:
+        return None
+    return classify(result, site[f"{kind}_responses"].get(op, {}))
 
 
 def official_status(site, op):
-    """Official-spec schemathesis cell."""
+    """Official-spec schemathesis cell. SKIP: in the site's spec but no test result."""
     if not site["supported"]:
         return "UNSUPPORTED"
     if not in_site_spec(site, op):
-        return "MISSING"
-    return site["official"].get(op, {}).get("status", "MISSING")
+        return "NOT_IMPLEMENTED"
+    return test_status(site, "official", op) or "SKIP"
 
 
 def local_status(site, op):
     """Site-spec schemathesis cell; extras are operations not in the official spec."""
     if not site["supported"]:
         return "UNSUPPORTED"
-    status = site["local"].get(op, {}).get("status")
     if op in site["extra"]:
+        status = site["local"].get(op, {}).get("status")
         return {"PASS": "EXTRA-PASS", "FAIL": "EXTRA-FAIL"}.get(status, "EXTRA")
     if op in site["missing"]:
-        return "MISSING"
-    return status or "-"
+        return "NOT_IMPLEMENTED"
+    return test_status(site, "local", op) or "-"
 
 
 def badge(status: str):
@@ -224,7 +279,8 @@ def badge(status: str):
         "PASS": "badge-pass",
         "FAIL": "badge-fail",
         "SKIP": "badge-skip",
-        "MISSING": "badge-missing",
+        "PARTIAL": "badge-partial",
+        "NOT_IMPLEMENTED": "badge-not-implemented",
         "EXTRA": "badge-extra",
         "EXTRA-PASS": "badge-extra-pass",
         "EXTRA-FAIL": "badge-extra-fail",
@@ -254,12 +310,19 @@ def build_summary(api_version, official_schema, official_ops, sites, all_local_o
             entry["local"] = local_status(site, op)
             if entry["local"] == "-":
                 del entry["local"]
-            detail = site["official"].get(op, {}).get("detail")
-            if detail and entry.get("official") == "FAIL":
-                entry["official_detail"] = detail
-            detail = site["local"].get(op, {}).get("detail")
-            if detail and entry.get("local") in ("FAIL", "EXTRA-FAIL"):
-                entry["local_detail"] = detail
+            for kind in ("official", "local"):
+                responses = site[f"{kind}_responses"].get(op)
+                if responses and op in site[kind]:
+                    entry[f"{kind}_responses"] = responses
+                if entry.get(kind) not in PROBLEM_STATUSES:
+                    continue
+                # Only failed tests carry useful text; a skip says "not in facility spec".
+                result = site[kind].get(op, {})
+                detail = result.get("detail") if result.get("status") == "FAIL" else ""
+                if not detail and responses and entry[kind] in ("PARTIAL", "NOT_IMPLEMENTED"):
+                    detail = responses_note(responses)
+                if detail:
+                    entry[f"{kind}_detail"] = detail
             if entry:
                 operations[op] = entry
 
@@ -385,6 +448,10 @@ def main():
             write("| " + " | ".join([op] + [badge(cell(s, op)) for s in sites]) + " |")
 
     write(f"# API Endpoints Report ({api_version})\n")
+    write("> This report checks each facility's API against the official OpenAPI specification "
+          "with automated schemathesis requests. It shows spec conformance only. It does not "
+          "show whether a facility's service works for its users: an operation marked PARTIAL "
+          "can be in daily production use.\n")
     write(f"**Generated at:** {now.strftime('%Y-%m-%d %H:%M UTC')}\n")
     write(f"**Official spec:** `{args.official_schema}`\n")
     write(f"**Sites tested:** {', '.join(s['name'] for s in supported) or 'none'}\n")
@@ -395,6 +462,14 @@ def main():
     if levels:
         write(f"**Schemathesis test level:** {', '.join(levels)}\n")
     write("")
+
+    write("**Status meanings:**\n")
+    write("- PASS: every check passed.")
+    write("- PARTIAL: the operation answers, but some requests got 501 Not Implemented "
+          "or responses that do not match the spec (for example an undocumented status code).")
+    write("- NOT IMPLEMENTED: the operation is not in the facility's spec, or every request got 501 Not Implemented.")
+    write("- FAIL: the operation never gave a non-5xx answer (server errors, timeouts or no response).")
+    write("- SKIP: in the facility's spec but not tested. N/A: the facility has no spec for this API version.\n")
 
     write("## Spec Compliance (OperationId and API available at site from official spec)\n")
     table(official_ops, compliance_status)
@@ -416,7 +491,8 @@ def main():
     write("[badge-pass]: https://img.shields.io/badge/PASS-brightgreen")
     write("[badge-fail]: https://img.shields.io/badge/FAIL-red")
     write("[badge-skip]: https://img.shields.io/badge/SKIP-lightgrey")
-    write("[badge-missing]: https://img.shields.io/badge/MISSING-red")
+    write("[badge-partial]: https://img.shields.io/badge/PARTIAL-yellow")
+    write("[badge-not-implemented]: https://img.shields.io/badge/NOT%20IMPLEMENTED-lightgrey")
     write("[badge-extra]: https://img.shields.io/badge/EXTRA-orange")
     write("[badge-extra-pass]: https://img.shields.io/badge/EXTRA--PASS-blue")
     write("[badge-extra-fail]: https://img.shields.io/badge/EXTRA--FAIL-purple")
