@@ -13,7 +13,7 @@
     }
   ],
   "base_url": "https://iri.slac.stanford.edu/",
-  "checked_at": "2026-12-18T13:23:43Z",
+  "checked_at": "2026-12-18T20:24:08Z",
   "host": "iri.slac.stanford.edu",
   "name": "SLAC",
   "official_schema": "specification-v2/openapi/all_spec_v2.yaml",

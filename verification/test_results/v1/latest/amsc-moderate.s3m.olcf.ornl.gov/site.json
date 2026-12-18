@@ -13,7 +13,7 @@
     }
   ],
   "base_url": "https://amsc-moderate.s3m.olcf.ornl.gov/",
-  "checked_at": "2026-12-18T13:23:38Z",
+  "checked_at": "2026-12-18T20:24:14Z",
   "host": "amsc-moderate.s3m.olcf.ornl.gov",
   "name": "OLCF_Moderate",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",

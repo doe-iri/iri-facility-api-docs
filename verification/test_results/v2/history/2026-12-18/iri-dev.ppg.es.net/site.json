@@ -8,7 +8,7 @@
     }
   ],
   "base_url": "https://iri-dev.ppg.es.net/",
-  "checked_at": "2026-12-18T13:23:39Z",
+  "checked_at": "2026-12-18T20:24:16Z",
   "host": "iri-dev.ppg.es.net",
   "name": "ESnet_East",
   "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
