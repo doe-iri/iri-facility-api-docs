@@ -151,6 +151,7 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         "--baseurl", site,
         "--schema-url", spec_url,
         "--report-name", str(site_dir / "local"),
+        "--responses-json", str(site_dir / "local.responses.json"),
         *limit,
     ])
 
@@ -161,6 +162,7 @@ def run_for_site(site, name, api_version, official_schema, validator_script, out
         "--schema-path", official_schema,
         "--facility-schema-url", spec_url,
         "--report-name", str(site_dir / "official"),
+        "--responses-json", str(site_dir / "official.responses.json"),
         *limit,
     ])
 

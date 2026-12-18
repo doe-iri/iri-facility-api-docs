@@ -212,7 +212,7 @@ python site-validation.py --api-version v2 --name NERSC \
 python build-report.py --official-schema ../specification-v2/openapi/all_spec_v2.yaml --output-dir output/v2
 ```
 
-In the official-spec run, `site-validation.py` passes the discovered spec as `--facility-schema-url`, and operations the site does not define (matched by operationId or by method and path) are skipped with `not in facility spec: <METHOD path>`. Without this, they would be called, get the 404 that the official spec documents, and show as PASSED. The report lists them as MISSING.
+In the official-spec run, `site-validation.py` passes the discovered spec as `--facility-schema-url`, and operations the site does not define (matched by operationId or by method and path) are skipped with `not in facility spec: <METHOD path>`. Without this, they would be called, get the 404 that the official spec documents, and show as PASSED. The report lists them as NOT_IMPLEMENTED.
 
 `--rate-limit <count>/<s|m|h|d>` (on both scripts) caps the schemathesis request rate; schemathesis waits for a free slot instead of failing. The workflow's `rate_limit` input (default `10/s`) applies to every remote site per job, and a site's own `rate_limit` in the matrix wins: ALCF keeps `5/s` because it answers 429 above 10 requests/s per user and its v1 and v2 jobs run in parallel. The local reference implementation is not limited.
 
@@ -228,6 +228,23 @@ The coverage phase sends boundary and invalid values for every parameter and is 
 
 For the local reference implementation, the workflow builds `doe-iri/iri-facility-api-python` from branch `v1.2.0` for v1 and from `main` with the `examples/demo-adapter` submodule for v2.
 
+### Result statuses
+
+The matrix checks conformance with the OpenAPI spec. It does not tell whether a facility's service works for its users, and the report and the console say so. A failed schemathesis check alone is therefore not shown as FAIL: an operation that is in daily use but answers with a status code the spec does not document yet would look broken.
+
+`api-validator.py --responses-json` records the HTTP status codes each operation answered with (`"error"` counts requests that got no response), and `site-validation.py` writes them to `<host>/{local,official}.responses.json`. A 501 Not Implemented answer is allowed by the spec, so it is still checked against the documented responses but is not reported as a server error. `build-report.py` then sets each test cell:
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Every check passed and no request was answered 501. |
+| `PARTIAL` | The operation answers, but some requests got 501 (for example an unsupported filter), or checks failed while the operation answered below 500 at least once (an undocumented 429, a schema mismatch). |
+| `NOT_IMPLEMENTED` | The operation is not in the facility's spec, or every request got 501. |
+| `FAIL` | Checks failed and the operation never answered below 500: only server errors, timeouts or no response. |
+| `SKIP` | In the facility's spec, but there is no test result. |
+| `UNSUPPORTED` | The facility has no spec for this API version (N/A in the report). |
+
+Results from runs before the response codes were recorded keep the plain schemathesis `PASS` or `FAIL`.
+
 ### Results layout
 
 ```text
@@ -239,9 +256,10 @@ test_results/
     <host>/site.json            name, base URL, discovered spec URL or the reason it is unsupported
     <host>/spec.compliance.json operations present, missing and extra
     <host>/{spec,local,official}.{html,xml}
+    <host>/{local,official}.responses.json  HTTP status codes per operation
   <version>/history/<YYYY-MM-DD>/  copy of latest for each run
 ```
 
-`summary.json` (`schema_version: 1`) lists the official operations and, per site, `supported`, `reason`, `spec_url`, `tested_at`, status counts in `totals`, links to the HTML reports, and an `operations` map from `"METHOD /path"` to `compliance`, `official` and `local` statuses. Failed checks carry `official_detail` or `local_detail`: the schemathesis failure text with the response excerpt and the curl command to reproduce it (schemathesis filters the `Authorization` header). Status values are `PASS`, `FAIL`, `SKIP`, `MISSING`, `EXTRA`, `EXTRA-PASS`, `EXTRA-FAIL` and `UNSUPPORTED`.
+`summary.json` (`schema_version: 1`) lists the official operations and, per site, `supported`, `reason`, `spec_url`, `tested_at`, status counts in `totals`, links to the HTML reports, and an `operations` map from `"METHOD /path"` to `compliance`, `official` and `local` statuses. `official_responses` and `local_responses` hold the status code counts when they were recorded. `FAIL`, `PARTIAL` and `NOT_IMPLEMENTED` cells carry `official_detail` or `local_detail`: the schemathesis failure text with the response excerpt and the curl command to reproduce it (schemathesis filters the `Authorization` header), or a line such as "Answered 501 Not Implemented to 3 of 12 requests." Status values are `PASS`, `PARTIAL`, `NOT_IMPLEMENTED`, `FAIL`, `SKIP`, `EXTRA`, `EXTRA-PASS`, `EXTRA-FAIL` and `UNSUPPORTED`. Summaries written before 2026-12-18 also use `MISSING` (now `NOT_IMPLEMENTED`).
 
 Paths in `index.json` and in a summary's `reports` are relative to `test_results/` and to the summary's directory, so a client can fetch `index.json` first and follow them.
