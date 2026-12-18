@@ -1,0 +1,162 @@
+{
+  "operations": {
+    "DELETE /api/v2/compute/cancel/{resource_id}/{job_id}": {
+      "401": 5
+    },
+    "DELETE /api/v2/task/{task_id}": {
+      "401": 5
+    },
+    "GET /api/v2/account/capabilities": {
+      "200": 4,
+      "400": 1,
+      "422": 1
+    },
+    "GET /api/v2/account/capabilities/{capability_id}": {
+      "400": 1,
+      "404": 4,
+      "422": 1
+    },
+    "GET /api/v2/account/projects": {
+      "401": 5
+    },
+    "GET /api/v2/account/projects/{project_id}": {
+      "401": 5
+    },
+    "GET /api/v2/account/projects/{project_id}/project_allocations": {
+      "401": 5
+    },
+    "GET /api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+      "401": 5
+    },
+    "GET /api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+      "401": 5
+    },
+    "GET /api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+      "401": 5
+    },
+    "GET /api/v2/account/whoami": {
+      "401": 5
+    },
+    "GET /api/v2/compute/resources": {
+      "200": 1
+    },
+    "GET /api/v2/compute/status/{resource_id}/{job_id}": {
+      "401": 6
+    },
+    "GET /api/v2/facility": {
+      "200": 3,
+      "400": 1,
+      "404": 1,
+      "422": 1
+    },
+    "GET /api/v2/facility/sites": {
+      "200": 1,
+      "400": 1,
+      "404": 3,
+      "422": 1
+    },
+    "GET /api/v2/facility/sites/{site_id}": {
+      "400": 1,
+      "404": 4,
+      "422": 1
+    },
+    "GET /api/v2/status/events": {
+      "200": 4,
+      "404": 2
+    },
+    "GET /api/v2/status/events/{event_id}": {
+      "404": 5
+    },
+    "GET /api/v2/status/incidents": {
+      "200": 4,
+      "400": 1,
+      "422": 1
+    },
+    "GET /api/v2/status/incidents/{incident_id}": {
+      "404": 5
+    },
+    "GET /api/v2/status/resources": {
+      "200": 7,
+      "400": 1,
+      "422": 1
+    },
+    "GET /api/v2/status/resources/{resource_id}": {
+      "404": 5
+    },
+    "GET /api/v2/task": {
+      "401": 5
+    },
+    "GET /api/v2/task/{task_id}": {
+      "401": 5
+    },
+    "POST /api/v2/compute/job/{resource_id}": {
+      "401": 8
+    },
+    "POST /api/v2/compute/status/{resource_id}": {
+      "401": 6
+    },
+    "POST /api/v2/filesystem/checksum/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/chmod/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/chown/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/compress/{resource_id}": {
+      "400": 1,
+      "401": 6
+    },
+    "POST /api/v2/filesystem/cp/{resource_id}": {
+      "401": 6
+    },
+    "POST /api/v2/filesystem/download/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/extract/{resource_id}": {
+      "401": 8
+    },
+    "POST /api/v2/filesystem/file/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/head/{resource_id}": {
+      "401": 8
+    },
+    "POST /api/v2/filesystem/ls/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/mkdir/{resource_id}": {
+      "400": 1,
+      "401": 5
+    },
+    "POST /api/v2/filesystem/mv/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/resources": {
+      "200": 1
+    },
+    "POST /api/v2/filesystem/rm/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/stat/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/symlink/{resource_id}": {
+      "401": 7
+    },
+    "POST /api/v2/filesystem/tail/{resource_id}": {
+      "401": 8
+    },
+    "POST /api/v2/filesystem/upload/{resource_id}": {
+      "401": 6
+    },
+    "POST /api/v2/filesystem/view/{resource_id}": {
+      "401": 7
+    },
+    "PUT /api/v2/compute/job/{resource_id}/{job_id}": {
+      "400": 1,
+      "401": 7
+    }
+  }
+}

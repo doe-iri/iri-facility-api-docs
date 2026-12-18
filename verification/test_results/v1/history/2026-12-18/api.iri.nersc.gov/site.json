@@ -1,0 +1,26 @@
+{
+  "api_version": "v1",
+  "attempts": [
+    {
+      "result": "HTTP 404",
+      "status": 404,
+      "url": "https://api.iri.nersc.gov/api/v1/openapi.json"
+    },
+    {
+      "result": "ok",
+      "status": 200,
+      "url": "https://api.iri.nersc.gov/openapi.json"
+    }
+  ],
+  "base_url": "https://api.iri.nersc.gov/",
+  "checked_at": "2026-12-18T12:19:08Z",
+  "host": "api.iri.nersc.gov",
+  "name": "NERSC",
+  "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "rate_limit": "10/s",
+  "reason": "",
+  "spec_url": "https://api.iri.nersc.gov/openapi.json",
+  "spec_version": "1.0.0",
+  "supported": true,
+  "test_level": "quick"
+}

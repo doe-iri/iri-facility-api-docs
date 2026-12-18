@@ -13,7 +13,7 @@
     }
   ],
   "base_url": "https://amsc-open.s3m.olcf.ornl.gov/",
-  "checked_at": "2026-12-17T13:08:40Z",
+  "checked_at": "2026-12-18T12:19:08Z",
   "host": "amsc-open.s3m.olcf.ornl.gov",
   "name": "OLCF_Open",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
@@ -22,5 +22,5 @@
   "spec_url": "",
   "spec_version": "",
   "supported": false,
-  "test_level": "standard"
+  "test_level": "quick"
 }
