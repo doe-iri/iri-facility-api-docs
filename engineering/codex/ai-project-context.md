@@ -1783,6 +1783,7 @@ transfer interface.
 ```text
 urn:doe-iri:service:inference-api:openai
 urn:doe-iri:service:inference-api:kserve-v2
+urn:doe-iri:service:inference-api:anthropic
 ```
 
 An inference API identifies an invocation interface exposed to consumers. It

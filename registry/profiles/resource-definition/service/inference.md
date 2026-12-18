@@ -59,7 +59,8 @@ urn:doe-iri
 └── service
     ├── inference-api
     │   ├── openai
-    │   └── kserve-v2
+    │   ├── kserve-v2
+    │   └── anthropic
     │
     └── inference-technology
         ├── vllm
@@ -92,6 +93,7 @@ The `inference_apis` attribute identifies inference API families that the infere
 |---|---|---|---|
 | `urn:doe-iri:service:inference-api:openai` | OpenAI-compatible API | An inference API family compatible with the OpenAI API. | `provisional` |
 | `urn:doe-iri:service:inference-api:kserve-v2` | KServe V2 | The KServe V2 inference API family. | `provisional` |
+| `urn:doe-iri:service:inference-api:anthropic` | Anthropic-compatible API | An inference API family compatible with the Anthropic API. | `provisional` |
 
 The API identifies the interface through which consumers invoke models and is distinct from the technology that implements the service. Facilities MUST explicitly advertise inference APIs; clients MUST NOT infer APIs or endpoint availability solely from `inference_technology`.
 
