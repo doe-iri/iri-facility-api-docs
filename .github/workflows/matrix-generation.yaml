@@ -1,6 +1,10 @@
 name: IRI Endpoints Validation Matrix generation
 
 on:
+  # Quick run of every site and version on Monday, Wednesday and Friday at 08:00 Pacific.
+  schedule:
+    - cron: "0 15 * * 1,3,5"
+    - cron: "0 16 * * 1,3,5"
   workflow_dispatch:
     inputs:
       site:
@@ -56,8 +60,39 @@ env:
 
 jobs:
 
+  schedule-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Run only the schedule entry that is 08:00 Pacific
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          # Decided by which cron fired, not by the clock, so a run that
+          # GitHub starts late is neither dropped nor doubled.
+          if [ "$EVENT" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$(TZ=America/Los_Angeles date +%z)" = "-0700" ]; then
+            want="0 15 * * 1,3,5"
+          else
+            want="0 16 * * 1,3,5"
+          fi
+          if [ "$CRON" = "$want" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping '$CRON': 08:00 Pacific is '$want' today"
+          fi
+
   validate:
     name: validate (${{ matrix.version }}, ${{ matrix.site.name }})
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.run == 'true'
     runs-on: ubuntu-latest
 
     strategy:
@@ -104,13 +139,15 @@ jobs:
       OFFICIAL_SCHEMA: specification-${{ matrix.version }}/openapi/all_spec_${{ matrix.version }}.yaml
 
     steps:
+      # Scheduled runs have no inputs and test every site and version,
+      # always at the quick level and at most 10 requests/s (see below).
       - name: Set flag for selected site and version
         id: siterun
         run: |
-          if [[ ( "${{ github.event.inputs.site }}" == "all" || \
-                  "${{ matrix.site.name }}" == "${{ github.event.inputs.site }}" ) && \
-                ( "${{ github.event.inputs.version }}" == "all" || \
-                  "${{ matrix.version }}" == "${{ github.event.inputs.version }}" ) ]]; then
+          if [[ ( "${{ inputs.site || 'all' }}" == "all" || \
+                  "${{ matrix.site.name }}" == "${{ inputs.site }}" ) && \
+                ( "${{ inputs.version || 'all' }}" == "all" || \
+                  "${{ matrix.version }}" == "${{ inputs.version }}" ) ]]; then
             echo "run=true" >> $GITHUB_OUTPUT
           else
             echo "run=false" >> $GITHUB_OUTPUT
@@ -201,8 +238,10 @@ jobs:
         if: steps.siterun.outputs.run == 'true'
         env:
           # The inputs reach the shell as variables, never as script text.
-          RATE_LIMIT: ${{ matrix.site.rate_limit || (matrix.site.type == 'remote' && github.event.inputs.rate_limit) || '' }}
-          TEST_LEVEL: ${{ github.event.inputs.test_level || 'quick' }}
+          # Scheduled runs are fixed at quick and 10/s; a site's own lower
+          # rate_limit (ALCF 4/s) still wins.
+          RATE_LIMIT: ${{ matrix.site.rate_limit || (matrix.site.type == 'remote' && (github.event_name == 'schedule' && '10/s' || inputs.rate_limit || '10/s')) || '' }}
+          TEST_LEVEL: ${{ github.event_name == 'schedule' && 'quick' || inputs.test_level || 'quick' }}
         run: |
           mkdir -p verification/output
           python verification/site-validation.py \

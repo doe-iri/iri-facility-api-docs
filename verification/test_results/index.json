@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T12:23:36Z",
+  "generated_at": "2026-12-18T13:09:04Z",
   "versions": {
     "v1": {
       "latest": {
@@ -13,16 +13,6 @@
           "date": "2026-12-18",
           "summary": "v1/history/2026-12-18/summary.json",
           "report": "v1/history/2026-12-18/full-report.md"
-        },
-        {
-          "date": "2026-12-17",
-          "summary": "v1/history/2026-12-17/summary.json",
-          "report": "v1/history/2026-12-17/full-report.md"
-        },
-        {
-          "date": "2026-12-16",
-          "summary": "v1/history/2026-12-16/summary.json",
-          "report": "v1/history/2026-12-16/full-report.md"
         },
         {
           "date": "2026-05-06",
@@ -65,16 +55,6 @@
           "date": "2026-12-18",
           "summary": "v2/history/2026-12-18/summary.json",
           "report": "v2/history/2026-12-18/full-report.md"
-        },
-        {
-          "date": "2026-12-17",
-          "summary": "v2/history/2026-12-17/summary.json",
-          "report": "v2/history/2026-12-17/full-report.md"
-        },
-        {
-          "date": "2026-12-16",
-          "summary": "v2/history/2026-12-16/summary.json",
-          "report": "v2/history/2026-12-16/full-report.md"
         }
       ]
     }

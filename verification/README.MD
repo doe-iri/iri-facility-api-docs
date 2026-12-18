@@ -193,7 +193,7 @@ It produces per-site validation artifacts that are then used by build-report.py 
 
 ### API versions and spec discovery
 
-The workflow (`.github/workflows/matrix-generation.yaml`) runs every site against every API version (`v1`, `v2`). The `version` and `site` inputs narrow a manual run. The official spec for a version is `specification-<version>/openapi/all_spec_<version>.yaml`.
+The workflow (`.github/workflows/matrix-generation.yaml`) runs every site against every API version (`v1`, `v2`). The `version` and `site` inputs narrow a manual run. It also runs on a schedule every Monday, Wednesday and Friday at 08:00 Pacific, for every site and version at the `quick` level with the default `10/s` rate limit. GitHub cron is UTC only, so the workflow has entries for 15:00 and 16:00 UTC, and its `schedule-gate` job runs only the one that is 08:00 Pacific that day (PDT or PST). The official spec for a version is `specification-<version>/openapi/all_spec_<version>.yaml`.
 
 Sites publish their spec at different paths, so `site-validation.py --api-version <version>` tries, in order:
 
