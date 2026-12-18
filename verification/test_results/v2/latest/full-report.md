@@ -2,7 +2,7 @@
 
 > This report checks each facility's API against the official OpenAPI specification with automated schemathesis requests. It shows spec conformance only. It does not show whether a facility's service works for its users: an operation marked PARTIAL can be in daily production use.
 
-**Generated at:** 2026-12-18 12:23 UTC
+**Generated at:** 2026-12-18 13:27 UTC
 
 **Official spec:** `specification-v2/openapi/all_spec_v2.yaml`
 
@@ -182,8 +182,8 @@
 | GET /api/v2/storage/access-endpoints/{resource_id} | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-not-implemented] | ![][badge-unsupported] |
 | GET /api/v2/storage/locations/{resource_id} | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] |
 | GET /api/v2/task | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-not-implemented] | ![][badge-unsupported] |
-| DELETE /api/v2/task/{task_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-not-implemented] | ![][badge-unsupported] |
 | GET /api/v2/task/{task_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-not-implemented] | ![][badge-unsupported] |
+| DELETE /api/v2/task/{task_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-not-implemented] | ![][badge-not-implemented] | ![][badge-unsupported] |
 
 ## Sites without a v2 spec
 

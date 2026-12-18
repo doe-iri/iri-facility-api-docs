@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T13:09:04Z",
+  "generated_at": "2026-12-18T13:27:56Z",
   "versions": {
     "v1": {
       "latest": {
         "summary": "v1/latest/summary.json",
         "report": "v1/latest/full-report.md",
-        "generated_at": "2026-12-18T12:23:35Z"
+        "generated_at": "2026-12-18T13:27:55Z"
       },
       "history": [
         {
@@ -48,7 +48,7 @@
       "latest": {
         "summary": "v2/latest/summary.json",
         "report": "v2/latest/full-report.md",
-        "generated_at": "2026-12-18T12:23:36Z"
+        "generated_at": "2026-12-18T13:27:56Z"
       },
       "history": [
         {

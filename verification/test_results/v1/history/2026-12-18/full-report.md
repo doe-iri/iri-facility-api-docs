@@ -2,7 +2,7 @@
 
 > This report checks each facility's API against the official OpenAPI specification with automated schemathesis requests. It shows spec conformance only. It does not show whether a facility's service works for its users: an operation marked PARTIAL can be in daily production use.
 
-**Generated at:** 2026-12-18 12:23 UTC
+**Generated at:** 2026-12-18 13:27 UTC
 
 **Official spec:** `specification-v1/openapi/all_spec_v1.yaml`
 
@@ -173,8 +173,8 @@
 | POST /api/v1/filesystem/upload/{resource_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] | ![][badge-unsupported] | ![][badge-partial] |
 | GET /api/v1/filesystem/view/{resource_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] | ![][badge-unsupported] | ![][badge-partial] |
 | GET /api/v1/task | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] | ![][badge-unsupported] | ![][badge-partial] |
-| DELETE /api/v1/task/{task_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] | ![][badge-unsupported] | ![][badge-partial] |
 | GET /api/v1/task/{task_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] | ![][badge-unsupported] | ![][badge-partial] |
+| DELETE /api/v1/task/{task_id} | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-pass] | ![][badge-unsupported] | ![][badge-unsupported] | ![][badge-partial] |
 
 ## Sites without a v1 spec
 
