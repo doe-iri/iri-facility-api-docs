@@ -8,7 +8,7 @@
     }
   ],
   "base_url": "https://api.iri.nersc.gov/",
-  "checked_at": "2026-12-18T20:24:16Z",
+  "checked_at": "2026-12-21T22:52:56Z",
   "host": "api.iri.nersc.gov",
   "name": "NERSC",
   "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
