@@ -37,7 +37,7 @@ This document defines the approved URN structure for identifying typed IRI conce
 
 [1.1. Requirements Language](#11-requirements-language)
 
-[**2. URN Specification for "doe-iri" Namespace ID (NID)**](#2-urn-specification-for-"doe-iri"-namespace-id-\(nid\))
+[**2. URN Specification for "doe-iri" Namespace ID (NID)**](#2-urn-specification-for-doe-iri-namespace-id-nid)
 
 [2.1 Namespace ID](#21-namespace-id)
 
@@ -101,7 +101,7 @@ This document defines the approved URN structure for identifying typed IRI conce
 
 [**9. IANA Considerations**](#9-iana-considerations)
 
-[**10. References**](#10.-references)
+[**10. References**](#10-references)
 
 [Appendix A. Example Registry Entries](#appendix-a-example-registry-entries)
 

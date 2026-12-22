@@ -27,7 +27,7 @@
   - **[6.5.5 JobAttributes](#655-jobattributes)**
   - **[6.5.6 JobStateType](#656-enum-jobstatetype)**
   - **[6.5.7 Relationships](#657-relationships)**
-- **[6.6 Filesystem](#66-filesystem-model)**
+- **[6.6 Relationships](#66-relationships)**
 
 # 6. Conceptual Model
 The IRI conceptual model is an ever expanding set of functionalities needed to provide users with access
