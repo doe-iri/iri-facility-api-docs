@@ -169,7 +169,7 @@ Monetary usage is commonly computed from delayed or estimated cost data. A produ
 
 ## 7. Capability Scoping for Token Allocations
 
-An inference service is represented as a Resource of type `urn:doe-iri:resource:service:inference` and catalogs its models in the `served_models` attribute defined by the [Inference Service profile](../registry/profiles/resource-definition/service/inference.md). The Resource advertises the Capabilities it provides through `capability_uris` and, when HAL is used, the [`iri:has-capability`](../registry/relations/has-capability.md) relation.
+An inference service is represented as a Resource of type `urn:doe-iri:resource:service:inference` and catalogs its models in the `served_models` attribute defined by the [Inference Service profile](../registry/profiles/resource-definition/service/inference.md). The Resource advertises the Capabilities it provides through `capability_uris` and, when HAL is used, the [`iri:has-capability`](../registry/rels/has-capability.md) relation.
 
 A Capability whose `units` include the token unit SHOULD cover a single model, or a set of models that the facility accounts for interchangeably. Such a Capability SHOULD identify those models in `Capability.attributes`:
 

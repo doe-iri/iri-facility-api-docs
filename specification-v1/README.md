@@ -22,8 +22,8 @@ Here are the maintained OpenAPI definitions for the IRI Facility API:
 
 The v2 specification lives in its own directory: **[IRI Specification 2.0](../specification-v2/README.md)**.
 
-Here is a draft OpenAPI definitions for the job submission and filesystem operations from NERSC:
-- nersc-openapi-job-draft.json **[JSON](./openapi/nersc-openapi-job-draft.json)**
+The NERSC draft OpenAPI definitions for job submission and filesystem operations were removed from this tree; the last revision is kept in Git history:
+- nersc-openapi-job-draft.json **[JSON](https://github.com/doe-iri/iri-facility-api-docs/blob/e9991416f1f5a6622b383bacf6e2dae16cafcb69/specification/openapi/nersc-openapi-job-draft.json)**
 
 # Design Documentation
 
@@ -60,7 +60,7 @@ Here is a draft OpenAPI definitions for the job submission and filesystem operat
        - **[6.5.5 JobAttributes](./conceptual-model.md#655-jobattributes)**
        - **[6.5.6 JobStateType](./conceptual-model.md#656-enum-jobstatetype)**
        - **[6.5.7 Relationships](./conceptual-model.md#657-relationships)**
-     - **[6.6 Filesystem](./conceptual-model.md#66-filesystem-model)**
+     - **[6.6 Relationships](./conceptual-model.md#66-relationships)**
  - **[7. New API requests](./new-api-requests.md)**
 
 
@@ -68,14 +68,14 @@ Here is a draft OpenAPI definitions for the job submission and filesystem operat
 
 ## 7. Facility Model
   - ### 7.1 Facility **[facility-facility.md](./facility-facility.md)**
-  - ### 7.2 Sites **[facility-sites.md](./facility-sites.md)**
-  - ### 7.3 Locations **[facility-locations.md](./facility-locations.md)**
+  - ### 7.2 Sites **[conceptual-model.md#623-site](./conceptual-model.md#623-site)**
+  - ### 7.3 Locations **[conceptual-model.md#624-location](./conceptual-model.md#624-location)**
   - ### 7.4 Resources **[status-resources.md](./status-resources.md)**
 ## 8. Status Model
    - ### 8.1 Events **[status-events.md](./status-events.md)**
    - ### 8.2 Incidents **[status-incidents.md](./status-incidents.md)**
-## 9. Allocation Models **[account-model.md](./account-model.md)**
-   - ### 9.1 Project **[account-projects.md](./account-projects.md)**
+## 9. Allocation Models **[conceptual-model.md#64-allocation-model](./conceptual-model.md#64-allocation-model)**
+   - ### 9.1 Project **[conceptual-model.md#641-project](./conceptual-model.md#641-project)**
 ## 10. Job Model
   - ### **[10.1 DRAFT: Job](./job-job.md)**
 ## 11. Filesystem Model
