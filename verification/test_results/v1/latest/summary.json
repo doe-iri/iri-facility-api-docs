@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "api_version": "v1",
-  "generated_at": "2026-12-21T22:57:48Z",
+  "generated_at": "2026-12-23T21:13:39Z",
   "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
   "official_operations": [
     {
@@ -239,7 +239,7 @@
       "reason": "",
       "spec_url": "http://127.0.0.1:8000/openapi.json",
       "spec_version": "1.0.0",
-      "tested_at": "2026-12-21T22:53:37Z",
+      "tested_at": "2026-12-23T21:09:19Z",
       "test_level": "quick",
       "rate_limit": "",
       "totals": {
@@ -895,7 +895,7 @@
       "reason": "",
       "spec_url": "https://api.alcf.anl.gov/api/v1/openapi.json",
       "spec_version": "1.0.0",
-      "tested_at": "2026-12-21T22:53:09Z",
+      "tested_at": "2026-12-23T21:08:48Z",
       "test_level": "quick",
       "rate_limit": "4/s",
       "totals": {
@@ -1470,7 +1470,7 @@
       "reason": "",
       "spec_url": "https://iri-dev.ppg.es.net/api/v1/openapi.json",
       "spec_version": "1.0.0",
-      "tested_at": "2026-12-21T22:53:07Z",
+      "tested_at": "2026-12-23T21:08:45Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -2032,7 +2032,7 @@
       "reason": "",
       "spec_url": "https://esnet-west.sdn-sense.net/api/v1/openapi.json",
       "spec_version": "1.0.0",
-      "tested_at": "2026-12-21T22:52:53Z",
+      "tested_at": "2026-12-23T21:08:44Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -2590,251 +2590,563 @@
       "name": "NERSC",
       "host": "api.iri.nersc.gov",
       "base_url": "https://api.iri.nersc.gov/",
-      "supported": false,
-      "reason": "no v1 OpenAPI spec found (https://api.iri.nersc.gov/api/v1/openapi.json: unreachable: timed out; https://api.iri.nersc.gov/openapi.json: unreachable: timed out)",
-      "spec_url": "",
-      "spec_version": "",
-      "tested_at": "2026-12-21T22:56:55Z",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://api.iri.nersc.gov/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:08:45Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
         "compliance": {
-          "UNSUPPORTED": 45
+          "PASS": 45
         },
         "official": {
-          "UNSUPPORTED": 45
+          "PASS": 45
         },
         "local": {
-          "UNSUPPORTED": 45
+          "PASS": 45
         },
         "extra_operations": 0
       },
-      "reports": {},
+      "reports": {
+        "spec": "api.iri.nersc.gov/spec.html",
+        "official": "api.iri.nersc.gov/official.html",
+        "local": "api.iri.nersc.gov/local.html"
+      },
       "operations": {
         "GET /api/v1/facility": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
         },
         "GET /api/v1/facility/sites": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          }
         },
         "GET /api/v1/facility/sites/{site_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
         },
         "GET /api/v1/status/events": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "404": 4
+          },
+          "local_responses": {
+            "200": 2,
+            "404": 4
+          }
         },
         "GET /api/v1/status/events/{event_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
         },
         "GET /api/v1/status/incidents": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
         },
         "GET /api/v1/status/incidents/{incident_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
         },
         "GET /api/v1/status/resources": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 3
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 3
+          }
         },
         "GET /api/v1/status/resources/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
         },
         "GET /api/v1/account/capabilities": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
         },
         "GET /api/v1/account/capabilities/{capability_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
         },
         "GET /api/v1/account/projects": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/account/projects/{project_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "POST /api/v1/compute/job/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 7
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 7
+          }
         },
         "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 6
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 6
+          }
         },
         "GET /api/v1/compute/resources": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
         },
         "POST /api/v1/compute/status/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
         },
         "GET /api/v1/compute/status/{resource_id}/{job_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
         },
         "GET /api/v1/filesystem/checksum/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "PUT /api/v1/filesystem/chmod/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
         },
         "PUT /api/v1/filesystem/chown/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
         },
         "POST /api/v1/filesystem/compress/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
         },
         "POST /api/v1/filesystem/cp/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
         },
         "GET /api/v1/filesystem/download/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "POST /api/v1/filesystem/extract/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
         },
         "GET /api/v1/filesystem/file/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/filesystem/head/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/filesystem/ls/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "POST /api/v1/filesystem/mkdir/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 5
+          }
         },
         "POST /api/v1/filesystem/mv/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
         },
         "GET /api/v1/filesystem/resources": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
         },
         "DELETE /api/v1/filesystem/rm/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/filesystem/stat/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "POST /api/v1/filesystem/symlink/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
         },
         "GET /api/v1/filesystem/tail/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "POST /api/v1/filesystem/upload/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/filesystem/view/{resource_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/task": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "DELETE /api/v1/task/{task_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         },
         "GET /api/v1/task/{task_id}": {
-          "compliance": "UNSUPPORTED",
-          "official": "UNSUPPORTED",
-          "local": "UNSUPPORTED"
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
         }
       }
     },
@@ -2846,7 +3158,7 @@
       "reason": "",
       "spec_url": "https://iri-dev.nrp-nautilus.io/api/v1/openapi.json",
       "spec_version": "1.0.0",
-      "tested_at": "2026-12-21T22:52:54Z",
+      "tested_at": "2026-12-23T21:08:57Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -3406,7 +3718,7 @@
       "reason": "no v1 OpenAPI spec found (https://amsc-moderate.s3m.olcf.ornl.gov/api/v1/openapi.json: HTTP 401; https://amsc-moderate.s3m.olcf.ornl.gov/openapi.json: HTTP 401)",
       "spec_url": "",
       "spec_version": "",
-      "tested_at": "2026-12-21T22:52:53Z",
+      "tested_at": "2026-12-23T21:08:45Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -3658,7 +3970,7 @@
       "reason": "no v1 OpenAPI spec found (https://amsc-open.s3m.olcf.ornl.gov/api/v1/openapi.json: HTTP 401; https://amsc-open.s3m.olcf.ornl.gov/openapi.json: HTTP 401)",
       "spec_url": "",
       "spec_version": "",
-      "tested_at": "2026-12-21T22:52:56Z",
+      "tested_at": "2026-12-23T21:08:44Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -3906,606 +4218,251 @@
       "name": "SLAC",
       "host": "iri.slac.stanford.edu",
       "base_url": "https://iri.slac.stanford.edu/",
-      "supported": true,
-      "reason": "",
-      "spec_url": "https://iri.slac.stanford.edu/openapi.json",
-      "spec_version": "1.0.0",
-      "tested_at": "2026-12-21T22:53:11Z",
+      "supported": false,
+      "reason": "no v1 OpenAPI spec found (https://iri.slac.stanford.edu/api/v1/openapi.json: unreachable: timed out; https://iri.slac.stanford.edu/openapi.json: unreachable: timed out)",
+      "spec_url": "",
+      "spec_version": "",
+      "tested_at": "2026-12-23T21:09:52Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
         "compliance": {
-          "PASS": 43,
-          "NOT_IMPLEMENTED": 2
+          "UNSUPPORTED": 45
         },
         "official": {
-          "PARTIAL": 34,
-          "NOT_IMPLEMENTED": 2,
-          "PASS": 9
+          "UNSUPPORTED": 45
         },
         "local": {
-          "PARTIAL": 34,
-          "NOT_IMPLEMENTED": 2,
-          "PASS": 9
+          "UNSUPPORTED": 45
         },
         "extra_operations": 0
       },
-      "reports": {
-        "spec": "iri.slac.stanford.edu/spec.html",
-        "official": "iri.slac.stanford.edu/official.html",
-        "local": "iri.slac.stanford.edu/local.html"
-      },
+      "reports": {},
       "operations": {
         "GET /api/v1/facility": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "200": 4,
-            "400": 1,
-            "422": 1
-          },
-          "local_responses": {
-            "200": 4,
-            "400": 1,
-            "422": 1
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/facility/sites": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "200": 2,
-            "400": 1,
-            "404": 2,
-            "422": 1
-          },
-          "local_responses": {
-            "200": 2,
-            "400": 1,
-            "404": 2,
-            "422": 1
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/facility/sites/{site_id}": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "400": 1,
-            "404": 4,
-            "422": 1
-          },
-          "local_responses": {
-            "400": 1,
-            "404": 4,
-            "422": 1
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/status/events": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "404": 6
-          },
-          "local_responses": {
-            "404": 6
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/status/events/{event_id}": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "404": 5
-          },
-          "local_responses": {
-            "404": 5
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/status/incidents": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "400": 1,
-            "404": 4,
-            "422": 1
-          },
-          "local_responses": {
-            "400": 1,
-            "404": 4,
-            "422": 1
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/status/incidents/{incident_id}": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "404": 5
-          },
-          "local_responses": {
-            "404": 5
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/status/resources": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "200": 3,
-            "400": 3
-          },
-          "local_responses": {
-            "200": 5,
-            "400": 1
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/status/resources/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PASS",
-          "local": "PASS",
-          "official_responses": {
-            "404": 5
-          },
-          "local_responses": {
-            "404": 5
-          }
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/capabilities": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"06ce1f22ebb54314a23c3b2890be6e54\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"06ce1f22ebb54314a23c3b2890be6e54\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/account/capabilities?offset=0&limit=100&modified_since=2026-02-21T12%3A00%3A00Z'",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"4866fcdc5fb04138adaf7c2ea4f67648\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"4866fcdc5fb04138adaf7c2ea4f67648\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/account/capabilities?offset=0&limit=100&modified_since=2026-02-21T12%3A00%3A00Z'"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/capabilities/{capability_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"ba925d66eab446c6b11e112083187029\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"ba925d66eab446c6b11e112083187029\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/account/capabilities/0?modified_since=2026-02-21T12%3A00%3A00Z'",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"87e6275844094fc7889a02c1e7cfa54b\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"87e6275844094fc7889a02c1e7cfa54b\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/account/capabilities/0?modified_since=2026-02-21T12%3A00%3A00Z'"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/projects": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"ab8d2090b0ee4b2ebe4b8a98f41a3106\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"ab8d2090b0ee4b2ebe4b8a98f41a3106\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"f0dbede47d2941bbaea28c842064197d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"f0dbede47d2941bbaea28c842064197d\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/projects/{project_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"4e1eaaed70bb42f7b9512139fc118768\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"4e1eaaed70bb42f7b9512139fc118768\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"bdb5934e15df419caf93394830d7ad07\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"bdb5934e15df419caf93394830d7ad07\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"d7ed0d1c149644fe918f8c6ef348d0d1\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"d7ed0d1c149644fe918f8c6ef348d0d1\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"e2dfe8a0c79243b8a86fbb846570aa2f\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"e2dfe8a0c79243b8a86fbb846570aa2f\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 11
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"96124b708cc34340aeb68b5f46930920\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"96124b708cc34340aeb68b5f46930920\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0",
-          "local_responses": {
-            "401": 11
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"f5a92be67676458582496db8a323553b\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"f5a92be67676458582496db8a323553b\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 11
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"50dd97db9e644bc497da2c365c5baa96\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"50dd97db9e644bc497da2c365c5baa96\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0/user_allocations",
-          "local_responses": {
-            "401": 11
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"73c415b3139a4eecb6baf80e05aacb2d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"73c415b3139a4eecb6baf80e05aacb2d\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0/user_allocations"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 11
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"652bb403d71f46f88ce30c74ca1cdb70\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"652bb403d71f46f88ce30c74ca1cdb70\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0/user_allocations/0",
-          "local_responses": {
-            "401": 11
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"f0350f895a0d4b04a5f1f7dcc3c9ca36\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"f0350f895a0d4b04a5f1f7dcc3c9ca36\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/account/projects/0/project_allocations/0/user_allocations/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 11
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"f1a6591673cd453fbcc8ef9b9d74d3c3\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"f1a6591673cd453fbcc8ef9b9d74d3c3\"}`\n\nReproduce with:\n\n    curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/compute/cancel/0/0",
-          "local_responses": {
-            "401": 11
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"d13520766ef244e6bef27438f2c8a33b\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"d13520766ef244e6bef27438f2c8a33b\"}`\n\nReproduce with:\n\n    curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/compute/cancel/0/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/compute/job/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 3
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"30edf09f389e43238634b9146387dc54\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"30edf09f389e43238634b9146387dc54\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"executable\": \"/usr/bin/python\", \"container\": {\"image\": \"docker.io/library/ubuntu:latest\", \"volume_mounts\": [{\"source\": \"/data/project\", \"target\": \"/mnt/data\", \"read_only\": true}]}, \"arguments\": [\"-n\", \"100\"], \"directory\": \"/home/user/work\", \"name\": \"my-job\", \"inherit_environment\": true, \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\", \"stderr_path\": \"/home/user/error.txt\", \"resources\": {\"node_count\": 2, \"process_count\": 64, \"processes_per_node\": 32, \"cpu_cores_per_process\": 2, \"gpu_cores_per_process\": 1, \"exclusive_node_use\": true, \"memory\": 17179869184}, \"attributes\": {\"duration\": 120, \"queue_name\": \"debug\", \"account\": \"proj123\", \"reservation_id\": \"resv-42\", \"custom_attributes\": {\"constrain\n[truncated]",
-          "local_responses": {
-            "401": 3
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"38a893d4eacd4f17b27ecf7568036faf\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"38a893d4eacd4f17b27ecf7568036faf\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"executable\": \"/usr/bin/python\", \"container\": {\"image\": \"docker.io/library/ubuntu:latest\", \"volume_mounts\": [{\"source\": \"/data/project\", \"target\": \"/mnt/data\", \"read_only\": true}]}, \"arguments\": [\"-n\", \"100\"], \"directory\": \"/home/user/work\", \"name\": \"my-job\", \"inherit_environment\": true, \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\", \"stderr_path\": \"/home/user/error.txt\", \"resources\": {\"node_count\": 2, \"process_count\": 64, \"processes_per_node\": 32, \"cpu_cores_per_process\": 2, \"gpu_cores_per_process\": 1, \"exclusive_node_use\": true, \"memory\": 17179869184}, \"attributes\": {\"duration\": 120, \"queue_name\": \"debug\", \"account\": \"proj123\", \"reservation_id\": \"resv-42\", \"custom_attributes\": {\"constrain\n[truncated]"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 3
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"b8b6399437d449b18234effae788cb39\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"b8b6399437d449b18234effae788cb39\"}`\n\nReproduce with:\n\n    curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"executable\": \"/usr/bin/python\", \"container\": {\"image\": \"docker.io/library/ubuntu:latest\", \"volume_mounts\": [{\"source\": \"/data/project\", \"target\": \"/mnt/data\", \"read_only\": true}]}, \"arguments\": [\"-n\", \"100\"], \"directory\": \"/home/user/work\", \"name\": \"my-job\", \"inherit_environment\": true, \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\", \"stderr_path\": \"/home/user/error.txt\", \"resources\": {\"node_count\": 2, \"process_count\": 64, \"processes_per_node\": 32, \"cpu_cores_per_process\": 2, \"gpu_cores_per_process\": 1, \"exclusive_node_use\": true, \"memory\": 17179869184}, \"attributes\": {\"duration\": 120, \"queue_name\": \"debug\", \"account\": \"proj123\", \"reservation_id\": \"resv-42\", \"custom_attributes\": {\"constraint\n[truncated]",
-          "local_responses": {
-            "401": 3
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"9c41db6f317c43f9876570a5397b00f7\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"9c41db6f317c43f9876570a5397b00f7\"}`\n\nReproduce with:\n\n    curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"executable\": \"/usr/bin/python\", \"container\": {\"image\": \"docker.io/library/ubuntu:latest\", \"volume_mounts\": [{\"source\": \"/data/project\", \"target\": \"/mnt/data\", \"read_only\": true}]}, \"arguments\": [\"-n\", \"100\"], \"directory\": \"/home/user/work\", \"name\": \"my-job\", \"inherit_environment\": true, \"environment\": {\"OMP_NUM_THREADS\": \"4\"}, \"stdin_path\": \"/home/user/input.txt\", \"stdout_path\": \"/home/user/output.txt\", \"stderr_path\": \"/home/user/error.txt\", \"resources\": {\"node_count\": 2, \"process_count\": 64, \"processes_per_node\": 32, \"cpu_cores_per_process\": 2, \"gpu_cores_per_process\": 1, \"exclusive_node_use\": true, \"memory\": 17179869184}, \"attributes\": {\"duration\": 120, \"queue_name\": \"debug\", \"account\": \"proj123\", \"reservation_id\": \"resv-42\", \"custom_attributes\": {\"constraint\n[truncated]"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/compute/resources": {
-          "compliance": "NOT_IMPLEMENTED",
-          "official": "NOT_IMPLEMENTED",
-          "local": "NOT_IMPLEMENTED"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/compute/status/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"1fa04bcd1dc44c57876df78f6f9bbd8f\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"1fa04bcd1dc44c57876df78f6f9bbd8f\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d null 'https://iri.slac.stanford.edu/api/v1/compute/status/0?offset=0&limit=100&historical=true&include_spec=true'",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"545718cd04ea4f5b99ae8c5b018194df\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"545718cd04ea4f5b99ae8c5b018194df\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d null 'https://iri.slac.stanford.edu/api/v1/compute/status/0?offset=0&limit=100&historical=true&include_spec=true'"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/compute/status/{resource_id}/{job_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"b91ea0b7f066472f8c5807a2177cd7b6\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"b91ea0b7f066472f8c5807a2177cd7b6\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/compute/status/0/0?historical=true&include_spec=true'",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"5bf36339b5dc40b9b6bd9bb4faee1d3d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"5bf36339b5dc40b9b6bd9bb4faee1d3d\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/compute/status/0/0?historical=true&include_spec=true'"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/checksum/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"7981418f3bdb4ecfa7cab1b6e3c85dfb\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"7981418f3bdb4ecfa7cab1b6e3c85dfb\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/checksum/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"adf718a5904a41248865b1f918d7735a\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"adf718a5904a41248865b1f918d7735a\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/checksum/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "PUT /api/v1/filesystem/chmod/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 2
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"6d671952b74c4178a34392980389d9ea\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"6d671952b74c4178a34392980389d9ea\"}`\n\nReproduce with:\n\n    curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"mode\": \"777\"}' https://iri.slac.stanford.edu/api/v1/filesystem/chmod/0",
-          "local_responses": {
-            "401": 2
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"9af730c8cf5b4d948b516bbc88073563\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"9af730c8cf5b4d948b516bbc88073563\"}`\n\nReproduce with:\n\n    curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"mode\": \"777\"}' https://iri.slac.stanford.edu/api/v1/filesystem/chmod/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "PUT /api/v1/filesystem/chown/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 2
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"b3e1e184f4a54ec28a9beca6bab5fc0d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"b3e1e184f4a54ec28a9beca6bab5fc0d\"}`\n\nReproduce with:\n\n    curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"owner\": \"user\", \"group\": \"my-group\"}' https://iri.slac.stanford.edu/api/v1/filesystem/chown/0",
-          "local_responses": {
-            "401": 2
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"8ba8451d84c740cfae2d62a3b9bbbfb0\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"8ba8451d84c740cfae2d62a3b9bbbfb0\"}`\n\nReproduce with:\n\n    curl -X PUT -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"owner\": \"user\", \"group\": \"my-group\"}' https://iri.slac.stanford.edu/api/v1/filesystem/chown/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/compress/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"fc4ca997b288428c80eeb28168e88d25\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"fc4ca997b288428c80eeb28168e88d25\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/file.tar.gz\", \"match_pattern\": \".*\\\\.txt$\", \"dereference\": true, \"compression\": \"gzip\"}' https://iri.slac.stanford.edu/api/v1/filesystem/compress/0",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"18adb02665454df8a776ffad5481b7fd\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"18adb02665454df8a776ffad5481b7fd\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/file.tar.gz\", \"match_pattern\": \".*\\\\.txt$\", \"dereference\": true, \"compression\": \"gzip\"}' https://iri.slac.stanford.edu/api/v1/filesystem/compress/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/cp/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"29f9f46178b14715a7207d46177cf30f\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"29f9f46178b14715a7207d46177cf30f\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir/file.new\", \"dereference\": true}' https://iri.slac.stanford.edu/api/v1/filesystem/cp/0",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"2ba59f0aaa14470482b2fcaef7dba49d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"2ba59f0aaa14470482b2fcaef7dba49d\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir/file.new\", \"dereference\": true}' https://iri.slac.stanford.edu/api/v1/filesystem/cp/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/download/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"c728e92ae810493ebf9a5bff631154a0\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"c728e92ae810493ebf9a5bff631154a0\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/download/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"946665077314476982f060ecb630bd1c\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"946665077314476982f060ecb630bd1c\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/download/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/extract/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 2
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"392029c01e3c49c0ab11b9bb224a5219\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"392029c01e3c49c0ab11b9bb224a5219\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir\", \"compression\": \"gzip\"}' https://iri.slac.stanford.edu/api/v1/filesystem/extract/0",
-          "local_responses": {
-            "401": 2
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"a676a5f3f7b34e1f815cd09a250b73c8\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"a676a5f3f7b34e1f815cd09a250b73c8\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir\", \"compression\": \"gzip\"}' https://iri.slac.stanford.edu/api/v1/filesystem/extract/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/file/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"97e66006fe9849e5986b14c6cae25f94\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"97e66006fe9849e5986b14c6cae25f94\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/file/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"057bb9ca764641c2871e25032bbee441\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"057bb9ca764641c2871e25032bbee441\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/file/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/head/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"d9131e125a8e4c93b9041f4ea8902b6a\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"d9131e125a8e4c93b9041f4ea8902b6a\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/head/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"74cfe052bba54ede92463717012b3b17\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"74cfe052bba54ede92463717012b3b17\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/head/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/ls/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"509e9babd33e4299aa90853c17b0e577\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"509e9babd33e4299aa90853c17b0e577\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/ls/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"83dbc70f6cae4f548d53facb645e7628\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"83dbc70f6cae4f548d53facb645e7628\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/ls/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/mkdir/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 1
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"bbe5859883c74013900511a9d8c8bca9\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"bbe5859883c74013900511a9d8c8bca9\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"parent\": true}' https://iri.slac.stanford.edu/api/v1/filesystem/mkdir/0",
-          "local_responses": {
-            "401": 1
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"4481cfa057254aea8690afc0a6f29d96\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"4481cfa057254aea8690afc0a6f29d96\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"parent\": true}' https://iri.slac.stanford.edu/api/v1/filesystem/mkdir/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/mv/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 2
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"90df1c2f8b47462685b0bdda5243ff93\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"90df1c2f8b47462685b0bdda5243ff93\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir/file.new\"}' https://iri.slac.stanford.edu/api/v1/filesystem/mv/0",
-          "local_responses": {
-            "401": 2
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"2887fa5829064f8ab41f757dd678e4c5\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"2887fa5829064f8ab41f757dd678e4c5\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"target_path\": \"/home/user/dir/file.new\"}' https://iri.slac.stanford.edu/api/v1/filesystem/mv/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/resources": {
-          "compliance": "NOT_IMPLEMENTED",
-          "official": "NOT_IMPLEMENTED",
-          "local": "NOT_IMPLEMENTED"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "DELETE /api/v1/filesystem/rm/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"73ad035b2d56459e92ed0ed44ab614f4\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"73ad035b2d56459e92ed0ed44ab614f4\"}`\n\nReproduce with:\n\n    curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/rm/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"833c3189e9134b91a27f8905bc3836bd\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"833c3189e9134b91a27f8905bc3836bd\"}`\n\nReproduce with:\n\n    curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/rm/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/stat/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"971e0fdbc0004fc48e3189da95493a51\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"971e0fdbc0004fc48e3189da95493a51\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/stat/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"c86f46c646a541c7af55f1153450be7b\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"c86f46c646a541c7af55f1153450be7b\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/stat/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/symlink/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 2
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"ddeee923a58e4233970bc5b5668e0bd6\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"ddeee923a58e4233970bc5b5668e0bd6\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"link_path\": \"/home/user/newlink\"}' https://iri.slac.stanford.edu/api/v1/filesystem/symlink/0",
-          "local_responses": {
-            "401": 2
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"a0e559c4ae2c4fda87c110cebca4aafb\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"a0e559c4ae2c4fda87c110cebca4aafb\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"path\": \"/home/user/dir\", \"link_path\": \"/home/user/newlink\"}' https://iri.slac.stanford.edu/api/v1/filesystem/symlink/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/tail/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"533c2757de1a4ccc87fcfd0984c434bb\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"533c2757de1a4ccc87fcfd0984c434bb\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/tail/0?path=0'",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"29bd623783af4723906914ff47efdc9d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"29bd623783af4723906914ff47efdc9d\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/tail/0?path=0'"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "POST /api/v1/filesystem/upload/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 10
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"a3e6f71ea39641318e615ac832f4c04a\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"a3e6f71ea39641318e615ac832f4c04a\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=4b766ee71e54af5c1213b798114d415a' -d $'--4b766ee71e54af5c1213b798114d415a\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file.png\"\\r\\nContent-Type: application/octet-stream\\r\\n\\r\\n\ufffdPNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x01\\x08\\x00\\x00\\x00\\x00:~\ufffdU\\x00\\x00\\x00\\nIDATx\ufffdc`\\x00\\x00\\x00\\x02\\x00\\x01H\ufffd\ufffdq\\x00\\x00\\x00\\x00IEND\ufffdB`\ufffd\\r\\n--4b766ee71e54af5c1213b798114d415a--\\r\\n' 'https://iri.slac.stanford.edu/api/v1/filesystem/upload/0?path='",
-          "local_responses": {
-            "401": 10
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"99572d3ea87c4d37992d717901d3529e\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"99572d3ea87c4d37992d717901d3529e\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Accept: application/json' -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=4b766ee71e54af5c1213b798114d415a' -d $'--4b766ee71e54af5c1213b798114d415a\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file.png\"\\r\\nContent-Type: application/octet-stream\\r\\n\\r\\n\ufffdPNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x01\\x08\\x00\\x00\\x00\\x00:~\ufffdU\\x00\\x00\\x00\\nIDATx\ufffdc`\\x00\\x00\\x00\\x02\\x00\\x01H\ufffd\ufffdq\\x00\\x00\\x00\\x00IEND\ufffdB`\ufffd\\r\\n--4b766ee71e54af5c1213b798114d415a--\\r\\n' 'https://iri.slac.stanford.edu/api/v1/filesystem/upload/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/filesystem/view/{resource_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"2d129654b4d84558b9f469007342349f\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"2d129654b4d84558b9f469007342349f\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/view/0?path='",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"881f266f1adc45c28740724471f54dc9\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"881f266f1adc45c28740724471f54dc9\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' 'https://iri.slac.stanford.edu/api/v1/filesystem/view/0?path='"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/task": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"3d5ac083505347b3acdcef835ce45d5a\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"3d5ac083505347b3acdcef835ce45d5a\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"d27ed5d0300b4ba982247c807250cf69\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"d27ed5d0300b4ba982247c807250cf69\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "DELETE /api/v1/task/{task_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"0bb102b2dbfd40df8fd3e0e0399755d4\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"0bb102b2dbfd40df8fd3e0e0399755d4\"}`\n\nReproduce with:\n\n    curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task/0",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"09e5d83f6aae4484a23912cc892258f1\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"09e5d83f6aae4484a23912cc892258f1\"}`\n\nReproduce with:\n\n    curl -X DELETE -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         },
         "GET /api/v1/task/{task_id}": {
-          "compliance": "PASS",
-          "official": "PARTIAL",
-          "local": "PARTIAL",
-          "official_responses": {
-            "401": 12
-          },
-          "official_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"94b57eb9918c44d999a19d96385a7c6d\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"94b57eb9918c44d999a19d96385a7c6d\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task/0",
-          "local_responses": {
-            "401": 12
-          },
-          "local_detail": "Schemathesis found 1 distinct failure\n\n- ST108 Response violates schema\n\n    \"type\" is a required property\n\n    Validated against the response schema for status code 401.\n\n    Schema:\n\n        {\n            \"required\": [\n                \"type\",\n                \"status\",\n                \"instance\"\n            ],\n            \"properties\": {\n                \"type\": {\n                    \"type\": \"string\",\n                    \"format\": \"uri\",\n                    \"title\": \"Type\",\n                    \"description\": \"A URI reference that identifies the problem type.\",\n                    \"default\": \"about:blank\"\n                },\n                \"status\": {\n                    \"type\": \"integer\",\n                    \"maximum\": 599.0,\n                    \"minimum\": 100.0,\n                    \"title\": \"Status\",\n            // Output truncated...\n        }\n\n    Value:\n\n        {\n            \"error\": \"invalid_token\",\n            \"request_id\": \"29f45cd4d9324ff2a00d9b76e6fb2093\"\n        }\n\n[401] Unauthorized:\n\n    `{\"error\":\"invalid_token\",\"request_id\":\"29f45cd4d9324ff2a00d9b76e6fb2093\"}`\n\nReproduce with:\n\n    curl -X GET -H 'Accept: application/json' -H 'Authorization: [Filtered]' https://iri.slac.stanford.edu/api/v1/task/0"
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
         }
       }
     }

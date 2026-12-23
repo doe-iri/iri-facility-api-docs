@@ -1,0 +1,4470 @@
+{
+  "schema_version": 1,
+  "api_version": "v1",
+  "generated_at": "2026-12-23T21:13:39Z",
+  "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "official_operations": [
+    {
+      "operation": "GET /api/v1/facility",
+      "operationId": "getFacility",
+      "group": "facility"
+    },
+    {
+      "operation": "GET /api/v1/facility/sites",
+      "operationId": "getSites",
+      "group": "facility"
+    },
+    {
+      "operation": "GET /api/v1/facility/sites/{site_id}",
+      "operationId": "getSite",
+      "group": "facility"
+    },
+    {
+      "operation": "GET /api/v1/status/events",
+      "operationId": "getEventsByIncident",
+      "group": "status"
+    },
+    {
+      "operation": "GET /api/v1/status/events/{event_id}",
+      "operationId": "getEventByIncident",
+      "group": "status"
+    },
+    {
+      "operation": "GET /api/v1/status/incidents",
+      "operationId": "getIncidents",
+      "group": "status"
+    },
+    {
+      "operation": "GET /api/v1/status/incidents/{incident_id}",
+      "operationId": "getIncident",
+      "group": "status"
+    },
+    {
+      "operation": "GET /api/v1/status/resources",
+      "operationId": "getResources",
+      "group": "status"
+    },
+    {
+      "operation": "GET /api/v1/status/resources/{resource_id}",
+      "operationId": "getResource",
+      "group": "status"
+    },
+    {
+      "operation": "GET /api/v1/account/capabilities",
+      "operationId": "getCapabilities",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/capabilities/{capability_id}",
+      "operationId": "getCapability",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/projects",
+      "operationId": "getProjects",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/projects/{project_id}",
+      "operationId": "getProject",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/projects/{project_id}/project_allocations",
+      "operationId": "getProjectAllocationsByProject",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}",
+      "operationId": "getProjectAllocationByProject",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations",
+      "operationId": "getUserAllocationsByProjectAllocation",
+      "group": "account"
+    },
+    {
+      "operation": "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}",
+      "operationId": "getUserAllocationByProjectAllocation",
+      "group": "account"
+    },
+    {
+      "operation": "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}",
+      "operationId": "cancelJob",
+      "group": "compute"
+    },
+    {
+      "operation": "POST /api/v1/compute/job/{resource_id}",
+      "operationId": "launchJob",
+      "group": "compute"
+    },
+    {
+      "operation": "PUT /api/v1/compute/job/{resource_id}/{job_id}",
+      "operationId": "updateJob",
+      "group": "compute"
+    },
+    {
+      "operation": "GET /api/v1/compute/resources",
+      "operationId": "getComputeResources",
+      "group": "compute"
+    },
+    {
+      "operation": "POST /api/v1/compute/status/{resource_id}",
+      "operationId": "getJobs",
+      "group": "compute"
+    },
+    {
+      "operation": "GET /api/v1/compute/status/{resource_id}/{job_id}",
+      "operationId": "getJob",
+      "group": "compute"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/checksum/{resource_id}",
+      "operationId": "checksum",
+      "group": "filesystem"
+    },
+    {
+      "operation": "PUT /api/v1/filesystem/chmod/{resource_id}",
+      "operationId": "chmod",
+      "group": "filesystem"
+    },
+    {
+      "operation": "PUT /api/v1/filesystem/chown/{resource_id}",
+      "operationId": "chown",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/compress/{resource_id}",
+      "operationId": "compress",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/cp/{resource_id}",
+      "operationId": "cp",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/download/{resource_id}",
+      "operationId": "download",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/extract/{resource_id}",
+      "operationId": "extract",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/file/{resource_id}",
+      "operationId": "file",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/head/{resource_id}",
+      "operationId": "head",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/ls/{resource_id}",
+      "operationId": "ls",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/mkdir/{resource_id}",
+      "operationId": "mkdir",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/mv/{resource_id}",
+      "operationId": "mv",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/resources",
+      "operationId": "getFilesystemResources",
+      "group": "filesystem"
+    },
+    {
+      "operation": "DELETE /api/v1/filesystem/rm/{resource_id}",
+      "operationId": "rm",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/stat/{resource_id}",
+      "operationId": "stat",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/symlink/{resource_id}",
+      "operationId": "symlink",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/tail/{resource_id}",
+      "operationId": "tail",
+      "group": "filesystem"
+    },
+    {
+      "operation": "POST /api/v1/filesystem/upload/{resource_id}",
+      "operationId": "upload",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/filesystem/view/{resource_id}",
+      "operationId": "view",
+      "group": "filesystem"
+    },
+    {
+      "operation": "GET /api/v1/task",
+      "operationId": "getTasks",
+      "group": "task"
+    },
+    {
+      "operation": "GET /api/v1/task/{task_id}",
+      "operationId": "getTask",
+      "group": "task"
+    },
+    {
+      "operation": "DELETE /api/v1/task/{task_id}",
+      "operationId": "deleteTask",
+      "group": "task"
+    }
+  ],
+  "sites": [
+    {
+      "name": "localhost",
+      "host": "127.0.0.1_8000",
+      "base_url": "http://127.0.0.1:8000",
+      "supported": true,
+      "reason": "",
+      "spec_url": "http://127.0.0.1:8000/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:09:19Z",
+      "test_level": "quick",
+      "rate_limit": "",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 45
+        },
+        "local": {
+          "PASS": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "127.0.0.1_8000/spec.html",
+        "official": "127.0.0.1_8000/official.html",
+        "local": "127.0.0.1_8000/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "404": 4
+          },
+          "local_responses": {
+            "200": 2,
+            "404": 4
+          }
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 3
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 3
+          }
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "401": 3
+          },
+          "local_responses": {
+            "200": 2,
+            "401": 3
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 3,
+            "404": 2
+          },
+          "local_responses": {
+            "401": 3,
+            "404": 2
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 3,
+            "404": 2
+          },
+          "local_responses": {
+            "401": 3,
+            "404": 2
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 1,
+            "404": 4
+          },
+          "local_responses": {
+            "401": 1,
+            "404": 4
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 1,
+            "404": 4
+          },
+          "local_responses": {
+            "401": 1,
+            "404": 4
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 3,
+            "404": 2
+          },
+          "local_responses": {
+            "401": 3,
+            "404": 2
+          }
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "204": 4,
+            "401": 1
+          },
+          "local_responses": {
+            "204": 4,
+            "401": 1
+          }
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 6,
+            "400": 1,
+            "401": 1
+          },
+          "local_responses": {
+            "200": 6,
+            "400": 1,
+            "401": 1
+          }
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 5,
+            "400": 2,
+            "401": 1
+          },
+          "local_responses": {
+            "200": 5,
+            "400": 2,
+            "401": 1
+          }
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "401": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 3,
+            "401": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 5,
+            "401": 1
+          },
+          "local_responses": {
+            "200": 5,
+            "401": 1
+          }
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          }
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          }
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          }
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 1,
+            "404": 5
+          },
+          "local_responses": {
+            "401": 1,
+            "404": 5
+          }
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 1,
+            "404": 5
+          },
+          "local_responses": {
+            "401": 1,
+            "404": 5
+          }
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          }
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 2,
+            "404": 4
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 2,
+            "404": 4
+          }
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          }
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 2,
+            "404": 1
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 2,
+            "404": 1
+          }
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 2,
+            "404": 1
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 2,
+            "404": 1
+          }
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 2,
+            "404": 2
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 2,
+            "404": 2
+          }
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          }
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          }
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 1,
+            "404": 4
+          },
+          "local_responses": {
+            "401": 1,
+            "404": 4
+          }
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 5
+          }
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 1,
+            "404": 3
+          }
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 2,
+            "404": 3
+          },
+          "local_responses": {
+            "401": 2,
+            "404": 3
+          }
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 2,
+            "404": 2
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 2,
+            "404": 2
+          }
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "401": 3
+          },
+          "local_responses": {
+            "200": 2,
+            "401": 3
+          }
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "401": 3
+          },
+          "local_responses": {
+            "200": 2,
+            "401": 3
+          }
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 3,
+            "404": 2
+          },
+          "local_responses": {
+            "401": 3,
+            "404": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "ALCF",
+      "host": "api.alcf.anl.gov",
+      "base_url": "https://api.alcf.anl.gov/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://api.alcf.anl.gov/api/v1/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:08:48Z",
+      "test_level": "quick",
+      "rate_limit": "4/s",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 43,
+          "NOT_IMPLEMENTED": 2
+        },
+        "local": {
+          "PASS": 43,
+          "NOT_IMPLEMENTED": 2
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "api.alcf.anl.gov/spec.html",
+        "official": "api.alcf.anl.gov/official.html",
+        "local": "api.alcf.anl.gov/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 1,
+            "404": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 1,
+            "404": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "404": 4
+          },
+          "local_responses": {
+            "200": 2,
+            "404": 4
+          }
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 3,
+            "404": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 3,
+            "404": 1
+          }
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 7
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 7
+          }
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 6
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "NOT_IMPLEMENTED",
+          "local": "NOT_IMPLEMENTED",
+          "official_responses": {
+            "501": 1
+          },
+          "official_detail": "Answered 501 Not Implemented to every request (1 sent).",
+          "local_responses": {
+            "501": 1
+          },
+          "local_detail": "Answered 501 Not Implemented to every request (1 sent)."
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "NOT_IMPLEMENTED",
+          "local": "NOT_IMPLEMENTED",
+          "official_responses": {
+            "501": 1
+          },
+          "official_detail": "Answered 501 Not Implemented to every request (1 sent).",
+          "local_responses": {
+            "501": 1
+          },
+          "local_detail": "Answered 501 Not Implemented to every request (1 sent)."
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 4
+          }
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "ESnet_East",
+      "host": "iri-dev.ppg.es.net",
+      "base_url": "https://iri-dev.ppg.es.net/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://iri-dev.ppg.es.net/api/v1/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:08:45Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 45
+        },
+        "local": {
+          "PASS": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "iri-dev.ppg.es.net/spec.html",
+        "official": "iri-dev.ppg.es.net/official.html",
+        "local": "iri-dev.ppg.es.net/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 6
+          },
+          "local_responses": {
+            "404": 6
+          }
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 3
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 3
+          }
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 7
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 7
+          }
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 6
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "ESnet_West",
+      "host": "esnet-west.sdn-sense.net",
+      "base_url": "https://esnet-west.sdn-sense.net/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://esnet-west.sdn-sense.net/api/v1/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:08:44Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 45
+        },
+        "local": {
+          "PASS": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "esnet-west.sdn-sense.net/spec.html",
+        "official": "esnet-west.sdn-sense.net/official.html",
+        "local": "esnet-west.sdn-sense.net/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 6
+          },
+          "local_responses": {
+            "404": 6
+          }
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 3
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 3
+          }
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 7
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 7
+          }
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 6
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "NERSC",
+      "host": "api.iri.nersc.gov",
+      "base_url": "https://api.iri.nersc.gov/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://api.iri.nersc.gov/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:08:45Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 45
+        },
+        "local": {
+          "PASS": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "api.iri.nersc.gov/spec.html",
+        "official": "api.iri.nersc.gov/official.html",
+        "local": "api.iri.nersc.gov/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 1,
+            "400": 1,
+            "404": 3,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "404": 4
+          },
+          "local_responses": {
+            "200": 2,
+            "404": 4
+          }
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 3
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 3
+          }
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 7
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 7
+          }
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 6
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "NRP",
+      "host": "iri-dev.nrp-nautilus.io",
+      "base_url": "https://iri-dev.nrp-nautilus.io/",
+      "supported": true,
+      "reason": "",
+      "spec_url": "https://iri-dev.nrp-nautilus.io/api/v1/openapi.json",
+      "spec_version": "1.0.0",
+      "tested_at": "2026-12-23T21:08:57Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "PASS": 45
+        },
+        "official": {
+          "PASS": 45
+        },
+        "local": {
+          "PASS": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {
+        "spec": "iri-dev.nrp-nautilus.io/spec.html",
+        "official": "iri-dev.nrp-nautilus.io/official.html",
+        "local": "iri-dev.nrp-nautilus.io/local.html"
+      },
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 2,
+            "400": 1,
+            "404": 2,
+            "422": 1
+          }
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 6
+          },
+          "local_responses": {
+            "404": 6
+          }
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 3,
+            "400": 3
+          },
+          "local_responses": {
+            "200": 3,
+            "400": 3
+          }
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "404": 5
+          },
+          "local_responses": {
+            "404": 5
+          }
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          },
+          "local_responses": {
+            "200": 4,
+            "400": 1,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          },
+          "local_responses": {
+            "400": 1,
+            "404": 4,
+            "422": 1
+          }
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 7
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 7
+          }
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 2,
+            "401": 6
+          },
+          "local_responses": {
+            "400": 2,
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 6
+          },
+          "local_responses": {
+            "401": 6
+          }
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "400": 1,
+            "401": 5
+          },
+          "local_responses": {
+            "400": 1,
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "200": 1
+          },
+          "local_responses": {
+            "200": 1
+          }
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 7
+          },
+          "local_responses": {
+            "401": 7
+          }
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "PASS",
+          "official": "PASS",
+          "local": "PASS",
+          "official_responses": {
+            "401": 5
+          },
+          "local_responses": {
+            "401": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "OLCF_Moderate",
+      "host": "amsc-moderate.s3m.olcf.ornl.gov",
+      "base_url": "https://amsc-moderate.s3m.olcf.ornl.gov/",
+      "supported": false,
+      "reason": "no v1 OpenAPI spec found (https://amsc-moderate.s3m.olcf.ornl.gov/api/v1/openapi.json: HTTP 401; https://amsc-moderate.s3m.olcf.ornl.gov/openapi.json: HTTP 401)",
+      "spec_url": "",
+      "spec_version": "",
+      "tested_at": "2026-12-23T21:08:45Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "UNSUPPORTED": 45
+        },
+        "official": {
+          "UNSUPPORTED": 45
+        },
+        "local": {
+          "UNSUPPORTED": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {},
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/task": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        }
+      }
+    },
+    {
+      "name": "OLCF_Open",
+      "host": "amsc-open.s3m.olcf.ornl.gov",
+      "base_url": "https://amsc-open.s3m.olcf.ornl.gov/",
+      "supported": false,
+      "reason": "no v1 OpenAPI spec found (https://amsc-open.s3m.olcf.ornl.gov/api/v1/openapi.json: HTTP 401; https://amsc-open.s3m.olcf.ornl.gov/openapi.json: HTTP 401)",
+      "spec_url": "",
+      "spec_version": "",
+      "tested_at": "2026-12-23T21:08:44Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "UNSUPPORTED": 45
+        },
+        "official": {
+          "UNSUPPORTED": 45
+        },
+        "local": {
+          "UNSUPPORTED": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {},
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/task": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        }
+      }
+    },
+    {
+      "name": "SLAC",
+      "host": "iri.slac.stanford.edu",
+      "base_url": "https://iri.slac.stanford.edu/",
+      "supported": false,
+      "reason": "no v1 OpenAPI spec found (https://iri.slac.stanford.edu/api/v1/openapi.json: unreachable: timed out; https://iri.slac.stanford.edu/openapi.json: unreachable: timed out)",
+      "spec_url": "",
+      "spec_version": "",
+      "tested_at": "2026-12-23T21:09:52Z",
+      "test_level": "quick",
+      "rate_limit": "10/s",
+      "totals": {
+        "compliance": {
+          "UNSUPPORTED": 45
+        },
+        "official": {
+          "UNSUPPORTED": 45
+        },
+        "local": {
+          "UNSUPPORTED": 45
+        },
+        "extra_operations": 0
+      },
+      "reports": {},
+      "operations": {
+        "GET /api/v1/facility": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/facility/sites": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/facility/sites/{site_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/events": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/events/{event_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/incidents": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/incidents/{incident_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/status/resources/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/capabilities": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/capabilities/{capability_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/compute/cancel/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/compute/job/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/compute/job/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/compute/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/compute/status/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/compute/status/{resource_id}/{job_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/checksum/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/filesystem/chmod/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "PUT /api/v1/filesystem/chown/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/compress/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/cp/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/download/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/extract/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/file/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/head/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/ls/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/mkdir/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/mv/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/resources": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/filesystem/rm/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/stat/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/symlink/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/tail/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "POST /api/v1/filesystem/upload/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/filesystem/view/{resource_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/task": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "DELETE /api/v1/task/{task_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        },
+        "GET /api/v1/task/{task_id}": {
+          "compliance": "UNSUPPORTED",
+          "official": "UNSUPPORTED",
+          "local": "UNSUPPORTED"
+        }
+      }
+    }
+  ]
+}

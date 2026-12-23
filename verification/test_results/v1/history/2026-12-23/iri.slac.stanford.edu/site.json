@@ -1,0 +1,26 @@
+{
+  "api_version": "v1",
+  "attempts": [
+    {
+      "result": "unreachable: timed out",
+      "status": 0,
+      "url": "https://iri.slac.stanford.edu/api/v1/openapi.json"
+    },
+    {
+      "result": "unreachable: timed out",
+      "status": 0,
+      "url": "https://iri.slac.stanford.edu/openapi.json"
+    }
+  ],
+  "base_url": "https://iri.slac.stanford.edu/",
+  "checked_at": "2026-12-23T21:09:52Z",
+  "host": "iri.slac.stanford.edu",
+  "name": "SLAC",
+  "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "rate_limit": "10/s",
+  "reason": "no v1 OpenAPI spec found (https://iri.slac.stanford.edu/api/v1/openapi.json: unreachable: timed out; https://iri.slac.stanford.edu/openapi.json: unreachable: timed out)",
+  "spec_url": "",
+  "spec_version": "",
+  "supported": false,
+  "test_level": "quick"
+}

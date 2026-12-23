@@ -1,0 +1,21 @@
+{
+  "api_version": "v1",
+  "attempts": [
+    {
+      "result": "ok",
+      "status": 200,
+      "url": "https://api.alcf.anl.gov/api/v1/openapi.json"
+    }
+  ],
+  "base_url": "https://api.alcf.anl.gov/",
+  "checked_at": "2026-12-23T21:08:48Z",
+  "host": "api.alcf.anl.gov",
+  "name": "ALCF",
+  "official_schema": "specification-v1/openapi/all_spec_v1.yaml",
+  "rate_limit": "4/s",
+  "reason": "",
+  "spec_url": "https://api.alcf.anl.gov/api/v1/openapi.json",
+  "spec_version": "1.0.0",
+  "supported": true,
+  "test_level": "quick"
+}

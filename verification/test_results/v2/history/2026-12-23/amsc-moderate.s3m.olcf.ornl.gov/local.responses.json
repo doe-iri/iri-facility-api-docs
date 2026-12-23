@@ -1,0 +1,63 @@
+{
+  "operations": {
+    "DELETE /api/v2/compute/cancel/{resource_id}/{job_id}": {
+      "401": 5
+    },
+    "GET /api/v2/compute/resources": {
+      "200": 1
+    },
+    "GET /api/v2/compute/status/{resource_id}/{job_id}": {
+      "401": 6
+    },
+    "GET /api/v2/facility": {
+      "200": 4,
+      "400": 1,
+      "422": 1
+    },
+    "GET /api/v2/facility/sites": {
+      "200": 1,
+      "400": 1,
+      "404": 3,
+      "422": 1
+    },
+    "GET /api/v2/facility/sites/{site_id}": {
+      "400": 1,
+      "404": 4,
+      "422": 1
+    },
+    "GET /api/v2/status/events": {
+      "200": 6
+    },
+    "GET /api/v2/status/events/{event_id}": {
+      "404": 5
+    },
+    "GET /api/v2/status/incidents": {
+      "200": 4,
+      "400": 1,
+      "422": 1
+    },
+    "GET /api/v2/status/incidents/{incident_id}": {
+      "404": 5
+    },
+    "GET /api/v2/status/resources": {
+      "200": 7,
+      "400": 1,
+      "422": 1
+    },
+    "GET /api/v2/status/resources/{resource_id}": {
+      "200": 5
+    },
+    "GET /api/v2/storage/locations/{resource_id}": {
+      "401": 5
+    },
+    "POST /api/v2/compute/job/{resource_id}": {
+      "401": 8
+    },
+    "POST /api/v2/compute/status/{resource_id}": {
+      "401": 6
+    },
+    "PUT /api/v2/compute/job/{resource_id}/{job_id}": {
+      "401": 8
+    }
+  }
+}
