@@ -8,7 +8,7 @@
     }
   ],
   "base_url": "http://127.0.0.1:8000",
-  "checked_at": "2026-12-23T21:09:16Z",
+  "checked_at": "2026-12-25T21:11:30Z",
   "host": "127.0.0.1_8000",
   "name": "localhost",
   "official_schema": "specification-v2/openapi/all_spec_v2.yaml",

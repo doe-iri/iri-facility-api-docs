@@ -1,0 +1,26 @@
+{
+  "api_version": "v2",
+  "attempts": [
+    {
+      "result": "HTTP 404",
+      "status": 404,
+      "url": "https://iri.slac.stanford.edu/api/v2/openapi.json"
+    },
+    {
+      "result": "no operations under /api/v2/",
+      "status": 200,
+      "url": "https://iri.slac.stanford.edu/openapi.json"
+    }
+  ],
+  "base_url": "https://iri.slac.stanford.edu/",
+  "checked_at": "2026-12-25T21:10:56Z",
+  "host": "iri.slac.stanford.edu",
+  "name": "SLAC",
+  "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
+  "rate_limit": "10/s",
+  "reason": "no v2 OpenAPI spec found (https://iri.slac.stanford.edu/api/v2/openapi.json: HTTP 404; https://iri.slac.stanford.edu/openapi.json: no operations under /api/v2/)",
+  "spec_url": "",
+  "spec_version": "",
+  "supported": false,
+  "test_level": "quick"
+}
