@@ -1,0 +1,255 @@
+{
+  "base_url": "https://amsc-moderate.s3m.olcf.ornl.gov/",
+  "counts": {
+    "extra": 0,
+    "missing": 32,
+    "present": 16
+  },
+  "extra": [],
+  "facility_schema_url": "https://amsc-moderate.s3m.olcf.ornl.gov/api/v2/openapi.json",
+  "missing": [
+    {
+      "method": "POST",
+      "operationId": "checksum",
+      "path": "/api/v2/filesystem/checksum/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "chmod",
+      "path": "/api/v2/filesystem/chmod/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "chown",
+      "path": "/api/v2/filesystem/chown/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "compress",
+      "path": "/api/v2/filesystem/compress/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "cp",
+      "path": "/api/v2/filesystem/cp/{resource_id}"
+    },
+    {
+      "method": "DELETE",
+      "operationId": "deleteTask",
+      "path": "/api/v2/task/{task_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "download",
+      "path": "/api/v2/filesystem/download/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "extract",
+      "path": "/api/v2/filesystem/extract/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "file",
+      "path": "/api/v2/filesystem/file/{resource_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getCapabilities",
+      "path": "/api/v2/account/capabilities"
+    },
+    {
+      "method": "GET",
+      "operationId": "getCapability",
+      "path": "/api/v2/account/capabilities/{capability_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "getFilesystemResources",
+      "path": "/api/v2/filesystem/resources"
+    },
+    {
+      "method": "GET",
+      "operationId": "getProject",
+      "path": "/api/v2/account/projects/{project_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getProjectAllocationByProject",
+      "path": "/api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getProjectAllocationsByProject",
+      "path": "/api/v2/account/projects/{project_id}/project_allocations"
+    },
+    {
+      "method": "GET",
+      "operationId": "getProjects",
+      "path": "/api/v2/account/projects"
+    },
+    {
+      "method": "GET",
+      "operationId": "getStorageAccessEndpoints",
+      "path": "/api/v2/storage/access-endpoints/{resource_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getTask",
+      "path": "/api/v2/task/{task_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getTasks",
+      "path": "/api/v2/task"
+    },
+    {
+      "method": "GET",
+      "operationId": "getUserAllocationByProjectAllocation",
+      "path": "/api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations/{user_allocation_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getUserAllocationsByProjectAllocation",
+      "path": "/api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}/user_allocations"
+    },
+    {
+      "method": "POST",
+      "operationId": "head",
+      "path": "/api/v2/filesystem/head/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "ls",
+      "path": "/api/v2/filesystem/ls/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "mkdir",
+      "path": "/api/v2/filesystem/mkdir/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "mv",
+      "path": "/api/v2/filesystem/mv/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "rm",
+      "path": "/api/v2/filesystem/rm/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "stat",
+      "path": "/api/v2/filesystem/stat/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "symlink",
+      "path": "/api/v2/filesystem/symlink/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "tail",
+      "path": "/api/v2/filesystem/tail/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "upload",
+      "path": "/api/v2/filesystem/upload/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "view",
+      "path": "/api/v2/filesystem/view/{resource_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "whoami",
+      "path": "/api/v2/account/whoami"
+    }
+  ],
+  "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
+  "present": [
+    {
+      "method": "DELETE",
+      "operationId": "cancelJob",
+      "path": "/api/v2/compute/cancel/{resource_id}/{job_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getComputeResources",
+      "path": "/api/v2/compute/resources"
+    },
+    {
+      "method": "GET",
+      "operationId": "getEventByIncident",
+      "path": "/api/v2/status/events/{event_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getEventsByIncident",
+      "path": "/api/v2/status/events"
+    },
+    {
+      "method": "GET",
+      "operationId": "getFacility",
+      "path": "/api/v2/facility"
+    },
+    {
+      "method": "GET",
+      "operationId": "getIncident",
+      "path": "/api/v2/status/incidents/{incident_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getIncidents",
+      "path": "/api/v2/status/incidents"
+    },
+    {
+      "method": "GET",
+      "operationId": "getJob",
+      "path": "/api/v2/compute/status/{resource_id}/{job_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "getJobs",
+      "path": "/api/v2/compute/status/{resource_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getResource",
+      "path": "/api/v2/status/resources/{resource_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getResources",
+      "path": "/api/v2/status/resources"
+    },
+    {
+      "method": "GET",
+      "operationId": "getSite",
+      "path": "/api/v2/facility/sites/{site_id}"
+    },
+    {
+      "method": "GET",
+      "operationId": "getSites",
+      "path": "/api/v2/facility/sites"
+    },
+    {
+      "method": "GET",
+      "operationId": "getStorageLocations",
+      "path": "/api/v2/storage/locations/{resource_id}"
+    },
+    {
+      "method": "POST",
+      "operationId": "launchJob",
+      "path": "/api/v2/compute/job/{resource_id}"
+    },
+    {
+      "method": "PUT",
+      "operationId": "updateJob",
+      "path": "/api/v2/compute/job/{resource_id}/{job_id}"
+    }
+  ]
+}
