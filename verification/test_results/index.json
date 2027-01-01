@@ -1,14 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T23:27:56Z",
+  "generated_at": "2027-01-01T22:05:01Z",
   "versions": {
     "v1": {
       "latest": {
         "summary": "v1/latest/summary.json",
         "report": "v1/latest/full-report.md",
-        "generated_at": "2026-12-30T23:27:55Z"
+        "generated_at": "2027-01-01T22:05:00Z"
       },
       "history": [
+        {
+          "date": "2027-01-01",
+          "summary": "v1/history/2027-01-01/summary.json",
+          "report": "v1/history/2027-01-01/full-report.md"
+        },
         {
           "date": "2026-12-30",
           "summary": "v1/history/2026-12-30/summary.json",
@@ -73,9 +78,14 @@
       "latest": {
         "summary": "v2/latest/summary.json",
         "report": "v2/latest/full-report.md",
-        "generated_at": "2026-12-30T23:27:55Z"
+        "generated_at": "2027-01-01T22:05:01Z"
       },
       "history": [
+        {
+          "date": "2027-01-01",
+          "summary": "v2/history/2027-01-01/summary.json",
+          "report": "v2/history/2027-01-01/full-report.md"
+        },
         {
           "date": "2026-12-30",
           "summary": "v2/history/2026-12-30/summary.json",

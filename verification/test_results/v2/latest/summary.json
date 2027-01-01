@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "api_version": "v2",
-  "generated_at": "2026-12-30T23:27:55Z",
+  "generated_at": "2027-01-01T22:05:01Z",
   "official_schema": "specification-v2/openapi/all_spec_v2.yaml",
   "official_operations": [
     {
@@ -254,7 +254,7 @@
       "reason": "",
       "spec_url": "http://127.0.0.1:8000/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:43Z",
+      "tested_at": "2027-01-01T22:00:59Z",
       "test_level": "quick",
       "rate_limit": "",
       "totals": {
@@ -951,7 +951,7 @@
       "reason": "",
       "spec_url": "https://api.alcf.anl.gov/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:12Z",
+      "tested_at": "2027-01-01T22:00:22Z",
       "test_level": "quick",
       "rate_limit": "4/s",
       "totals": {
@@ -1541,7 +1541,7 @@
       "reason": "",
       "spec_url": "https://iri-dev.ppg.es.net/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:11Z",
+      "tested_at": "2027-01-01T22:00:22Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -2136,7 +2136,7 @@
       "reason": "",
       "spec_url": "https://esnet-west.sdn-sense.net/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:12Z",
+      "tested_at": "2027-01-01T22:00:24Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -2731,7 +2731,7 @@
       "reason": "no v2 OpenAPI spec found (https://api.iri.nersc.gov/api/v2/openapi.json: unreachable: timed out; https://api.iri.nersc.gov/openapi.json: unreachable: timed out)",
       "spec_url": "",
       "spec_version": "",
-      "tested_at": "2026-12-30T23:27:24Z",
+      "tested_at": "2027-01-01T22:04:24Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -2998,7 +2998,7 @@
       "reason": "",
       "spec_url": "https://iri-dev.nrp-nautilus.io/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:31Z",
+      "tested_at": "2027-01-01T22:00:20Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -3596,7 +3596,7 @@
       "reason": "",
       "spec_url": "https://amsc-moderate.s3m.olcf.ornl.gov/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:14Z",
+      "tested_at": "2027-01-01T22:00:23Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -3609,8 +3609,8 @@
           "PASS": 16
         },
         "local": {
-          "NOT_IMPLEMENTED": 32,
-          "PASS": 16
+          "PASS": 16,
+          "NOT_IMPLEMENTED": 32
         },
         "extra_operations": 0
       },
@@ -3988,7 +3988,7 @@
       "reason": "",
       "spec_url": "https://amsc-open.s3m.olcf.ornl.gov/api/v2/openapi.json",
       "spec_version": "2.0.0",
-      "tested_at": "2026-12-30T23:23:31Z",
+      "tested_at": "2027-01-01T22:00:24Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
@@ -4001,8 +4001,8 @@
           "PASS": 16
         },
         "local": {
-          "NOT_IMPLEMENTED": 32,
-          "PASS": 16
+          "PASS": 16,
+          "NOT_IMPLEMENTED": 32
         },
         "extra_operations": 0
       },
@@ -4380,7 +4380,7 @@
       "reason": "no v2 OpenAPI spec found (https://iri.slac.stanford.edu/api/v2/openapi.json: HTTP 404; https://iri.slac.stanford.edu/openapi.json: no operations under /api/v2/)",
       "spec_url": "",
       "spec_version": "",
-      "tested_at": "2026-12-30T23:23:12Z",
+      "tested_at": "2027-01-01T22:00:28Z",
       "test_level": "quick",
       "rate_limit": "10/s",
       "totals": {
